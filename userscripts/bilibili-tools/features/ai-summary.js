@@ -885,7 +885,7 @@
         },
       ],
       temperature: 0.25,
-      max_tokens: 1600,
+      max_tokens: 4096,
     });
   }
 
@@ -911,7 +911,7 @@
         },
       ],
       temperature: 0.25,
-      max_tokens: 2200,
+      max_tokens: 4096,
     });
   }
 

@@ -56,4 +56,6 @@ AI 总结因支持用户填写任意 OpenAI 兼容 Base URL，无法预先枚举
 
 构建会同步可安装产物：`npm run build`（B站工具）同步到 `userscripts/bilibili-*.user.js`，`npm run release:prepare`（API Capture）同步到 `userscripts/api-capture.user.js`，无需手工复制。发版脚本的 Token 配置与使用说明见 [`extensions/api-capture/README.md`](extensions/api-capture/README.md#发版)。
 
+发版后使用 `node scripts/release-assets.js --tag vX.Y.Z` 为对应 Release 上传产物：文件名带工具版本号（如 `bilibili-tools-1.2.0.user.js`、`apicap-extension-1.0.1.zip`），默认只上传相对上一个 tag 有版本更新的工具产物；补录历史 Release 全部产物时加 `--all`，预览加 `--dry-run`。
+
 每次发版前先在 [`CHANGELOG.md`](CHANGELOG.md) 按「版本（日期）+ 简要功能要点」补充对应版本条目，并按需列出本次有更新的工具；`release:publish` 生成的 GitHub Release 说明会优先取对应版本的变更段落，再附上安装指引，避免直接堆砌原始提交列表。仓库 tag 用 `git tag -a vX.Y.Z -m "release vX.Y.Z ..."` 创建，说明中列出本次更新的工具。

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         API Capture Toolkit - 抓取并导出 Postman JSON
 // @namespace    https://github.com/itsDopamine/web-utils
-// @version      0.1.1
+// @version      1.0.1
 // @description  抓取 fetch/XHR，默认导出 Postman v2.1 JSON；支持域名多选、去重、脱敏与可拖拽悬浮面板。
 // @match        *://*/*
 // @noframes
@@ -915,7 +915,7 @@ globalThis.__APICAP_CSS__ = ".apicap-root {\r\n  --apicap-bg: #1f1f1f;\r\n  --ap
     return {
       log: {
         version: '1.2',
-        creator: { name: 'API Capture Toolkit', version: '0.1.1' },
+        creator: { name: 'API Capture Toolkit', version: '1.0.1' },
         entries: (records || []).map((r) => ({
           startedDateTime: new Date(r.startedAt || Date.now()).toISOString(),
           time: r.duration || 0,

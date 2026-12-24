@@ -17,3 +17,6 @@ key.pem
 # 临时文件与日志
 idoc/tmp/
 *.log
+
+# 发版凭据（含 Token，禁止提交）
+.release.json

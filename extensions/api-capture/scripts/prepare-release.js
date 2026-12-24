@@ -7,7 +7,9 @@ const { execFileSync, execSync } = require('child_process');
 
 const root = path.resolve(__dirname, '..');
 const pkgPath = path.join(root, 'package.json');
-const configPath = path.join(root, '.release.json');
+// 发版凭证属于整个仓库，统一放在仓库根目录
+const configPath = path.resolve(root, '..', '..', '.release.json');
+const configRelative = path.relative(root, configPath);
 const VERSION_RE = /^\d+\.\d+\.\d+$/;
 const TAG_PREFIX = 'api-capture/v';
 const PUBLISH_FILES = [
@@ -156,13 +158,13 @@ function resolveToken() {
 }
 
 function preflightPublish() {
-  if (gitSafe(['ls-files', '--error-unmatch', '.release.json'])) {
+  if (gitSafe(['ls-files', '--error-unmatch', configRelative])) {
     fail('.release.json 已被 Git 跟踪，请先从版本库移除该文件，避免泄露 Token');
   }
   const token = resolveToken();
   if (!token) {
-    fail('发布需要 GitHub Token。请在子项目目录创建 .release.json 并写入 ' +
-      '{"githubToken": "你的 Token"}，或设置环境变量 GITHUB_TOKEN / GH_TOKEN');
+    fail('发布需要 GitHub Token。请在仓库根目录创建 .release.json 并写入 ' +
+      '{"githubToken": "你的 Token"}（模板见 .release.example.json），或设置环境变量 GITHUB_TOKEN / GH_TOKEN');
   }
 
   const dirty = gitSafe(['status', '--porcelain', '--', '.'])
@@ -259,10 +261,32 @@ async function uploadAsset(token, repo, releaseId, zipPath) {
   }), data);
 }
 
+function changelogSection(version) {
+  const file = path.join(root, '..', '..', 'CHANGELOG.md');
+  let text;
+  try {
+    text = fs.readFileSync(file, 'utf8');
+  } catch (e) {
+    return '';
+  }
+  const lines = text.split(/\r?\n/);
+  const heading = new RegExp('^##\\s+v?' + version.replace(/\./g, '\\.') + '\\s*$');
+  const start = lines.findIndex((line) => heading.test(line.trim()));
+  if (start === -1) return '';
+  let end = start + 1;
+  while (end < lines.length && !/^##\s+/.test(lines[end])) end += 1;
+  return lines.slice(start + 1, end).join('\n').trim();
+}
+
 function releaseNotes(version, previousTag) {
   const lines = [];
-  const changes = previousTag ? gitSafe(['log', '--oneline', previousTag + '..HEAD', '--', '.']) : '';
-  if (changes) lines.push('## 变更', '', changes, '');
+  const fromChangelog = changelogSection(version);
+  if (fromChangelog) {
+    lines.push(fromChangelog, '');
+  } else {
+    const changes = previousTag ? gitSafe(['log', '--oneline', previousTag + '..HEAD', '--', '.']) : '';
+    if (changes) lines.push('## 变更', '', changes, '');
+  }
   lines.push(
     '## 安装',
     '',

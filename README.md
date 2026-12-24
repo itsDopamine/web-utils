@@ -49,6 +49,10 @@ https://raw.githubusercontent.com/itsDopamine/web-utils/main/userscripts/api-cap
 
 `npm run build` / `npm run release:prepare` 会自动把新构建的油猴脚本同步到 `userscripts/api-capture.user.js`，无需手工复制。发版脚本的 Token 配置与使用说明见 [`extensions/api-capture/README.md`](extensions/api-capture/README.md#发版)。
 
+每次发版前先在 [`CHANGELOG.md`](CHANGELOG.md) 对应版本下补充「新增 / 变更 / 修复」条目；`release:publish` 生成的 GitHub Release 说明会优先取该版本段落，再附上安装指引，避免直接堆砌原始提交列表。
+
+整个仓库共用一份发版凭证：由根目录模板 `.release.example.json` 复制出 `.release.json` 并填入 Token（已被 `.gitignore` 忽略，不会提交）。
+
 ## 新增脚本或扩展约定
 
 - 油猴脚本放在 `userscripts/` 下，命名为 `<功能描述>.user.js`，必须带完整的 `// ==UserScript==` 元数据头：`@name`、`@namespace`、`@version`、`@description`、`@author`、`@match`、`@license`、`@run-at`。

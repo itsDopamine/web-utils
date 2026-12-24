@@ -1,0 +1,19 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# 依赖与构建产物
+node_modules/
+dist/
+build/
+*.zip
+*.crx
+*.xpi
+key.pem
+
+# 临时文件与日志
+idoc/tmp/
+*.log

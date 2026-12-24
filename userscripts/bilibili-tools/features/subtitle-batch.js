@@ -439,7 +439,7 @@
     if (!core.getBvid()) return;
     app.registerFeature({
       id: "batch",
-      title: "批量下载",
+      title: "字幕下载",
       icon: "⬇",
       mount: buildUI,
       onActivate: () => loadParts(false),

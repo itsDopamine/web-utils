@@ -177,3 +177,35 @@
   color: var(--bili-muted);
   font-size: 13px;
 }
+
+/* 思维导图 */
+.bili-ai-mm-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.bili-ai-mm-toolbar button {
+  padding: 5px 9px;
+  font-size: 11px;
+}
+.bili-ai-mm-canvas {
+  overflow: auto;
+  border: 1px solid var(--bili-border);
+  border-radius: 8px;
+  background: var(--bili-card);
+  min-height: 200px;
+}
+.bili-ai-mm-svg {
+  display: block;
+  transform-origin: 0 0;
+}
+.bili-ai-mm-node[data-time] {
+  cursor: pointer;
+}
+.bili-ai-mm-empty {
+  padding: 28px 12px;
+  text-align: center;
+  color: var(--bili-muted);
+  font-size: 13px;
+}

@@ -13,12 +13,29 @@ const EOL = "\r\n";
 // 三层结构：领域核心（core）→ UI 组合层（shell）→ 独立功能模块（features）
 const CORE = "core/bilibili-subtitle-core.js";
 const SHELL = "shell/bilibili-shell.js";
-const PROMPTS = "prompts/default-summary.md";
+const PROMPTS = {
+  summary: "prompts/default-summary.md",
+  mindmap: "prompts/mindmap-format.md",
+};
 const COMMON_CSS = "styles/common.css";
 const AVATAR = "assets/tool-avatar.png";
+// js 为数组时表示多文件模块：按顺序合并后由构建器统一包一层 IIFE，共享同一词法作用域
 const FEATURES = {
-  batch: { js: "features/subtitle-batch.js", css: "features/subtitle-batch.css" },
-  ai: { js: "features/ai-summary.js", css: "features/ai-summary.css" },
+  batch: { js: ["features/subtitle-batch.js"], css: "features/subtitle-batch.css" },
+  ai: {
+    js: [
+      "features/ai-summary/state.js",
+      "features/ai-summary/config.js",
+      "features/ai-summary/markdown.js",
+      "features/ai-summary/ui.js",
+      "features/ai-summary/config-view.js",
+      "features/ai-summary/cache.js",
+      "features/ai-summary/mindmap.js",
+      "features/ai-summary/ai.js",
+      "features/ai-summary/index.js",
+    ],
+    css: "features/ai-summary/index.css",
+  },
 };
 
 // 每个产物都是可独立安装的单文件油猴脚本；features 与 shell 配置可自由组合
@@ -136,8 +153,11 @@ function buildConfig(product) {
     `globalThis.__BILI_COMMON_CSS__ = ${JSON.stringify(commonCss)};`,
   ];
   if (product.features.includes("ai")) {
-    const summary = fs.readFileSync(path.join(root, PROMPTS), "utf8").replace(/\r?\n/g, "\n").trim();
-    config.push(`globalThis.__BILI_PROMPTS__ = ${JSON.stringify({ summary })};`);
+    const prompts = {};
+    for (const [key, rel] of Object.entries(PROMPTS)) {
+      prompts[key] = fs.readFileSync(path.join(root, rel), "utf8").replace(/\r?\n/g, "\n").trim();
+    }
+    config.push(`globalThis.__BILI_PROMPTS__ = ${JSON.stringify(prompts)};`);
   }
   return config.join(EOL);
 }
@@ -146,14 +166,24 @@ function normalize(text) {
   return text.replace(/\r?\n/g, "\n").trimEnd().replace(/\n/g, EOL);
 }
 
+function buildFeatureModule(id) {
+  const files = FEATURES[id].js;
+  const code = files.map((rel) => normalize(fs.readFileSync(path.join(root, rel), "utf8"))).join(EOL + EOL);
+  return files.length > 1 ? `(function () {${EOL}"use strict";${EOL}${EOL}${code}${EOL}})();` : code;
+}
+
 const avatarDataUri = `data:image/png;base64,${fs.readFileSync(path.join(root, AVATAR)).toString("base64")}`;
 
 for (const product of PRODUCTS) {
-  const modulePaths = [CORE, SHELL, ...product.features.map((id) => FEATURES[id].js)];
+  const moduleCodes = [
+    normalize(fs.readFileSync(path.join(root, CORE), "utf8")),
+    normalize(fs.readFileSync(path.join(root, SHELL), "utf8")),
+    ...product.features.map(buildFeatureModule),
+  ];
   const parts = [
     buildHeader(product, avatarDataUri),
     buildConfig(product) + EOL + `globalThis.__BILI_AVATAR__ = ${JSON.stringify(avatarDataUri)};`,
-    ...modulePaths.map((rel) => normalize(fs.readFileSync(path.join(root, rel), "utf8"))),
+    ...moduleCodes,
   ];
   const bundle = parts.join(EOL + EOL) + EOL;
 

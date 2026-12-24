@@ -12,13 +12,23 @@ userscripts/bilibili-tools/
 │   └── bilibili-subtitle-core.js
 ├── shell/                       # UI 组合层：浮球、面板、布局与导航（不含业务）
 │   └── bilibili-shell.js
-├── features/                    # 独立功能模块，彼此零感知，每个模块一对 .js + .css
+├── features/                    # 独立功能模块，彼此零感知；简单模块一对文件，复杂模块独立目录
 │   ├── subtitle-batch.js        # registerFeature({ id, title, icon, mount })
 │   ├── subtitle-batch.css
-│   ├── ai-summary.js
-│   └── ai-summary.css
-├── prompts/                     # 外部提示词（AI 默认提示词唯一来源）
-│   └── default-summary.md
+│   └── ai-summary/              # 多文件模块：按职责拆分，构建时按序合并到同一 IIFE
+│       ├── state.js             # 共享状态、常量与基础工具
+│       ├── config.js            # API 配置 / 偏好读写
+│       ├── markdown.js          # Markdown 渲染与字幕分段
+│       ├── ui.js                # 面板创建、内容渲染与时间跳转
+│       ├── config-view.js       # 配置面板交互
+│       ├── cache.js             # 视频标识与 sessionStorage 会话缓存
+│       ├── mindmap.js           # 思维导图解析、SVG 布局与导出
+│       ├── ai.js                # 字幕读取、OpenAI 请求与总结生成
+│       ├── index.js             # 流程编排、路由监听、菜单与注册入口
+│       └── index.css
+├── prompts/                     # 外部提示词（AI 提示词唯一来源）
+│   ├── default-summary.md       # 默认总结提示词（用户可在面板中编辑）
+│   └── mindmap-format.md        # 总结 + 思维导图输出协议（固定附加，不随用户 Prompt 改动）
 ├── styles/                      # 公共样式（配色变量、标题栏、面板高度、按钮、表单、滚动条、深色模式唯一来源）
 │   └── common.css
 ├── assets/                      # 工具头像（圆形透明 PNG，构建时以内联 data URI 注入）
@@ -35,8 +45,8 @@ userscripts/bilibili-tools/
 | ----------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | `core/`     | 视频识别、cid 获取、字幕轨道读取、`GM_xmlhttpRequest` 封装                                                                    |
 | `shell/`    | 浮球（拖拽 + 位置记忆）、面板（调宽 + 注入可用高度）、布局与导航、公共 toast 与未登录提示；支持 `sidebar` / `tabs` / `single` |
-| `features/` | 每个模块只实现自己的业务并注册到 `globalThis.__BILI_APP__`，外壳分配容器与样式                                                |
-| `prompts/`  | AI 默认总结提示词外置，构建时注入 `__BILI_PROMPTS__`，避免散落在 JS 中                                                        |
+| `features/` | 每个模块只实现自己的业务并注册到 `globalThis.__BILI_APP__`，外壳分配容器与样式；多文件模块由 `build.js` 按序合并并统一包一层 IIFE |
+| `prompts/`  | AI 提示词外置（`summary` 默认总结 / `mindmap` 导图输出协议），构建时注入 `__BILI_PROMPTS__`，避免散落在 JS 中                  |
 | `styles/`   | 公共样式唯一来源：配色变量、标题栏与副标题、面板 min/max 高度、按钮、表单、滚动条、深色模式，构建时注入 `__BILI_COMMON_CSS__` |
 | `assets/`   | 工具头像 `tool-avatar.png`，构建时转成 data URI 注入 `__BILI_AVATAR__` 与 `@icon`，产物保持单文件可离线安装                   |
 
@@ -61,9 +71,9 @@ npm run build
 
 ## 维护约定
 
-- 功能改动只动 `features/`，公共字幕能力与逻辑判断动 `core/`，UI 布局、交互与公共 toast/未登录提示动 `shell/`，标题栏/高度约束/按钮/表单/滚动条/深色模式等公共样式动 `styles/common.css`，默认提示词动 `prompts/default-summary.md`，不直接编辑 `dist/` 或顶层 `userscripts/*.user.js`。
+- 功能改动只动 `features/`，公共字幕能力与逻辑判断动 `core/`，UI 布局、交互与公共 toast/未登录提示动 `shell/`，标题栏/高度约束/按钮/表单/滚动条/深色模式等公共样式动 `styles/common.css`，默认总结提示词动 `prompts/default-summary.md`、导图输出协议动 `prompts/mindmap-format.md`，不直接编辑 `dist/` 或顶层 `userscripts/*.user.js`。
 - 新增功能模块：在 `features/` 下新增一对 `<功能>.js`（调用 `registerFeature`）与 `<功能>.css`，再在 `scripts/build.js` 的 `FEATURES`、`PRODUCTS` 的 `features` 与 `shell.order` 中加入即可；外壳自动给它分配容器、导航项、样式与浮球/面板能力。
-- `features/` 目前采用扁平文件而非子目录：每个模块仅一对 `.js` + `.css`，扁平命名更直观；若某个模块后续拆出多个文件，再升级为同名子目录即可。
+- 模块组织：简单模块用一对 `<功能>.js` + `<功能>.css` 扁平放置；复杂度上升后升级为同名目录 `features/<功能>/`，按职责拆成多个 `.js`（样式为 `index.css`），在 `scripts/build.js` 的 `FEATURES[id].js` 数组中按依赖顺序列出即可。构建器会把数组内文件合并到同一个 IIFE，共享词法作用域，产物仍是单文件油猴脚本。
 - 版本由 `package.json` 与 `scripts/build.js` 的 `VERSION` 保持一致，变更记入仓库根 `CHANGELOG.md`。
 
 ## 许可

@@ -9,6 +9,7 @@ const root = path.resolve(__dirname, '..');
 const pkgPath = path.join(root, 'package.json');
 const configPath = path.join(root, '.release.json');
 const VERSION_RE = /^\d+\.\d+\.\d+$/;
+const TAG_PREFIX = 'api-capture/v';
 const PUBLISH_FILES = [
   'manifest.json',
   'package.json',
@@ -16,6 +17,7 @@ const PUBLISH_FILES = [
   'scripts/build-userscript.js',
   'scripts/prepare-release.js',
   'README.md',
+  '../../userscripts/api-capture.user.js',
 ];
 
 function fail(message) {
@@ -94,9 +96,9 @@ function jsonVersion(file) {
 }
 
 function latestTagVersion() {
-  const tags = gitSafe(['tag', '--list', 'v*.*.*'])
+  const tags = gitSafe(['tag', '--list', TAG_PREFIX + '*.*.*'])
     .split(/\r?\n/)
-    .map((line) => line.trim().replace(/^v/, ''))
+    .map((line) => line.trim().replace(new RegExp('^' + TAG_PREFIX), ''))
     .filter((version) => VERSION_RE.test(version));
   return tags.length ? maxVersion(tags) : null;
 }
@@ -104,7 +106,7 @@ function latestTagVersion() {
 function remoteTagVersion() {
   let output;
   try {
-    output = git(['ls-remote', '--tags', 'origin', 'refs/tags/v*.*.*'], {
+    output = git(['ls-remote', '--tags', 'origin', 'refs/tags/' + TAG_PREFIX + '*.*.*'], {
       env: Object.assign({}, process.env, { GIT_TERMINAL_PROMPT: '0' }),
       timeout: 15000,
     });
@@ -116,7 +118,7 @@ function remoteTagVersion() {
   const versions = output
     .split(/\r?\n/)
     .map((line) => {
-      const match = line.match(/refs\/tags\/v(\d+\.\d+\.\d+)(?:\^\{\})?$/);
+      const match = line.match(new RegExp('refs/tags/' + TAG_PREFIX + '(\\d+\\.\\d+\\.\\d+)(?:\\^\\{\\})?$'));
       return match ? match[1] : null;
     })
     .filter(Boolean);
@@ -159,11 +161,11 @@ function preflightPublish() {
   }
   const token = resolveToken();
   if (!token) {
-    fail('发布需要 GitHub Token。请在仓库根目录创建 .release.json 并写入 ' +
+    fail('发布需要 GitHub Token。请在子项目目录创建 .release.json 并写入 ' +
       '{"githubToken": "你的 Token"}，或设置环境变量 GITHUB_TOKEN / GH_TOKEN');
   }
 
-  const dirty = gitSafe(['status', '--porcelain'])
+  const dirty = gitSafe(['status', '--porcelain', '--', '.'])
     .split(/\r?\n/)
     .map((line) => line.trim())
     .filter(Boolean)
@@ -259,7 +261,7 @@ async function uploadAsset(token, repo, releaseId, zipPath) {
 
 function releaseNotes(version, previousTag) {
   const lines = [];
-  const changes = previousTag ? gitSafe(['log', '--oneline', previousTag + '..HEAD']) : '';
+  const changes = previousTag ? gitSafe(['log', '--oneline', previousTag + '..HEAD', '--', '.']) : '';
   if (changes) lines.push('## 变更', '', changes, '');
   lines.push(
     '## 安装',
@@ -280,10 +282,10 @@ async function publishRelease(version, previousTag, auth) {
 
   console.log('[release] 提交并推送');
   run('git', ['add', '--'].concat(PUBLISH_FILES));
-  run('git', ['commit', '-m', 'chore: release v' + version]);
-  run('git', ['tag', '-a', 'v' + version, '-m', 'release v' + version]);
+  run('git', ['commit', '-m', 'chore(api-capture): release v' + version]);
+  run('git', ['tag', '-a', TAG_PREFIX + version, '-m', 'release v' + version]);
   run('git', ['push', 'origin', 'HEAD']);
-  run('git', ['push', 'origin', 'v' + version]);
+  run('git', ['push', 'origin', TAG_PREFIX + version]);
 
   const zipName = 'apicap-extension-' + version + '.zip';
   console.log('[release] 打包 ' + zipName);
@@ -292,11 +294,11 @@ async function publishRelease(version, previousTag, auth) {
 
   console.log('[release] 上传 GitHub Release');
   const releaseId = await ensureRelease(
-    auth.token, auth.repo, 'v' + version, releaseNotes(version, previousTag)
+    auth.token, auth.repo, TAG_PREFIX + version, releaseNotes(version, previousTag)
   );
   await uploadAsset(auth.token, auth.repo, releaseId, path.join(root, zipName));
   console.log('[release] 完成: https://github.com/' + auth.repo.owner + '/' +
-    auth.repo.name + '/releases/tag/v' + version);
+    auth.repo.name + '/releases/tag/' + TAG_PREFIX + version);
 }
 
 async function main() {

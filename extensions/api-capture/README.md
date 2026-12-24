@@ -23,7 +23,7 @@
 ### DevTools 扩展
 
 1. 下载或克隆本仓库。
-2. 在 Chrome/Edge 打开 `chrome://extensions`，开启“开发者模式”，选择“加载已解压的扩展程序”，指向仓库根目录。
+2. 在 Chrome/Edge 打开 `chrome://extensions`，开启“开发者模式”，选择“加载已解压的扩展程序”，指向本目录（`extensions/api-capture/`）。
 3. 打开目标网页，按 F12 打开 DevTools，切换到 **API Capture** 面板。
 4. 抓取记录按标签页存储在 `chrome.storage.local`；只有面板打开后发出的请求会被监听。
 
@@ -36,7 +36,7 @@ npm install   # 项目无 npm 依赖，此步可省略
 npm run build
 ```
 
-将生成的 `dist/api-capture.user.js` 导入 Tampermonkey 或 ScriptCat。脚本匹配 `*://*/*`、`@run-at document-start`、`@noframes`，只在顶层页面运行。
+构建会生成 `dist/api-capture.user.js`，并同步一份到仓库顶层 `userscripts/api-capture.user.js`（可直接用 Raw 链接安装并检查更新）。也可将本地生成的文件导入 Tampermonkey 或 ScriptCat。脚本匹配 `*://*/*`、`@run-at document-start`、`@noframes`，只在顶层页面运行。
 
 页面右侧会出现“API”悬浮球：
 
@@ -98,7 +98,9 @@ npm run build     # 重新生成 dist/api-capture.user.js
 
 ## 发版
 
-版本号基线取 `package.json`、`manifest.json`、本地 Git tag 和**远端 Git tag**（`vX.Y.Z`）中的最大值。远端 tag 默认通过 `git ls-remote --tags origin` 实时读取，不需要先 `git fetch --tags`；读取失败时脚本直接报错，避免用过期本地状态发版。网络不可用时可显式加 `--offline` 跳过远端读取，此时不再保证与远端同步。
+本子项目位于 `web-utils` 仓库的 `extensions/api-capture/`，版本号与 tag 均独立维护，使用前缀 `api-capture/vX.Y.Z`，与仓库内其他脚本/插件互不干扰。
+
+版本号基线取 `package.json`、`manifest.json`、本地 Git tag 和**远端 Git tag**（`api-capture/vX.Y.Z`）中的最大值。远端 tag 默认通过 `git ls-remote --tags origin` 实时读取，不需要先 `git fetch --tags`；读取失败时脚本直接报错，避免用过期本地状态发版。网络不可用时可显式加 `--offline` 跳过远端读取，此时不再保证与远端同步。
 
 默认只同步版本号并重建产物，**不会**提交、打 tag、推送或发布：
 
@@ -129,9 +131,9 @@ npm run release:publish -- --dry-run # 预览全流程，不实际执行
 
 `--publish` 的前置条件：
 
-- 工作区不能有与发版无关的未提交改动
+- 本子项目目录下不能有与发版无关的未提交改动（仓库其他目录的改动不影响发布）
 - `origin` 指向 GitHub 仓库
-- 配置 GitHub Token（需要仓库写入权限）。仓库根目录有模板 `.release.example.json`，复制为 `.release.json` 并填入真实 Token：
+- 配置 GitHub Token（需要仓库写入权限）。本目录有模板 `.release.example.json`，复制为 `.release.json` 并填入真实 Token：
 
 ```powershell
 Copy-Item .release.example.json .release.json
@@ -149,7 +151,7 @@ Copy-Item .release.example.json .release.json
 $env:GITHUB_TOKEN = "你的 Token"
 ```
 
-`--publish` 会依次执行：运行 `npm test` → 提交版本文件 → 打 `vX.Y.Z` tag → 推送提交与 tag → 用 `git archive` 生成 `apicap-extension-X.Y.Z.zip` → 创建 GitHub Release 并上传 ZIP。
+`--publish` 会依次执行：运行 `npm test` → 提交版本文件与 `userscripts/api-capture.user.js` → 打 `api-capture/vX.Y.Z` tag → 推送提交与 tag → 用 `git archive` 生成 `apicap-extension-X.Y.Z.zip` → 创建 GitHub Release 并上传 ZIP。
 
 ## 注意事项
 

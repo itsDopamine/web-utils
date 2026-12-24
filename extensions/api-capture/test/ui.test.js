@@ -40,7 +40,7 @@ global.document = {
   addEventListener() {},
 };
 global.window = { confirm: () => true };
-global.navigator = {};
+Object.defineProperty(global, 'navigator', { value: {}, configurable: true, writable: true });
 global.requestAnimationFrame = (fn) => fn();
 
 require('../core/converters.js');

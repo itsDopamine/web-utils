@@ -20,7 +20,7 @@ function read(relative) {
 const header = [
   '// ==UserScript==',
   '// @name         API Capture Toolkit - 抓取并导出 Postman JSON',
-  '// @namespace    https://local/api-capture-toolkit',
+  '// @namespace    https://github.com/itsDopamine/web-utils',
   '// @version      0.1.1',
   '// @description  抓取 fetch/XHR，默认导出 Postman v2.1 JSON；支持域名多选、去重、脱敏与可拖拽悬浮面板。',
   '// @match        *://*/*',
@@ -56,3 +56,11 @@ fs.mkdirSync(distDir, { recursive: true });
 const output = path.join(distDir, 'api-capture.user.js');
 fs.writeFileSync(output, bundle, 'utf8');
 console.log('已生成 ' + path.relative(root, output) + ' (' + bundle.length + ' 字节)');
+
+// 同步一份可安装产物到仓库顶层 userscripts/，便于统一安装与检查更新
+const sharedDir = path.resolve(root, '..', '..', 'userscripts');
+if (fs.existsSync(sharedDir)) {
+  const shared = path.join(sharedDir, 'api-capture.user.js');
+  fs.writeFileSync(shared, bundle, 'utf8');
+  console.log('已同步 ' + path.relative(path.resolve(root, '..', '..'), shared));
+}

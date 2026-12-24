@@ -1,6 +1,8 @@
 // ==UserScript==
 // @name         B站字幕工具（bilibili-tools）
-// @namespace    https://github.com/itsDopamine/web-utils
+// @namespace    https://github.com/itsDopamine
+// @homepage     https://github.com/itsDopamine/web-utils
+// @supportURL   https://github.com/itsDopamine/web-utils/issues
 // @version      1.1.0
 // @description  B站工具：支持「字幕批量下载」与「AI 字幕总结」
 // @author       itsDopamine

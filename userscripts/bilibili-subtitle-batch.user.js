@@ -1,6 +1,8 @@
 // ==UserScript==
 // @name         B站合集/多P字幕批量下载
-// @namespace    https://github.com/itsDopamine/web-utils
+// @namespace    https://github.com/itsDopamine
+// @homepage     https://github.com/itsDopamine/web-utils
+// @supportURL   https://github.com/itsDopamine/web-utils/issues
 // @version      1.1.0
 // @description  批量下载 B站合集/多P视频各分P字幕（AI 字幕优先），支持 SRT / TXT / JSON 导出、合并输出与限流控制。
 // @author       itsDopamine

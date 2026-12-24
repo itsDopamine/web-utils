@@ -5,7 +5,9 @@ const path = require("path");
 
 const root = path.resolve(__dirname, "..");
 const VERSION = "1.1.0";
-const NAMESPACE = "https://github.com/itsDopamine/web-utils";
+const NAMESPACE = "https://github.com/itsDopamine";
+const HOMEPAGE = "https://github.com/itsDopamine/web-utils";
+const SUPPORT_URL = "https://github.com/itsDopamine/web-utils/issues";
 const EOL = "\r\n";
 
 // 三层结构：领域核心（core）→ UI 组合层（shell）→ 独立功能模块（features）
@@ -106,6 +108,8 @@ function buildHeader(product, iconDataUri) {
     "// ==UserScript==",
     `// @name         ${product.name}`,
     `// @namespace    ${NAMESPACE}`,
+    `// @homepage     ${HOMEPAGE}`,
+    `// @supportURL   ${SUPPORT_URL}`,
     `// @version      ${VERSION}`,
     `// @description  ${product.description}`,
     `// @author       ${product.author}`,

@@ -1,6 +1,8 @@
 // ==UserScript==
 // @name         API Capture Toolkit - 抓取并导出 Postman JSON
-// @namespace    https://github.com/itsDopamine/web-utils
+// @namespace    https://github.com/itsDopamine
+// @homepage     https://github.com/itsDopamine/web-utils
+// @supportURL   https://github.com/itsDopamine/web-utils/issues
 // @version      1.0.1
 // @description  抓取 fetch/XHR，默认导出 Postman v2.1 JSON；支持域名多选、去重、脱敏与可拖拽悬浮面板。
 // @author       itsDopamine

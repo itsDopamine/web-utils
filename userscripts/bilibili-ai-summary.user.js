@@ -1,6 +1,8 @@
 // ==UserScript==
 // @name         B站视频字幕 AI 总结助手
-// @namespace    https://github.com/itsDopamine/web-utils
+// @namespace    https://github.com/itsDopamine
+// @homepage     https://github.com/itsDopamine/web-utils
+// @supportURL   https://github.com/itsDopamine/web-utils/issues
 // @version      1.1.0
 // @description  读取 B站当前视频字幕并调用 OpenAI 兼容接口生成中文 Markdown 总结，支持多 API 配置、自定义 Prompt、字幕分段、时间跳转与总结缓存。
 // @author       itsDopamine

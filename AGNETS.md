@@ -5,7 +5,7 @@
 ## 目录与分包
 
 - 每个工具以独立子项目组织：脚本子项目放在 `userscripts/<工具名>/`、浏览器扩展放在 `extensions/<扩展名>/`，源码、构建脚本与说明都收敛在子项目目录内，不在仓库根目录散放源码。
-- 构建后把可安装的 `<功能描述>.user.js` 同步到顶层 `userscripts/`；油猴脚本必须带完整的 `// ==UserScript==` 元数据头：`@name`、`@namespace`、`@version`、`@description`、`@author`、`@match`、`@license`、`@run-at`。
+- 构建后把可安装的 `<功能描述>.user.js` 同步到顶层 `userscripts/`；油猴脚本必须带完整的 `// ==UserScript==` 元数据头：`@name`、`@namespace`、`@homepage`、`@supportURL`、`@version`、`@description`、`@author`、`@match`、`@license`、`@run-at`。
 - 浏览器扩展放在 `extensions/<扩展名>/`，包含 `manifest.json`、源码、测试与说明，不提交打包密钥、Token 配置文件和构建产物；油猴产物同步到 `userscripts/`。
 
 ## B站字幕工具（userscripts/bilibili-tools）

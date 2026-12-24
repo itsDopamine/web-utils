@@ -23,15 +23,19 @@
 .bili-ai-content h1,
 .bili-ai-content h2,
 .bili-ai-content h3 {
-  margin: 12px 0 8px;
+  margin: 14px 0 8px;
   line-height: 1.4;
+  font-weight: 700;
+  color: var(--bili-text);
 }
 
 .bili-ai-content h1 {
-  font-size: 18px;
+  font-size: 19px;
 }
 .bili-ai-content h2 {
   font-size: 16px;
+  padding-left: 8px;
+  border-left: 3px solid var(--bili-primary);
 }
 .bili-ai-content h3 {
   font-size: 15px;

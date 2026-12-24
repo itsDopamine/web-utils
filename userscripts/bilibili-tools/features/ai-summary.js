@@ -280,6 +280,13 @@
 
       setSubtitleInfo(`已读取当前播放器字幕：${latestSubtitleText.length} 字`);
 
+      const cached = getCachedSummary(latestSubtitleText);
+      if (cached) {
+        setActiveModule("summary");
+        setContentMarkdown(cached, { saveAsSummary: true });
+        return;
+      }
+
       const md = buildSubtitleSegments(latestSubtitleText);
       setContentMarkdown(md);
     } catch (err) {
@@ -295,6 +302,7 @@
       latestSubtitleText = "";
       latestSummaryText = "";
       latestDisplayText = "";
+      deleteCachedSummary();
 
       setSubtitleInfo("正在刷新字幕...");
       setContentLoading("正在重新识别当前播放器视频并读取字幕...");
@@ -631,6 +639,61 @@
   }
 
   /***********************
+   * 会话内 AI 总结缓存：sessionStorage 按标签页自动失效，不查有效期
+   ***********************/
+  const SESSION_CACHE_PREFIX = "bili_ai_summary_cache::";
+
+  function subtitleFingerprint(text) {
+    const s = String(text || "");
+    return `${s.length}:${s.slice(0, 120)}:${s.slice(-120)}`;
+  }
+
+  // 以当前页面 URL 的 BV/av 号 + 分P 作为稳定唯一 ID，
+  // 不使用 performance 中的 cid（B站预加载其它视频时会串号）
+  function getVideoCacheKey() {
+    const pathMatch = location.pathname.match(/\/(?:video|bangumi\/play)\/(BV[0-9A-Za-z]+|av\d+)/);
+    if (pathMatch) return `${pathMatch[1]}::p=${core.getCurrentPageIndex()}`;
+    const perf = core.getLatestPlayerInfoFromPerformance();
+    const bvid = core.getBvid(perf) || perf.bvid || perf.aid;
+    if (bvid) return `${bvid}::p=${core.getCurrentPageIndex()}`;
+    return `${location.pathname}${location.search}`;
+  }
+
+  function getSessionCacheKey() {
+    return SESSION_CACHE_PREFIX + getVideoCacheKey();
+  }
+
+  function getCachedSummary(subtitleText) {
+    try {
+      const raw = sessionStorage.getItem(getSessionCacheKey());
+      if (!raw) return null;
+      const entry = JSON.parse(raw);
+      if (!entry || !entry.text || entry.fingerprint !== subtitleFingerprint(subtitleText)) return null;
+      return entry.text;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function setCachedSummary(subtitleText, text) {
+    try {
+      sessionStorage.setItem(
+        getSessionCacheKey(),
+        JSON.stringify({
+          text,
+          fingerprint: subtitleFingerprint(subtitleText),
+        }),
+      );
+    } catch (_) {}
+  }
+
+  function deleteCachedSummary() {
+    try {
+      sessionStorage.removeItem(getSessionCacheKey());
+    } catch (_) {}
+  }
+
+  /***********************
    * 字幕读取
    ***********************/
   async function loadSubtitle() {
@@ -835,6 +898,15 @@
       }
 
       setSubtitleInfo(`已读取当前播放器字幕：${latestSubtitleText.length} 字`);
+
+      if (!force) {
+        const cached = getCachedSummary(latestSubtitleText);
+        if (cached) {
+          setContentMarkdown(cached, { saveAsSummary: true });
+          return;
+        }
+      }
+
       setContentLoading(force ? "正在重新生成 AI 总结..." : "正在首次生成 AI 总结...");
 
       const chunks = splitSubtitle(latestSubtitleText);
@@ -862,6 +934,7 @@
       }
 
       setContentMarkdown(finalText, { saveAsSummary: true });
+      setCachedSummary(latestSubtitleText, finalText);
       toast(force ? "已重新生成总结" : "首次总结完成");
     } catch (err) {
       setContentError(`生成失败：\n${err.message || err}`);
@@ -872,6 +945,7 @@
 
   async function summarizeChunk(chunk, index, total) {
     const customPrompt = getSummaryPrompt();
+    const single = total === 1;
 
     return callOpenAI({
       messages: [
@@ -881,7 +955,13 @@
         },
         {
           role: "user",
-          content: `${customPrompt}\n\n` + `下面是 B站视频字幕第 ${index}/${total} 段。\n\n` + `字幕：\n${chunk}`,
+          content:
+            `${customPrompt}\n\n` +
+            `下面是视频字幕第 ${index}/${total} 段。\n` +
+            (single
+              ? `请先写 ## 核心结论（2-4 段概括整个视频的主题、核心结论与主要脉络，不按时间线罗列），再按时间顺序写分时段总结。\n\n`
+              : `本段只输出按时间开头的分时段要点，不要写核心结论或开场概述。\n\n`) +
+            `字幕：\n${chunk}`,
         },
       ],
       temperature: 0.25,
@@ -904,9 +984,9 @@
             `${customPrompt}\n\n` +
             `下面是同一个视频的多个分段总结，请整合为最终总结。\n\n` +
             `额外要求：\n` +
-            `1. 保持按时间顺序展示。\n` +
-            `2. 保留重要时间点。\n` +
-            `3. 不要编造分段总结中没有的信息。\n\n` +
+            `1. 开头先写 ## 核心结论（2-4 段概括整个视频的主题、核心结论与主要脉络，不按时间线罗列）。\n` +
+            `2. 之后按时间顺序整合分时段总结，小节标题以时间开头（例如 ## [03:20] 主题内容）。\n` +
+            `3. 保留重要时间点，不要编造分段总结中没有的信息。\n\n` +
             partials.map((p, i) => `## 分段 ${i + 1}\n${p}`).join("\n\n"),
         },
       ],

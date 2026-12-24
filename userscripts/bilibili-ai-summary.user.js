@@ -782,6 +782,12 @@ globalThis.__BILI_AVATAR__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAA
   let currentModule = "subtitle"; // subtitle / summary
 
   let isGenerating = false;
+  let renderEpoch = 0; // 异步内容写入的版本号，过期的流程不得覆盖面板
+
+  function beginRender() {
+    renderEpoch += 1;
+    return renderEpoch;
+  }
 
   function $(selector, root = document) {
     return root.querySelector(selector);
@@ -1013,37 +1019,41 @@ globalThis.__BILI_AVATAR__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAA
   }
 
   async function showDefaultSubtitleSegments() {
+    if (isGenerating) return;
+    const epoch = beginRender();
     try {
       setActiveModule("subtitle");
 
       if (latestSubtitleText) {
         const md = buildSubtitleSegments(latestSubtitleText);
-        setSubtitleInfo(`已读取当前播放器字幕：${latestSubtitleText.length} 字`);
-        setContentMarkdown(md);
+        setSubtitleInfo(`已读取当前播放器字幕：${latestSubtitleText.length} 字`, "", epoch);
+        setContentMarkdown(md, { epoch });
         return;
       }
 
-      setContentLoading("正在识别当前播放器视频并读取字幕...");
+      setContentLoading("正在识别当前播放器视频并读取字幕...", epoch);
       latestSubtitleText = await loadSubtitle();
+      if (epoch !== renderEpoch) return;
 
-      setSubtitleInfo(`已读取当前播放器字幕：${latestSubtitleText.length} 字`);
+      setSubtitleInfo(`已读取当前播放器字幕：${latestSubtitleText.length} 字`, "", epoch);
 
       const cached = getCachedSummary(latestSubtitleText);
       if (cached) {
         setActiveModule("summary");
-        setContentMarkdown(cached, { saveAsSummary: true });
+        setContentMarkdown(cached, { saveAsSummary: true, epoch });
         return;
       }
 
       const md = buildSubtitleSegments(latestSubtitleText);
-      setContentMarkdown(md);
+      setContentMarkdown(md, { epoch });
     } catch (err) {
-      setSubtitleInfo("字幕读取失败", "err");
-      setContentError(`读取字幕失败：\n${err.message || err}`);
+      setSubtitleInfo("字幕读取失败", "err", epoch);
+      setContentError(`读取字幕失败：\n${err.message || err}`, epoch);
     }
   }
 
   async function refreshSubtitleSegments() {
+    const epoch = beginRender();
     try {
       setActiveModule("subtitle");
 
@@ -1052,29 +1062,32 @@ globalThis.__BILI_AVATAR__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAA
       latestDisplayText = "";
       deleteCachedSummary();
 
-      setSubtitleInfo("正在刷新字幕...");
-      setContentLoading("正在重新识别当前播放器视频并读取字幕...");
+      setSubtitleInfo("正在刷新字幕...", "", epoch);
+      setContentLoading("正在重新识别当前播放器视频并读取字幕...", epoch);
 
       latestSubtitleText = await loadSubtitle();
+      if (epoch !== renderEpoch) return;
 
-      setSubtitleInfo(`已刷新当前播放器字幕：${latestSubtitleText.length} 字`);
+      setSubtitleInfo(`已刷新当前播放器字幕：${latestSubtitleText.length} 字`, "", epoch);
 
       const md = buildSubtitleSegments(latestSubtitleText);
-      setContentMarkdown(md);
+      setContentMarkdown(md, { epoch });
 
       toast("字幕已刷新，旧 AI 总结已清空");
     } catch (err) {
-      setSubtitleInfo("字幕刷新失败", "err");
-      setContentError(`刷新字幕失败：\n${err.message || err}`);
+      setSubtitleInfo("字幕刷新失败", "err", epoch);
+      setContentError(`刷新字幕失败：\n${err.message || err}`, epoch);
     }
   }
 
-  function setContentHTML(html) {
+  function setContentHTML(html, epoch) {
+    if (epoch != null && epoch !== renderEpoch) return;
     const content = $("#bili-ai-content", panel);
     if (content) content.innerHTML = html;
   }
 
   function setContentMarkdown(text, options = {}) {
+    if (options.epoch != null && options.epoch !== renderEpoch) return;
     const content = text || "";
     latestDisplayText = content;
 
@@ -1085,20 +1098,21 @@ globalThis.__BILI_AVATAR__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAA
     setContentHTML(markdownToHTML(content));
   }
 
-  function setContentLoading(text) {
+  function setContentLoading(text, epoch) {
     setContentHTML(`
       <div class="bili-ai-loading">
         <div class="bili-ai-spinner"></div>
         <div>${escapeHTML(text || "处理中...")}</div>
       </div>
-    `);
+    `, epoch);
   }
 
-  function setContentError(text) {
-    setContentHTML(`<div class="bili-ai-error">${escapeHTML(text)}</div>`);
+  function setContentError(text, epoch) {
+    setContentHTML(`<div class="bili-ai-error">${escapeHTML(text)}</div>`, epoch);
   }
 
-  function setSubtitleInfo(text, cls = "") {
+  function setSubtitleInfo(text, cls = "", epoch) {
+    if (epoch != null && epoch !== renderEpoch) return;
     const el = $("#bili-ai-subtitle", panel);
     if (el) {
       el.textContent = text;
@@ -1150,6 +1164,7 @@ globalThis.__BILI_AVATAR__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAA
    * 配置面板
    ***********************/
   function showConfigView() {
+    const epoch = beginRender();
     createPanel();
 
     const profiles = getApiProfiles();
@@ -1242,7 +1257,7 @@ globalThis.__BILI_AVATAR__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAA
           当前选择的 API 配置、自定义 Prompt、关闭思考模式和超时时间会用于「AI总结」和「重新生成」。
         </div>
       </div>
-    `);
+    `, epoch);
 
     $("#bili-ai-api-profile-select", panel).addEventListener("change", (e) => {
       setActiveApiProfileId(e.target.value);
@@ -1324,7 +1339,8 @@ globalThis.__BILI_AVATAR__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAA
         return;
       }
 
-      setContentLoading("正在测试连接...");
+      const testEpoch = beginRender();
+      setContentLoading("正在测试连接...", testEpoch);
 
       try {
         await callOpenAI({
@@ -1334,11 +1350,12 @@ globalThis.__BILI_AVATAR__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAA
           messages: [{ role: "user", content: "请回复：连接成功" }],
           max_tokens: 256,
         });
+        if (testEpoch !== renderEpoch) return;
 
         toast("连接成功");
         showConfigView();
       } catch (err) {
-        setContentError(`测试失败：\n${err.message || err}`);
+        setContentError(`测试失败：\n${err.message || err}`, testEpoch);
       }
     });
 
@@ -1623,10 +1640,11 @@ globalThis.__BILI_AVATAR__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAA
       return;
     }
 
+    const epoch = beginRender();
     setActiveModule("summary");
 
     if (latestSummaryText && !force) {
-      setContentMarkdown(latestSummaryText);
+      setContentMarkdown(latestSummaryText, { epoch });
       toast("已显示上次 AI 总结。如需重新生成，请点「重新生成」");
       return;
     }
@@ -1641,21 +1659,22 @@ globalThis.__BILI_AVATAR__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAA
       isGenerating = true;
 
       if (!latestSubtitleText) {
-        setContentLoading("正在识别当前播放器视频并读取字幕...");
+        setContentLoading("正在识别当前播放器视频并读取字幕...", epoch);
         latestSubtitleText = await loadSubtitle();
+        if (epoch !== renderEpoch) return;
       }
 
-      setSubtitleInfo(`已读取当前播放器字幕：${latestSubtitleText.length} 字`);
+      setSubtitleInfo(`已读取当前播放器字幕：${latestSubtitleText.length} 字`, "", epoch);
 
       if (!force) {
         const cached = getCachedSummary(latestSubtitleText);
         if (cached) {
-          setContentMarkdown(cached, { saveAsSummary: true });
+          setContentMarkdown(cached, { saveAsSummary: true, epoch });
           return;
         }
       }
 
-      setContentLoading(force ? "正在重新生成 AI 总结..." : "正在首次生成 AI 总结...");
+      setContentLoading(force ? "正在重新生成 AI 总结..." : "正在首次生成 AI 总结...", epoch);
 
       const chunks = splitSubtitle(latestSubtitleText);
       let partials = [];
@@ -1665,27 +1684,29 @@ globalThis.__BILI_AVATAR__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAA
       } else {
         partials = await runWithConcurrency(
           chunks.map((chunk, index) => async () => {
-            setContentLoading(`正在总结分段 ${index + 1}/${chunks.length}...`);
+            setContentLoading(`正在总结分段 ${index + 1}/${chunks.length}...`, epoch);
             return summarizeChunk(chunk, index + 1, chunks.length);
           }),
           2,
         );
       }
+      if (epoch !== renderEpoch) return;
 
       let finalText;
 
       if (partials.length === 1) {
         finalText = partials[0];
       } else {
-        setContentLoading("正在整合分段总结...");
+        setContentLoading("正在整合分段总结...", epoch);
         finalText = await mergeSummaries(partials);
       }
+      if (epoch !== renderEpoch) return;
 
-      setContentMarkdown(finalText, { saveAsSummary: true });
+      setContentMarkdown(finalText, { saveAsSummary: true, epoch });
       setCachedSummary(latestSubtitleText, finalText);
       toast(force ? "已重新生成总结" : "首次总结完成");
     } catch (err) {
-      setContentError(`生成失败：\n${err.message || err}`);
+      setContentError(`生成失败：\n${err.message || err}`, epoch);
     } finally {
       isGenerating = false;
     }
@@ -1763,18 +1784,20 @@ globalThis.__BILI_AVATAR__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAA
    * 字幕分段
    ***********************/
   async function showOutline() {
+    const epoch = beginRender();
     try {
       setActiveModule("subtitle");
 
       if (!latestSubtitleText) {
-        setContentLoading("正在识别当前播放器视频并读取字幕...");
+        setContentLoading("正在识别当前播放器视频并读取字幕...", epoch);
         latestSubtitleText = await loadSubtitle();
+        if (epoch !== renderEpoch) return;
       }
 
       const md = buildSubtitleSegments(latestSubtitleText);
-      setContentMarkdown(md);
+      setContentMarkdown(md, { epoch });
     } catch (err) {
-      setContentError(`生成字幕分段失败：\n${err.message || err}`);
+      setContentError(`生成字幕分段失败：\n${err.message || err}`, epoch);
     }
   }
 
@@ -1893,6 +1916,7 @@ globalThis.__BILI_AVATAR__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAA
    * 路由监听
    ***********************/
   function resetForNewVideo() {
+    const epoch = beginRender();
     latestSubtitleText = "";
     latestSummaryText = "";
     latestDisplayText = "";
@@ -1900,38 +1924,34 @@ globalThis.__BILI_AVATAR__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAA
     isGenerating = false;
 
     if (panel && isPanelOpen) {
-      setSubtitleInfo("等待读取字幕");
+      setSubtitleInfo("等待读取字幕", "", epoch);
 
       setContentHTML(`
         <p>检测到视频切换，已清空旧字幕和旧总结。</p>
         <p class="bili-ai-muted">面板会默认显示当前视频的「字幕分段」。</p>
-        <p class="bili-ai-muted">点击「AI总结」只会首次生成；已有总结时只显示缓存。</p>
+        <p class="bili-ai-muted">点击「AI总结」只会首次生成；已有总结时只显示本次会话的结果。</p>
         <p class="bili-ai-muted">只有点击「重新生成」才会重新请求 AI。</p>
-      `);
+      `, epoch);
 
       setActiveModule("subtitle");
 
       setTimeout(() => {
-        if (isPanelOpen) {
+        if (isPanelOpen && epoch === renderEpoch) {
           showDefaultSubtitleSegments();
         }
-      }, 500);
+      }, 300);
     }
   }
 
   function watchUrlChange() {
-    let lastHref = location.href;
-    let lastVideoKey = getCurrentVideoKey();
+    // 以 URL 的 BV/av + 分P 判断是否换视频，忽略查询参数与预加载 cid 的变化
+    let lastVideoKey = getVideoCacheKey();
 
     setInterval(() => {
-      const currentHref = location.href;
-      const currentVideoKey = getCurrentVideoKey();
-
-      if (currentHref !== lastHref || currentVideoKey !== lastVideoKey) {
-        lastHref = currentHref;
+      const currentVideoKey = getVideoCacheKey();
+      if (currentVideoKey !== lastVideoKey) {
         lastVideoKey = currentVideoKey;
-
-        setTimeout(resetForNewVideo, 800);
+        resetForNewVideo();
       }
     }, 600);
   }

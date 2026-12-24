@@ -1,0 +1,175 @@
+#bili-ai-summary-panel {
+  width: 100%;
+  min-height: 0;
+  background: var(--bili-bg);
+  color: var(--bili-text);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 标题栏 .bili-app-head 及其按钮、副标题由 styles/common.css 统一维护 */
+.bili-ai-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: 14px;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.bili-ai-content h1,
+.bili-ai-content h2,
+.bili-ai-content h3 {
+  margin: 12px 0 8px;
+  line-height: 1.4;
+}
+
+.bili-ai-content h1 {
+  font-size: 18px;
+}
+.bili-ai-content h2 {
+  font-size: 16px;
+}
+.bili-ai-content h3 {
+  font-size: 15px;
+}
+.bili-ai-content p {
+  margin: 8px 0;
+}
+.bili-ai-content ul {
+  padding-left: 20px;
+  margin: 8px 0;
+}
+.bili-ai-content li {
+  margin: 4px 0;
+}
+
+.bili-ai-content code {
+  background: var(--bili-surface);
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.bili-ai-time {
+  display: inline-block;
+  padding: 1px 7px;
+  margin-right: 4px;
+  border-radius: 999px;
+  background: rgba(0, 161, 214, 0.12);
+  color: var(--bili-primary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.bili-ai-time:hover {
+  background: rgba(0, 161, 214, 0.22);
+  color: #008ac0;
+}
+
+.bili-ai-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--bili-muted);
+  padding: 26px 8px;
+  text-align: center;
+}
+
+.bili-ai-spinner {
+  width: 26px;
+  height: 26px;
+  border: 3px solid rgba(0, 161, 214, 0.18);
+  border-top-color: var(--bili-primary);
+  border-radius: 50%;
+  animation: biliAiSpin 0.8s linear infinite;
+}
+
+@keyframes biliAiSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.bili-ai-footer {
+  flex: 0 0 auto;
+  position: sticky;
+  bottom: 0;
+  padding: 10px;
+  background: var(--bili-bg);
+  border-top: 1px solid var(--bili-border);
+  display: flex;
+  gap: 8px;
+}
+
+.bili-ai-footer button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 8px 4px;
+}
+
+.bili-ai-config {
+  display: grid;
+  gap: 10px;
+}
+
+/* 配置面板前两项（当前 API 配置 + 配置名称）并排一行 */
+.bili-ai-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.bili-ai-field label {
+  display: block;
+  font-size: 12px;
+  color: var(--bili-muted);
+  margin-bottom: 4px;
+}
+
+.bili-ai-field input,
+.bili-ai-field select,
+.bili-ai-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--bili-border);
+  border-radius: 8px;
+  padding: 8px 9px;
+  outline: none;
+  font-size: 13px;
+  background: var(--bili-bg);
+  color: var(--bili-text);
+}
+
+.bili-ai-field textarea {
+  min-height: 150px;
+  resize: vertical;
+  line-height: 1.5;
+  font-family: inherit;
+}
+
+.bili-ai-config-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bili-ai-config-actions button {
+  padding: 8px 10px;
+}
+
+.bili-ai-error {
+  color: var(--bili-err);
+  white-space: pre-wrap;
+}
+
+.bili-ai-muted {
+  color: var(--bili-muted);
+  font-size: 13px;
+}

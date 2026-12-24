@@ -1,0 +1,139 @@
+#blbd-panel {
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bili-bg);
+  font-family: inherit;
+  color: var(--bili-text);
+}
+/* 标题栏 .bili-app-head 及其按钮、副标题由 styles/common.css 统一维护 */
+#blbd-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 12px 14px;
+  overflow-y: auto;
+  font-size: 13px;
+  line-height: 1.6;
+}
+#blbd-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.blbd-check-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--bili-muted);
+  cursor: pointer;
+  user-select: none;
+}
+.blbd-check-all input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  cursor: pointer;
+}
+#blbd-opts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+#blbd-opts label {
+  display: block;
+  font-size: 11px;
+  color: var(--bili-muted);
+  margin-bottom: 2px;
+}
+#blbd-opts input,
+#blbd-opts select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 5px 6px;
+  border: 1px solid var(--bili-border);
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: inherit;
+  background: var(--bili-bg);
+}
+#blbd-opts input:focus,
+#blbd-opts select:focus {
+  outline: none;
+  border-color: var(--bili-primary);
+}
+#blbd-list {
+  background: var(--bili-card);
+  border-radius: 6px;
+  padding: 8px;
+  margin-bottom: 10px;
+  max-height: 180px;
+  overflow-y: auto;
+  border: 1px solid var(--bili-border);
+}
+#blbd-list .blbd-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  font-size: 12px;
+}
+#blbd-list .blbd-item input {
+  margin: 0;
+}
+#blbd-list .blbd-item .t {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+#blbd-list .blbd-empty {
+  color: var(--bili-muted);
+  font-size: 12px;
+  text-align: center;
+  padding: 10px 0;
+}
+#blbd-actions {
+  display: flex;
+  gap: 8px;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+#blbd-actions button {
+  padding: 5px 8px;
+  white-space: nowrap;
+}
+#blbd-stop:not(:disabled) {
+  background: var(--bili-err);
+  color: #fff;
+}
+#blbd-stop:not(:disabled):hover {
+  background: #e04375;
+}
+#blbd-log:empty {
+  display: none;
+}
+#blbd-log {
+  background: var(--bili-card);
+  border-radius: 6px;
+  padding: 8px;
+  max-height: 160px;
+  overflow-y: auto;
+  font-size: 12px;
+  color: var(--bili-muted);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+#blbd-log .ok {
+  color: var(--bili-ok);
+}
+#blbd-log .err {
+  color: var(--bili-err);
+}
+#blbd-log .warn {
+  color: var(--bili-warn);
+}

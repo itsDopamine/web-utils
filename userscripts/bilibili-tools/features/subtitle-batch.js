@@ -1,66 +1,42 @@
-// ==UserScript==
-// @name         B站合集/多P字幕批量下载
-// @namespace    https://github.com/itsDopamine/web-utils
-// @version      1.0.1
-// @description  批量下载 B站「合集(ugc_season) / 多P视频」中各分P的字幕（AI字幕优先）。内置限流：每批下载 N 份后休息若干秒，防止被风控封控。参考 BLSubSum（字幕接口）与 super_video_helper_cat（分P信息）。
-// @author       xunuo
-// @match        https://www.bilibili.com/video/*
-// @grant        GM_xmlhttpRequest
-// @grant        GM_getValue
-// @grant        GM_setValue
-// @connect      api.bilibili.com
-// @connect      aisubtitle.hdslb.com
-// @connect      *.hdslb.com
-// @license      MIT
-// @run-at       document-idle
-// ==/UserScript==
+/* 模块：B站合集/多P字幕批量下载
+ * 公共字幕读取逻辑位于 core/bilibili-subtitle-core.js。
+ * 通过 globalThis.__BILI_APP__.registerFeature 注册为独立功能模块。
+ */
 (function () {
   "use strict";
 
-  const API = "https://api.bilibili.com";
+  const core = globalThis.__BILI_SUB_CORE__;
+  const app = globalThis.__BILI_APP__;
   const $ = (sel, root = document) => root.querySelector(sel);
 
   // ---------------- 限流相关配置（可在面板里改） ----------------
   const LIMIT = {
-    batchSize: 10,     // 每批最多下载几份
-    batchDelay: 2000,  // 每批之间的休息时间（毫秒）
-    interDelay: 300,   // 单份之间的小间隔（毫秒），进一步降低请求频率
+    batchSize: 10, // 每批最多下载几份
+    batchDelay: 2000, // 每批之间的休息时间（毫秒）
+    interDelay: 300, // 单份之间的小间隔（毫秒），进一步降低请求频率
   };
 
-  // ---------------- 小工具 ----------------
-  function gmFetchJSON(url) {
-    return new Promise((resolve, reject) => {
-      GM_xmlhttpRequest({
-        method: "GET",
-        url,
-        timeout: 30000,
-        headers: { Accept: "application/json" },
-        onload: (r) => {
-          try {
-            resolve(JSON.parse(r.responseText));
-          } catch (e) {
-            reject(new Error("响应不是 JSON：" + r.responseText.slice(0, 120)));
-          }
-        },
-        onerror: () => reject(new Error("网络请求失败：" + url)),
-        ontimeout: () => reject(new Error("请求超时：" + url)),
-      });
+  const safeName = (s) => (s || "").replace(/[\\/:*?"<>|]/g, "_").slice(0, 50);
+  let stopRequested = false;
+
+  // 可被「停止下载」随时打断的等待
+  function abortSleep(ms) {
+    return new Promise((resolve) => {
+      const start = Date.now();
+      const timer = setInterval(() => {
+        if (stopRequested || Date.now() - start >= ms) {
+          clearInterval(timer);
+          resolve();
+        }
+      }, 100);
     });
   }
 
-  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-  const safeName = (s) => (s || "").replace(/[\\/:*?"<>|]/g, "_").slice(0, 50);
-
   // ---------------- 分P信息 ----------------
-  function getBvid() {
-    const m = location.pathname.match(/\/video\/(BV[0-9A-Za-z]+|av\d+)/);
-    return m ? m[1] : null;
-  }
-
   // 返回 { type: 'season'|'pages'|'single', title, parts: [{bvid,cid,part,idx,seasonTitle,section}] }
   async function getParts(bvid) {
-    const j = await gmFetchJSON(`${API}/x/web-interface/view?bvid=${bvid}`);
+    const param = /^BV/i.test(bvid) ? `bvid=${bvid}` : `aid=${bvid.replace(/^av/i, "")}`;
+    const j = await core.gmFetchJSON(`${core.API}/x/web-interface/view?${param}`);
     if (j.code !== 0) throw new Error(`获取视频信息失败: ${j.code} ${j.message}`);
     const data = j.data;
     const title = data.title;
@@ -107,39 +83,7 @@
     };
   }
 
-  // ---------------- 字幕获取 ----------------
-  async function listSubtitleTracks(bvid, cid) {
-    const j = await gmFetchJSON(`${API}/x/player/wbi/v2?bvid=${bvid}&cid=${cid}`);
-    if (j.code !== 0) throw new Error(`字幕接口失败: ${j.code} ${j.message}`);
-    const d = j.data || {};
-    if (d.need_login_subtitle) throw new Error("该分P字幕需要登录");
-    const subs = (d.subtitle && d.subtitle.subtitles) || [];
-    return subs.filter((s) => s.subtitle_url && s.lan);
-  }
-
-  function pickTrack(subs, pref) {
-    if (pref && pref !== "auto") {
-      const hit =
-        pref === "ai"
-          ? subs.find((s) => String(s.lan).startsWith("ai-"))
-          : subs.find((s) => s.lan === pref);
-      if (hit) return hit;
-    }
-    // 自动：ai-zh > ai-en > 任意 ai- > 第一个
-    return (
-      subs.find((s) => s.lan === "ai-zh") ||
-      subs.find((s) => s.lan === "ai-en") ||
-      subs.find((s) => String(s.lan).startsWith("ai-")) ||
-      subs[0]
-    );
-  }
-
-  async function fetchSubtitleBody(track) {
-    const url = track.subtitle_url.startsWith("//") ? "https:" + track.subtitle_url : track.subtitle_url;
-    const j = await gmFetchJSON(url); // auth_key 签名 URL，无需额外 cookie
-    return j.body || [];
-  }
-
+  // ---------------- 字幕获取（复用共享核心） ----------------
   // ---------------- 字幕格式转换 ----------------
   function secToSrtTime(sec) {
     const ms = Math.max(0, Math.round(sec * 1000));
@@ -152,11 +96,7 @@
   }
 
   function toSRT(body) {
-    return (
-      body
-        .map((e, i) => `${i + 1}\n${secToSrtTime(e.from)} --> ${secToSrtTime(e.to)}\n${e.content}`)
-        .join("\n\n") + "\n"
-    );
+    return body.map((e, i) => `${i + 1}\n${secToSrtTime(e.from)} --> ${secToSrtTime(e.to)}\n${e.content}`).join("\n\n") + "\n";
   }
 
   function toTXT(body, gap) {
@@ -202,19 +142,33 @@
   async function batchDownload(parts, opts) {
     let done = 0;
     let skipped = 0;
+    let loginBlocked = false;
     const skippedList = [];
     const combined = [];
     const total = parts.length;
 
     for (let i = 0; i < total; i++) {
+      if (stopRequested) {
+        log("⏹ 已手动停止下载", "warn");
+        break;
+      }
       const part = parts[i];
       const n = i + 1;
       log(`[${n}/${total}] 处理：${part.part}`);
       try {
-        const tracks = await listSubtitleTracks(part.bvid, part.cid);
-        if (!tracks.length) throw new Error("无字幕轨道");
-        const track = pickTrack(tracks, opts.trackPref);
-        const body = await fetchSubtitleBody(track);
+        const bvid = /^BV/i.test(part.bvid || "") ? part.bvid : "";
+        const aid = /^av/i.test(part.bvid || "") ? part.bvid.replace(/^av/i, "") : "";
+        const tracks = await core.listSubtitleTracks(bvid, part.cid, aid);
+        if (!tracks.length) {
+          const info = await core.explainNoSubtitle();
+          if (info.needLogin) {
+            loginBlocked = true;
+            app.notifyNotLoggedIn();
+          }
+          throw new Error(info.message);
+        }
+        const track = core.pickTrack(tracks, opts.trackPref);
+        const body = await core.fetchSubtitleBody(track);
         if (!body.length) throw new Error("字幕内容为空");
 
         const content = renderContent(body, opts.format, opts.mergeGap);
@@ -225,80 +179,57 @@
 
         triggerDownload(fname, content, opts.format);
         if (opts.combine) {
-          combined.push(
-            `\n\n========== [${part.idx}] ${part.part} (轨道:${track.lan}) ==========\n\n${content}`
-          );
+          combined.push(`\n\n========== [${part.idx}] ${part.part} (轨道:${track.lan}) ==========\n\n${content}`);
         }
         done++;
         log(`  ✅ ${fname}（${content.length} 字，轨道 ${track.lan}）`, "ok");
       } catch (e) {
+        if (e?.needLogin) {
+          loginBlocked = true;
+          app.notifyNotLoggedIn();
+        }
         skipped++;
         skippedList.push(`${part.part}：${e.message}`);
         log(`  ❌ ${part.part} - ${e.message}`, "err");
+      }
+
+      if (loginBlocked) {
+        log("⏹ 检测到未登录，已停止后续分P下载；请先登录 B站 后重试", "warn");
+        break;
       }
 
       // —— 限流：每批 batchSize 份后休息 batchDelay，最后一批不休息 ——
       const processed = i + 1;
       if (processed % opts.batchSize === 0 && processed < total) {
         log(`⏸ 已处理 ${processed} 份，休息 ${opts.batchDelay / 1000}s 防止封控…`, "warn");
-        await sleep(opts.batchDelay);
+        await abortSleep(opts.batchDelay);
       } else if (opts.interDelay && processed < total) {
-        await sleep(opts.interDelay);
+        await abortSleep(opts.interDelay);
+      }
+      if (stopRequested) {
+        log("⏹ 已手动停止下载", "warn");
+        break;
       }
     }
 
-    if (opts.combine && combined.length) {
+    if (opts.combine && combined.length && !stopRequested && !loginBlocked) {
       const base = safeName(parts[0].seasonTitle || "合集").slice(0, 40);
       triggerDownload(`${base}_合并字幕.${extOf(opts.format)}`, combined.join(""), opts.format);
       log("📦 已生成合并字幕文件", "ok");
     }
 
-    log(`🏁 完成：成功 ${done} 份，跳过 ${skipped} 份`, "ok");
+    const status = loginBlocked ? "已因未登录中止" : stopRequested ? "已停止" : "完成";
+    log(`🏁 ${status}：成功 ${done} 份，跳过 ${skipped} 份`, loginBlocked ? "warn" : "ok");
     if (skippedList.length) log("跳过清单：\n" + skippedList.join("\n"), "err");
   }
 
   // ---------------- UI ----------------
-  const CSS = `
-#blbd-fab{position:fixed;right:18px;bottom:140px;z-index:99999;background:#00a1d6;color:#fff;border:none;
-  border-radius:20px;padding:8px 14px;font-size:13px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3);font-family:inherit}
-#blbd-fab:hover{background:#33b3e0}
-#blbd-panel{position:fixed;right:18px;bottom:184px;z-index:99999;width:440px;max-height:78vh;display:none;
-  flex-direction:column;background:#fff;border-radius:10px;box-shadow:0 4px 24px rgba(0,0,0,.25);font-family:inherit;color:#18191c}
-#blbd-panel.open{display:flex}
-#blbd-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #e3e5e7}
-#blbd-head b{font-size:14px}
-#blbd-head .blbd-x{cursor:pointer;border:none;background:none;font-size:16px;color:#61666d}
-#blbd-body{padding:12px 14px;overflow-y:auto;font-size:13px;line-height:1.6}
-#blbd-sub{color:#61666d;font-size:12px;margin-bottom:8px;word-break:break-all}
-#blbd-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-#blbd-opts label{display:block;font-size:11px;color:#61666d;margin-bottom:2px}
-#blbd-opts input,#blbd-opts select{width:100%;box-sizing:border-box;padding:5px 6px;border:1px solid #e3e5e7;
-  border-radius:6px;font-size:12px;font-family:inherit;background:#fff}
-#blbd-opts input:focus,#blbd-opts select:focus{outline:none;border-color:#00a1d6}
-#blbd-list{background:#f6f7f8;border-radius:6px;padding:8px;margin-bottom:10px;max-height:200px;overflow-y:auto;
-  border:1px solid #e3e5e7}
-#blbd-list .blbd-item{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:12px}
-#blbd-list .blbd-item input{margin:0}
-#blbd-list .blbd-item .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
-#blbd-list .blbd-empty{color:#9499a0;font-size:12px;text-align:center;padding:10px 0}
-#blbd-actions{display:flex;gap:8px;margin-bottom:8px}
-#blbd-actions button{flex:1;padding:7px 0;border:none;border-radius:6px;background:#00a1d6;color:#fff;
-  font-size:13px;cursor:pointer}
-#blbd-actions button:disabled{background:#c9d3dc;color:#fff;cursor:not-allowed}
-#blbd-actions .ghost{background:#fff;color:#18191c;border:1px solid #e3e5e7}
-#blbd-row{display:flex;gap:8px;margin-bottom:8px}
-#blbd-row button{flex:1;padding:5px 0;border:1px solid #e3e5e7;border-radius:6px;background:#fff;color:#61666d;
-  font-size:12px;cursor:pointer}
-#blbd-row button:hover{border-color:#00a1d6;color:#00a1d6}
-#blbd-log{background:#f6f7f8;border-radius:6px;padding:8px;max-height:160px;overflow-y:auto;font-size:12px;
-  color:#61666d;white-space:pre-wrap;word-break:break-word}
-#blbd-log .ok{color:#2ac864}
-#blbd-log .err{color:#f25d8e}
-#blbd-log .warn{color:#f6a609}
-`;
 
   let panelBuilt = false;
   let allParts = []; // 当前加载的全部分P
+  let cachedMeta = null;
+  let cachedBvid = null;
+  let loadingParts = false;
 
   function log(msg, cls = "") {
     const box = $("#blbd-log");
@@ -310,24 +241,24 @@
     box.scrollTop = box.scrollHeight;
   }
 
-  function buildUI() {
+  function buildUI(container) {
     if (panelBuilt) return;
     panelBuilt = true;
-
-    const style = document.createElement("style");
-    style.textContent = CSS;
-    document.head.appendChild(style);
-
-    const fab = document.createElement("button");
-    fab.id = "blbd-fab";
-    fab.textContent = "📥 字幕批量下载";
 
     const panel = document.createElement("div");
     panel.id = "blbd-panel";
     panel.innerHTML = `
-      <div id="blbd-head"><b>合集字幕批量下载</b><span><button id="blbd-close" class="blbd-x">✕</button></span></div>
+      <div id="blbd-head" class="bili-app-head">
+        <div class="bili-app-head-title">
+          <b>合集字幕批量下载</b>
+          <div id="blbd-sub" class="bili-app-head-sub" title="正在加载分P列表中…">正在加载分P列表中…</div>
+        </div>
+        <div class="bili-app-head-actions">
+          <button id="blbd-load" title="重新请求并刷新分P列表">重新加载分P</button>
+          <button id="blbd-close" class="blbd-x" title="关闭">✕</button>
+        </div>
+      </div>
       <div id="blbd-body">
-        <div id="blbd-sub">点击下方「加载分P」获取合集/多P列表</div>
         <div id="blbd-opts">
           <div><label>每批份数（限流）</label><input id="blbd-batchSize" type="number" min="1" max="50" value="${LIMIT.batchSize}"></div>
           <div><label>批次休息（毫秒）</label><input id="blbd-batchDelay" type="number" min="0" step="500" value="${LIMIT.batchDelay}"></div>
@@ -350,27 +281,30 @@
           </div>
           <div><label>段落合并间隔(秒,TXT用)</label><input id="blbd-gap" type="number" min="0" step="0.1" value="1.0"></div>
         </div>
+        <div id="blbd-list-head">
+          <label class="blbd-check-all" title="全选 / 全不选"><input type="checkbox" id="blbd-toggle-all" checked><span>全选</span></label>
+          <div id="blbd-actions">
+            <button id="blbd-run">开始批量下载</button>
+            <button id="blbd-stop" disabled title="中断当前批量下载">停止下载</button>
+            <button id="blbd-combine" class="ghost" title="勾选后额外生成一个合并文件">合并输出：关</button>
+          </div>
+        </div>
         <div id="blbd-list"><div class="blbd-empty">尚未加载分P列表</div></div>
-        <div id="blbd-row">
-          <button id="blbd-selall">全选</button>
-          <button id="blbd-selnone">全不选</button>
-          <button id="blbd-load">重新加载分P</button>
-        </div>
-        <div id="blbd-actions">
-          <button id="blbd-run">开始批量下载</button>
-          <button id="blbd-combine" class="ghost" title="勾选后额外生成一个合并文件">合并输出：关</button>
-        </div>
         <div id="blbd-log"></div>
       </div>`;
-    document.body.appendChild(fab);
-    document.body.appendChild(panel);
-
-    fab.addEventListener("click", () => panel.classList.toggle("open"));
-    $("#blbd-close").addEventListener("click", () => panel.classList.remove("open"));
-    $("#blbd-load").addEventListener("click", loadParts);
-    $("#blbd-selall").addEventListener("click", () => setAllChecks(true));
-    $("#blbd-selnone").addEventListener("click", () => setAllChecks(false));
+    container.appendChild(panel);
+    $("#blbd-close").addEventListener("click", () => app.close());
+    $("#blbd-load").addEventListener("click", () => loadParts(true));
+    $("#blbd-toggle-all").addEventListener("change", (e) => setAllChecks(e.target.checked));
+    $("#blbd-list").addEventListener("change", updateToggleAllLabel);
     $("#blbd-run").addEventListener("click", runBatch);
+    $("#blbd-stop").addEventListener("click", () => {
+      if (!stopRequested) {
+        stopRequested = true;
+        $("#blbd-stop").disabled = true;
+        log("正在停止…", "warn");
+      }
+    });
 
     let combineOn = false;
     $("#blbd-combine").addEventListener("click", () => {
@@ -380,15 +314,37 @@
     window.__blbdCombine = () => combineOn;
   }
 
+  function getCheckboxes() {
+    return Array.from(document.querySelectorAll("#blbd-list input[type=checkbox]"));
+  }
+
+  function areAllChecked() {
+    const boxes = getCheckboxes();
+    return boxes.length > 0 && boxes.every((c) => c.checked);
+  }
+
+  function updateToggleAllLabel() {
+    const box = $("#blbd-toggle-all");
+    if (box) box.checked = areAllChecked();
+  }
+
   function setAllChecks(val) {
-    document.querySelectorAll("#blbd-list input[type=checkbox]").forEach((c) => (c.checked = val));
+    getCheckboxes().forEach((c) => (c.checked = val));
+    updateToggleAllLabel();
+  }
+
+  function setSubInfo(text, cls = "") {
+    const sub = $("#blbd-sub");
+    if (!sub) return;
+    sub.textContent = text;
+    sub.title = text;
+    sub.className = "bili-app-head-sub" + (cls ? " " + cls : "");
   }
 
   function renderParts(meta) {
-    const sub = $("#blbd-sub");
     const list = $("#blbd-list");
     const typeName = { season: "合集", pages: "多P视频", single: "单P视频" }[meta.type] || "视频";
-    sub.textContent = `${typeName}：${meta.title}（共 ${meta.parts.length} 个分P）`;
+    setSubInfo(`${typeName}：${meta.title}（共 ${meta.parts.length} 个分P）`, "ok");
 
     if (!meta.parts.length) {
       list.innerHTML = `<div class="blbd-empty">未找到任何分P</div>`;
@@ -402,41 +358,62 @@
       item.innerHTML = `<input type="checkbox" data-i="${i}" checked><span class="t" title="${label}">${label}</span>`;
       list.appendChild(item);
     });
+    updateToggleAllLabel();
   }
 
-  async function loadParts() {
+  async function loadParts(force = false) {
+    const bvid = core.getBvid();
     const logBox = $("#blbd-log");
-    logBox.innerHTML = "";
-    const bvid = getBvid();
     if (!bvid) {
-      log("❌ 无法从地址解析 BV 号", "err");
+      if (logBox) logBox.innerHTML = "";
+      setSubInfo("无法从地址解析 BV 号", "err");
       return;
     }
-    log("加载分P列表中…");
+    if (!force && cachedMeta && cachedBvid === bvid) {
+      allParts = cachedMeta.parts;
+      renderParts(cachedMeta);
+      if (logBox) logBox.innerHTML = "";
+      return;
+    }
+    if (loadingParts) return;
+    loadingParts = true;
+    if (logBox) logBox.innerHTML = "";
+    setSubInfo("正在加载分P列表中…", "loading");
     try {
       const meta = await getParts(bvid);
       allParts = meta.parts;
+      cachedMeta = meta;
+      cachedBvid = bvid;
       renderParts(meta);
-      log(`✅ 已加载 ${meta.parts.length} 个分P（${meta.type}）`, "ok");
+      if (logBox) logBox.innerHTML = "";
     } catch (e) {
-      log("❌ " + e.message, "err");
+      setSubInfo(`分P读取失败：${e.message}（可点击「重新加载分P」重试）`, "err");
+      if (logBox) logBox.innerHTML = "";
+    } finally {
+      loadingParts = false;
     }
   }
 
   async function runBatch() {
     if (!allParts.length) {
-      log("请先「加载分P」", "err");
+      log("请先「重新加载分P」", "err");
       return;
     }
-    const checked = Array.from(document.querySelectorAll("#blbd-list input[type=checkbox]:checked")).map((c) =>
-      allParts[+c.dataset.i]
-    );
+    const checked = Array.from(document.querySelectorAll("#blbd-list input[type=checkbox]:checked")).map((c) => allParts[+c.dataset.i]);
     if (!checked.length) {
       log("未勾选任何分P", "err");
       return;
     }
+    if ((await core.isLoggedIn()) === false) {
+      app.notifyNotLoggedIn();
+      log("⏹ 未登录 B站，已阻止批量下载；请先登录 B站 后重试", "err");
+      return;
+    }
     const runBtn = $("#blbd-run");
+    const stopBtn = $("#blbd-stop");
+    stopRequested = false;
     runBtn.disabled = true;
+    stopBtn.disabled = false;
     try {
       const opts = {
         trackPref: $("#blbd-track").value,
@@ -453,12 +430,20 @@
       log("❌ " + e.message, "err");
     } finally {
       runBtn.disabled = false;
+      stopBtn.disabled = true;
     }
   }
 
   // ---------------- 启动 ----------------
   function boot() {
-    if (getBvid()) buildUI();
+    if (!core.getBvid()) return;
+    app.registerFeature({
+      id: "batch",
+      title: "批量下载",
+      icon: "⬇",
+      mount: buildUI,
+      onActivate: () => loadParts(false),
+    });
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);

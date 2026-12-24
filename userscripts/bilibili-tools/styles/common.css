@@ -1,0 +1,166 @@
+/* 公共样式（唯一维护处）：配色变量、按钮、表单、滚动条、深色模式 */
+.bili-app-panel {
+  --bili-bg: #fff;
+  --bili-card: #f6f7f8;
+  --bili-surface: #f1f2f3;
+  --bili-surface-hover: #e3e5e7;
+  --bili-text: #18191c;
+  --bili-muted: #61666d;
+  --bili-border: #e3e5e7;
+  --bili-primary: #00a1d6;
+  --bili-primary-hover: #0092c2;
+  --bili-disabled: #c9d3dc;
+  --bili-scrollbar: rgba(0, 0, 0, 0.2);
+  --bili-scrollbar-hover: rgba(0, 0, 0, 0.38);
+  --bili-ok: #2ac864;
+  --bili-warn: #f6a609;
+  --bili-err: #f25d8e;
+  --bili-panel-min-height: 440px;
+  --bili-panel-max-height: 540px;
+}
+
+html[data-theme="dark"] .bili-app-panel,
+body.dark .bili-app-panel {
+  --bili-bg: #202124;
+  --bili-card: #292a2d;
+  --bili-surface: #3a3b3f;
+  --bili-surface-hover: #4a4b50;
+  --bili-text: #e3e5e7;
+  --bili-muted: #a2a7ad;
+  --bili-border: rgba(255, 255, 255, 0.12);
+  --bili-scrollbar: rgba(255, 255, 255, 0.24);
+  --bili-scrollbar-hover: rgba(255, 255, 255, 0.42);
+}
+
+/* 面板高度只由可用空间与统一 min/max 决定，与当前 Tab 内容无关，切换 Tab 时高度恒定 */
+.bili-app-panel {
+  height: min(var(--bili-panel-max-height), var(--bili-panel-available, 100vh));
+  min-height: min(var(--bili-panel-min-height), var(--bili-panel-available, 100vh));
+  max-height: var(--bili-panel-max-height);
+}
+
+/* 各模块标题栏统一高度与副标题单行省略 */
+.bili-app-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--bili-border);
+}
+.bili-app-head-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.bili-app-head-title b {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+.bili-app-head-sub {
+  height: 16px;
+  line-height: 16px;
+  font-size: 11px;
+  color: var(--bili-muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bili-app-head-sub.loading {
+  color: var(--bili-ok);
+}
+.bili-app-head-sub.ok {
+  color: var(--bili-primary);
+}
+.bili-app-head-sub.err {
+  color: var(--bili-err);
+}
+.bili-app-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+.bili-app-head-actions button {
+  padding: 5px 8px;
+  white-space: nowrap;
+}
+
+.bili-app-panel button {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bili-text);
+  background: var(--bili-surface);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.bili-app-panel button:hover {
+  background: var(--bili-surface-hover);
+}
+
+.bili-app-panel button.primary,
+.bili-app-panel button.active,
+.bili-app-panel #blbd-run {
+  background: var(--bili-primary);
+  color: #fff;
+}
+
+.bili-app-panel button.primary:hover,
+.bili-app-panel button.active:hover,
+.bili-app-panel #blbd-run:hover {
+  background: var(--bili-primary-hover);
+}
+
+.bili-app-panel button:disabled {
+  background: var(--bili-disabled);
+  color: #fff;
+  cursor: not-allowed;
+}
+
+.bili-app-panel input,
+.bili-app-panel select,
+.bili-app-panel textarea {
+  border-color: var(--bili-border);
+  color: var(--bili-text);
+}
+
+.bili-app-panel input:focus,
+.bili-app-panel select:focus,
+.bili-app-panel textarea:focus {
+  border-color: var(--bili-primary);
+}
+
+.bili-app-panel,
+.bili-app-panel * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--bili-scrollbar) transparent;
+}
+
+.bili-app-panel ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.bili-app-panel ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.bili-app-panel ::-webkit-scrollbar-thumb {
+  background: var(--bili-scrollbar);
+  border: 2px solid transparent;
+  border-radius: 99px;
+  background-clip: content-box;
+}
+
+.bili-app-panel ::-webkit-scrollbar-thumb:hover {
+  background: var(--bili-scrollbar-hover);
+  background-clip: content-box;
+}

@@ -25,12 +25,12 @@ web-utils/
 2. 安装脚本时**使用 GitHub Raw 链接**，而不是本地文件，这样脚本管理器才能检查更新：
 
 ```text
-https://raw.githubusercontent.com/<你的GitHub用户名>/web-utils/main/userscripts/bilibili-subtitle-batch-download.user.js
+https://raw.githubusercontent.com/itsDopamine/web-utils/main/userscripts/bilibili-subtitle-batch-download.user.js
 ```
 
 3. 后续修改推送到 `main` 分支后，在脚本管理器中执行「检查更新」即可同步（更新依据为脚本头部的 `@version`）。
 
-> 首次推送到 GitHub 前，请把脚本头部的 `@namespace` 从占位地址改为实际的仓库地址，便于脚本管理器正确识别同名脚本。
+> 脚本头部的 `@namespace` 已设为 `https://github.com/itsDopamine/web-utils`，与仓库地址保持一致，便于脚本管理器正确识别同名脚本。
 
 ## 新增脚本约定
 

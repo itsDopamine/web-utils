@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         B站合集/多P字幕批量下载
-// @namespace    https://github.com/xxx
+// @namespace    https://github.com/itsDopamine/web-utils
 // @version      1.0.1
 // @description  批量下载 B站「合集(ugc_season) / 多P视频」中各分P的字幕（AI字幕优先）。内置限流：每批下载 N 份后休息若干秒，防止被风控封控。参考 BLSubSum（字幕接口）与 super_video_helper_cat（分P信息）。
 // @author       xunuo

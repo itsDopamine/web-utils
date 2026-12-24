@@ -11,7 +11,9 @@ const pkgPath = path.join(root, 'package.json');
 const configPath = path.resolve(root, '..', '..', '.release.json');
 const configRelative = path.relative(root, configPath);
 const VERSION_RE = /^\d+\.\d+\.\d+$/;
-const TAG_PREFIX = 'api-capture/v';
+const REPO_TAG_RE = /^v\d+\.\d+\.\d+$/;
+// vX.Y.Z 是仓库发版 tag，不代表单个工具版本
+const TAG_PREFIX = 'v';
 const PUBLISH_FILES = [
   'manifest.json',
   'package.json',
@@ -75,13 +77,17 @@ function bump(version, type) {
 }
 
 function parseArgs(argv) {
-  const result = { dryRun: false, publish: false, force: false, offline: false, target: null };
-  for (const arg of argv) {
+  const result = { dryRun: false, publish: false, force: false, offline: false, target: null, repoTag: null };
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
     if (arg === '--dry-run') result.dryRun = true;
     else if (arg === '--publish') result.publish = true;
     else if (arg === '--force') result.force = true;
     else if (arg === '--offline') result.offline = true;
-    else if (arg.startsWith('--')) fail('未知参数: ' + arg);
+    else if (arg === '--tag') {
+      result.repoTag = argv[++i] || '';
+      if (!REPO_TAG_RE.test(result.repoTag)) fail('--tag 需为仓库版本 tag，如 v1.2.0');
+    } else if (arg.startsWith('--')) fail('未知参数: ' + arg);
     else if (result.target !== null) fail('只能指定一个版本号或 bump 类型');
     else result.target = arg;
   }
@@ -270,11 +276,14 @@ function changelogSection(version) {
     return '';
   }
   const lines = text.split(/\r?\n/);
-  const heading = new RegExp('^##\\s+v?' + version.replace(/\./g, '\\.') + '\\s*$');
+  const escaped = version.replace(/\./g, '\\.');
+  const heading = new RegExp('^#{2,4}\\s+(?:v?' + escaped + '\\b|API Capture Toolkit\\s+v?' + escaped + '\\b)');
   const start = lines.findIndex((line) => heading.test(line.trim()));
   if (start === -1) return '';
+  const level = (lines[start].match(/^#+/) || ['##'])[0].length;
+  const nextHeading = new RegExp('^#{1,' + level + '}\\s+');
   let end = start + 1;
-  while (end < lines.length && !/^##\s+/.test(lines[end])) end += 1;
+  while (end < lines.length && !nextHeading.test(lines[end])) end += 1;
   return lines.slice(start + 1, end).join('\n').trim();
 }
 
@@ -300,29 +309,36 @@ function releaseNotes(version, previousTag) {
   return lines.join('\n');
 }
 
-async function publishRelease(version, previousTag, auth) {
+async function publishRelease(version, previousTag, auth, repoTag) {
   console.log('[release] 运行测试');
   execSync('npm test', { cwd: root, stdio: 'inherit' });
 
   console.log('[release] 提交并推送');
   run('git', ['add', '--'].concat(PUBLISH_FILES));
   run('git', ['commit', '-m', 'chore(api-capture): release v' + version]);
-  run('git', ['tag', '-a', TAG_PREFIX + version, '-m', 'release v' + version]);
   run('git', ['push', 'origin', 'HEAD']);
-  run('git', ['push', 'origin', TAG_PREFIX + version]);
+
+  if (repoTag) {
+    run('git', ['tag', '-a', repoTag, '-m', 'release ' + repoTag]);
+    run('git', ['push', 'origin', repoTag]);
+  }
 
   const zipName = 'apicap-extension-' + version + '.zip';
   console.log('[release] 打包 ' + zipName);
   run('git', ['archive', '-o', zipName, 'HEAD',
     'manifest.json', 'devtools.html', 'devtools.js', 'panel.html', 'core', 'hosts/extension']);
 
-  console.log('[release] 上传 GitHub Release');
-  const releaseId = await ensureRelease(
-    auth.token, auth.repo, TAG_PREFIX + version, releaseNotes(version, previousTag)
-  );
-  await uploadAsset(auth.token, auth.repo, releaseId, path.join(root, zipName));
-  console.log('[release] 完成: https://github.com/' + auth.repo.owner + '/' +
-    auth.repo.name + '/releases/tag/' + TAG_PREFIX + version);
+  if (repoTag) {
+    console.log('[release] 上传 GitHub Release ' + repoTag);
+    const releaseId = await ensureRelease(
+      auth.token, auth.repo, repoTag, releaseNotes(version, previousTag)
+    );
+    await uploadAsset(auth.token, auth.repo, releaseId, path.join(root, zipName));
+    console.log('[release] 完成: https://github.com/' + auth.repo.owner + '/' +
+      auth.repo.name + '/releases/tag/' + repoTag);
+  } else {
+    console.log('[release] 完成：已推送工具版本 ' + version + '；未指定 --tag，跳过仓库 tag 与 Release');
+  }
 }
 
 async function main() {
@@ -336,13 +352,15 @@ async function main() {
   const tagVersion = latestTagVersion();
   const remoteVersion = options.offline ? null : remoteTagVersion();
   if (options.offline) {
-    console.warn('[release] --offline: 未读取远端 tag，无法保证与远端同步');
+    console.warn('[release] --offline: 未读取远端 tag');
   }
-  const tagBaseline = maxVersion([tagVersion, remoteVersion].filter(Boolean));
-  const baseline = maxVersion(fileVersions.concat(tagBaseline ? [tagBaseline] : []));
-  const previousTag = tagBaseline && tagBaseline !== '0.0.0' ? 'v' + tagBaseline : null;
-  console.log('[release] tag 基线: 本地 ' + (tagVersion || '无') + ' / 远端 ' +
-    (remoteVersion || '无') + (options.offline ? ' (offline)' : ''));
+  // 仓库 tag 只用于发版说明的上一版本引用，不作为本工具版本基线
+  const baseline = maxVersion(fileVersions);
+  const repoTagBaseline = maxVersion([tagVersion, remoteVersion].filter(Boolean));
+  const previousTag = repoTagBaseline && repoTagBaseline !== '0.0.0' ? 'v' + repoTagBaseline : null;
+  console.log('[release] 仓库 tag: 本地 ' + (tagVersion ? TAG_PREFIX + tagVersion : '无') +
+    ' / 远端 ' + (remoteVersion ? TAG_PREFIX + remoteVersion : '无') +
+    (options.offline ? ' (offline)' : ''));
 
   let next;
   if (!options.target || ['patch', 'minor', 'major'].indexOf(options.target) !== -1) {
@@ -357,8 +375,7 @@ async function main() {
     fail('参数应为 patch / minor / major 或 x.y.z，收到: ' + options.target);
   }
 
-  console.log('[release] 最新版本基线: ' + baseline +
-    (previousTag ? ' (tag ' + previousTag + ')' : ''));
+  console.log('[release] API Capture 版本基线: ' + baseline);
   console.log('[release] ' + baseline + ' -> ' + next +
     (options.dryRun ? ' (dry-run)' : ''));
 
@@ -397,7 +414,9 @@ async function main() {
       console.log('  将更新 ' + path.relative(root, item.file));
     }
     console.log('  将重建 dist/api-capture.user.js');
-    if (options.publish) console.log('  将提交、打 tag、推送并上传 Release');
+    if (options.publish) {
+      console.log('  将提交并推送' + (options.repoTag ? '、打 ' + options.repoTag + ' tag 并上传 Release' : '（不建 tag / Release）'));
+    }
     return;
   }
 
@@ -412,7 +431,7 @@ async function main() {
   console.log('  已重建 dist/api-capture.user.js');
 
   if (options.publish) {
-    await publishRelease(next, previousTag, auth);
+    await publishRelease(next, previousTag, auth, options.repoTag);
   }
 }
 

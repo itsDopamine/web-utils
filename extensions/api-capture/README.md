@@ -98,9 +98,9 @@ npm run build     # 重新生成 dist/api-capture.user.js
 
 ## 发版
 
-本子项目位于 `web-utils` 仓库的 `extensions/api-capture/`，版本号与 tag 均独立维护，使用前缀 `api-capture/vX.Y.Z`，与仓库内其他脚本/插件互不干扰。发版前请先在仓库根目录 [`CHANGELOG.md`](../../CHANGELOG.md) 补充对应版本的变更条目，Release 说明会优先取该段落。
+本子项目位于 `web-utils` 仓库的 `extensions/api-capture/`，自身版本号与仓库 tag `vX.Y.Z` 相互独立：tag 记录一次仓库发布，按需在 tag 说明与 [`CHANGELOG.md`](../../CHANGELOG.md) 中列出本次有更新的工具及其版本。发版前请先在仓库根目录 `CHANGELOG.md` 补充对应版本的变更条目，Release 说明会优先取该段落。
 
-版本号基线取 `package.json`、`manifest.json`、本地 Git tag 和**远端 Git tag**（`api-capture/vX.Y.Z`）中的最大值。远端 tag 默认通过 `git ls-remote --tags origin` 实时读取，不需要先 `git fetch --tags`；读取失败时脚本直接报错，避免用过期本地状态发版。网络不可用时可显式加 `--offline` 跳过远端读取，此时不再保证与远端同步。
+版本号基线只取 `package.json` 与 `manifest.json` 中的最大值，不从仓库 tag 推断；`--publish` 时可用 `--tag vX.Y.Z` 指定要创建的仓库 tag 与 Release。仓库原有 tag 默认通过 `git ls-remote --tags origin` 实时读取用于发版说明；网络不可用时可显式加 `--offline` 跳过远端读取。
 
 默认只同步版本号并重建产物，**不会**提交、打 tag、推送或发布：
 
@@ -126,6 +126,7 @@ npm run release:prepare -- --offline # 不读远端 tag，仅用本地状态
 ```bash
 npm run release:publish              # 等价于 release:prepare --publish
 npm run release:publish -- minor
+npm run release:publish -- 1.0.2 --tag v1.2.0 # 指定本工具版本并创建仓库 tag / Release
 npm run release:publish -- --dry-run # 预览全流程，不实际执行
 ```
 
@@ -151,7 +152,7 @@ Copy-Item ..\..\.release.example.json ..\..\.release.json
 $env:GITHUB_TOKEN = "你的 Token"
 ```
 
-`--publish` 会依次执行：运行 `npm test` → 提交版本文件与 `userscripts/api-capture.user.js` → 打 `api-capture/vX.Y.Z` tag → 推送提交与 tag → 用 `git archive` 生成 `apicap-extension-X.Y.Z.zip` → 创建 GitHub Release 并上传 ZIP。
+`--publish` 会依次执行：运行 `npm test` → 提交版本文件与 `userscripts/api-capture.user.js` → 推送提交 → 用 `git archive` 生成 `apicap-extension-X.Y.Z.zip`；仅当传入 `--tag vX.Y.Z` 时才额外打该仓库 tag、推送 tag 并创建 GitHub Release 上传 ZIP。
 
 ## 注意事项
 

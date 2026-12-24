@@ -42,18 +42,18 @@ cd userscripts/bilibili-tools && npm run build
 
 AI 总结因支持用户填写任意 OpenAI 兼容 Base URL，无法预先枚举域名，故使用 `@connect *`（仅在你主动配置 API Key 后才会向该域发请求）；批量下载独立版仍只声明必要的 B站域名。
 
-## 独立版本发布
+## 版本发布
 
-每个子项目独立维护版本号与 GitHub Release，通过 tag 前缀隔离，互不干扰：
+仓库使用 `vX.Y.Z` 版本 tag 记录一次发布；tag 版本不等于单个工具的版本号，每次发版按需在 tag 说明与 [`CHANGELOG.md`](CHANGELOG.md) 中列出本次有更新的工具及其版本。B站字幕工具三个产物（融合版 / 批量下载 / AI 总结）共用同一版本一并更新；API Capture Toolkit 独立维护版本。
 
-| 子项目                  | 版本来源                                                                    | tag 格式                     | 发版命令                                                                                                       |
-| ----------------------- | --------------------------------------------------------------------------- | ---------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| API Capture Toolkit     | `extensions/api-capture/package.json` / `manifest.json`                     | `api-capture/vX.Y.Z`         | 在 `extensions/api-capture/` 下执行 `npm run release:prepare -- --dry-run`、`npm run release:publish -- patch` |
-| B站合集/多P字幕批量下载 | `userscripts/bilibili-tools/package.json` / `scripts/build.js` 的 `VERSION` | `bilibili-subtitle/vX.Y.Z`   | 递增版本后运行 `npm run build`（在 `userscripts/bilibili-tools/` 下），再打对应前缀 tag                        |
-| B站视频字幕 AI 总结助手 | 同上                                                                        | `bilibili-ai-summary/vX.Y.Z` | 同上                                                                                                           |
-| B站字幕工具（融合版）   | 同上                                                                        | `bilibili-tools/vX.Y.Z`      | 同上                                                                                                           |
-| 其他独立油猴脚本        | 脚本头部 `@version`                                                         | `<脚本名>/vX.Y.Z`            | 递增 `@version` 并打对应前缀 tag                                                                               |
+| 子项目                  | 版本来源                                                                    | 发版命令                                                                                                       |
+| ----------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| API Capture Toolkit     | `extensions/api-capture/package.json` / `manifest.json`                     | 在 `extensions/api-capture/` 下执行 `npm run release:prepare -- --dry-run`、`npm run release:publish -- patch`（加 `--tag vX.Y.Z` 才创建仓库 tag 与 Release） |
+| B站合集/多P字幕批量下载 | `userscripts/bilibili-tools/package.json` / `scripts/build.js` 的 `VERSION` | 递增版本后运行 `npm run build`（在 `userscripts/bilibili-tools/` 下）并同步更新 `CHANGELOG.md`                 |
+| B站视频字幕 AI 总结助手 | 同上                                                                        | 同上                                                                                                           |
+| B站字幕工具（融合版）   | 同上                                                                        | 同上                                                                                                           |
+| 其他独立油猴脚本        | 脚本头部 `@version`                                                         | 递增 `@version` 并同步更新 `CHANGELOG.md`                                                                      |
 
-`npm run build` / `npm run release:prepare` 会自动把新构建的油猴脚本同步到 `userscripts/api-capture.user.js`，无需手工复制。发版脚本的 Token 配置与使用说明见 [`extensions/api-capture/README.md`](extensions/api-capture/README.md#发版)。
+构建会同步可安装产物：`npm run build`（B站工具）同步到 `userscripts/bilibili-*.user.js`，`npm run release:prepare`（API Capture）同步到 `userscripts/api-capture.user.js`，无需手工复制。发版脚本的 Token 配置与使用说明见 [`extensions/api-capture/README.md`](extensions/api-capture/README.md#发版)。
 
-每次发版前先在 [`CHANGELOG.md`](CHANGELOG.md) 对应版本下补充「新增 / 变更 / 修复」条目；`release:publish` 生成的 GitHub Release 说明会优先取该版本段落，再附上安装指引，避免直接堆砌原始提交列表。
+每次发版前先在 [`CHANGELOG.md`](CHANGELOG.md) 对应版本下补充「新增 / 变更 / 修复」条目，并按需列出本次有更新的工具；`release:publish` 生成的 GitHub Release 说明会优先取对应版本的变更段落，再附上安装指引，避免直接堆砌原始提交列表。仓库 tag 用 `git tag -a vX.Y.Z -m "release vX.Y.Z ..."` 创建，说明中列出本次更新的工具。

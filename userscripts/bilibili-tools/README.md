@@ -31,8 +31,9 @@ userscripts/bilibili-tools/
 │   └── mindmap-format.md        # 总结 + 思维导图输出协议（固定附加，不随用户 Prompt 改动）
 ├── styles/                      # 公共样式（配色变量、标题栏、面板高度、按钮、表单、滚动条、深色模式唯一来源）
 │   └── common.css
-├── assets/                      # 工具头像（圆形透明 PNG，构建时以内联 data URI 注入）
-│   └── tool-avatar.png
+├── assets/                      # 工具图标：SVG 用于页面内浮球头像，PNG 用于 @icon 元数据
+│   ├── icon.svg                 # 矢量头像，构建时 URL 编码注入 __BILI_AVATAR__
+│   └── icon.png                 # 圆形透明 PNG，构建时 base64 注入 @icon
 ├── scripts/build.js             # 按 PRODUCTS 清单组装产物
 ├── dist/                        # 构建产物（git 忽略）
 ├── package.json
@@ -48,7 +49,7 @@ userscripts/bilibili-tools/
 | `features/` | 每个模块只实现自己的业务并注册到 `globalThis.__BILI_APP__`，外壳分配容器与样式；多文件模块由 `build.js` 按序合并并统一包一层 IIFE |
 | `prompts/`  | AI 提示词外置（`summary` 默认总结 / `mindmap` 导图输出协议），构建时注入 `__BILI_PROMPTS__`，避免散落在 JS 中                  |
 | `styles/`   | 公共样式唯一来源：配色变量、标题栏与副标题、面板 min/max 高度、按钮、表单、滚动条、深色模式，构建时注入 `__BILI_COMMON_CSS__` |
-| `assets/`   | 工具头像 `tool-avatar.png`，构建时转成 data URI 注入 `__BILI_AVATAR__` 与 `@icon`，产物保持单文件可离线安装                   |
+| `assets/`   | `icon.svg` 压缩为 URL 编码 data URI 注入 `__BILI_AVATAR__`（矢量清晰、体积小）；`icon.png` 转 base64 注入 `@icon` 保证脚本管理器兼容，产物保持单文件可离线安装 |
 
 模块之间不互相引用，也不关心 UI 以何种形式组合它们。布局、顺序与产物清单统一由 `scripts/build.js` 的 `PRODUCTS` 配置决定；融合版默认 `layout: 'tabs'`、`order: ['ai', 'batch']`（AI 总结在左）。
 

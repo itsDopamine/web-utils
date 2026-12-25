@@ -18,7 +18,7 @@ web-utils/
 │   │   ├── styles/              # 公共样式（按钮/滚动条/深色模式）
 │   │   │   └── common.css
 │   │   ├── assets/              # 工具头像（内联 @icon 与浮球头像）
-│   │   │   └── tool-avatar.png
+│   │   │   └── icon.png
 │   │   ├── scripts/build.js     # 组装产物并同步
 │   │   ├── dist/                # 构建产物
 │   │   ├── package.json

@@ -18,7 +18,8 @@ const PROMPTS = {
   mindmap: "prompts/mindmap-format.md",
 };
 const COMMON_CSS = "styles/common.css";
-const AVATAR = "assets/tool-avatar.png";
+const ICON = "assets/icon.png"; // @icon 元数据：PNG 兼容性最好
+const AVATAR = "assets/icon.svg"; // 页面内浮球头像：矢量、体积小、任意 DPI 清晰
 // js 为数组时表示多文件模块：按顺序合并后由构建器统一包一层 IIFE，共享同一词法作用域
 const FEATURES = {
   batch: { js: ["features/subtitle-batch.js"], css: "features/subtitle-batch.css" },
@@ -172,7 +173,22 @@ function buildFeatureModule(id) {
   return files.length > 1 ? `(function () {${EOL}"use strict";${EOL}${EOL}${code}${EOL}})();` : code;
 }
 
-const avatarDataUri = `data:image/png;base64,${fs.readFileSync(path.join(root, AVATAR)).toString("base64")}`;
+// SVG 为纯文本，URL 编码比 base64 更短；仅转义 data URI 必需的字符
+function svgDataUri(text) {
+  const compact = text
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/\s+/g, " ")
+    .replace(/"/g, "'")
+    .replace(/%/g, "%25")
+    .replace(/#/g, "%23")
+    .replace(/</g, "%3C")
+    .replace(/>/g, "%3E")
+    .trim();
+  return `data:image/svg+xml,${compact}`;
+}
+
+const metaIconDataUri = `data:image/png;base64,${fs.readFileSync(path.join(root, ICON)).toString("base64")}`;
+const avatarDataUri = svgDataUri(fs.readFileSync(path.join(root, AVATAR), "utf8"));
 
 for (const product of PRODUCTS) {
   const moduleCodes = [
@@ -181,7 +197,7 @@ for (const product of PRODUCTS) {
     ...product.features.map(buildFeatureModule),
   ];
   const parts = [
-    buildHeader(product, avatarDataUri),
+    buildHeader(product, metaIconDataUri),
     buildConfig(product) + EOL + `globalThis.__BILI_AVATAR__ = ${JSON.stringify(avatarDataUri)};`,
     ...moduleCodes,
   ];

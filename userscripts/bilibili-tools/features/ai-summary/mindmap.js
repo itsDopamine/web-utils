@@ -387,9 +387,8 @@
         left: canvas.scrollLeft,
         top: canvas.scrollTop,
         moved: false,
+        captured: false,
       };
-      canvas.classList.add("dragging");
-      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
     });
 
     canvas.addEventListener("pointermove", (e) => {
@@ -397,7 +396,13 @@
       const dx = e.clientX - drag.x;
       const dy = e.clientY - drag.y;
       if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 4) return;
-      drag.moved = true;
+      // 确认是拖动后才捕获指针，避免普通点击的 target 被重定向到画布导致时间跳转失效
+      if (!drag.captured) {
+        drag.moved = true;
+        drag.captured = true;
+        canvas.classList.add("dragging");
+        try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+      }
       canvas.scrollLeft = drag.left - dx;
       canvas.scrollTop = drag.top - dy;
     });
@@ -405,21 +410,36 @@
     const endDrag = (e) => {
       if (!drag || drag.id !== e.pointerId) return;
       suppressClick = drag.moved;
+      if (drag.captured) {
+        try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
       drag = null;
       canvas.classList.remove("dragging");
-      try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
       setTimeout(() => { suppressClick = false; }, 0);
     };
     canvas.addEventListener("pointerup", endDrag);
     canvas.addEventListener("pointercancel", endDrag);
 
-    // 拖动结束后抑制误触发的时间跳转点击
+    // 拖动结束后抑制误触发，普通点击直接处理时间跳转，不依赖面板委托的 target
     canvas.addEventListener("click", (e) => {
       if (suppressClick) {
         e.stopPropagation();
         e.preventDefault();
+        return;
       }
-    }, true);
+      let target = e.target;
+      if (target instanceof Element && target.closest(".bili-ai-mm-canvas")) {
+        target = document.elementFromPoint(e.clientX, e.clientY) || target;
+      }
+      const timeEl = target.closest?.(".bili-ai-mm-node[data-time]");
+      if (timeEl) {
+        const seconds = Number(timeEl.dataset.time || 0);
+        if (seconds > 0) {
+          e.stopPropagation();
+          seekVideoTo(seconds);
+        }
+      }
+    });
 
     canvas.addEventListener("dblclick", (e) => {
       if (e.target.closest?.(".bili-ai-mm-node[data-time]")) return;

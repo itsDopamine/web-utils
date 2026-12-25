@@ -72,14 +72,19 @@
     $("#bili-ai-close-btn", panel).addEventListener("click", () => app.close());
 
     panel.addEventListener("click", (e) => {
-      const timeEl = e.target.closest(".bili-ai-time, .bili-ai-mm-node[data-time]");
+      let target = e.target;
+      // 指针捕获等场景下 click 的 target 可能被重定向到画布，按坐标补查真实命中元素
+      if (target instanceof Element && target.closest(".bili-ai-mm-canvas")) {
+        target = document.elementFromPoint(e.clientX, e.clientY) || target;
+      }
+      const timeEl = target.closest?.(".bili-ai-time, .bili-ai-mm-node[data-time]");
       if (timeEl) {
         const seconds = Number(timeEl.dataset.seek || timeEl.dataset.time || 0);
         if (seconds > 0) seekVideoTo(seconds);
         return;
       }
 
-      const mmBtn = e.target.closest("[data-mm]");
+      const mmBtn = target.closest?.("[data-mm]");
       if (mmBtn) handleMindmapAction(mmBtn.dataset.mm);
     });
 
@@ -266,7 +271,7 @@
   }
 
   function seekVideoTo(seconds) {
-    const video = document.querySelector("video");
+    const video = document.querySelector("video.bpx-player-video-element") || document.querySelector("video");
 
     if (!video) {
       toast("没有找到视频播放器");

@@ -251,10 +251,11 @@
   background: var(--bili-card);
   min-height: 200px;
   cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .bili-ai-mm-canvas.dragging {
   cursor: grabbing;
-  user-select: none;
 }
 .bili-ai-mm-stage {
   position: relative;
@@ -264,6 +265,12 @@
 .bili-ai-mm-svg {
   display: block;
   transform-origin: 0 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.bili-ai-mm-svg,
+.bili-ai-mm-svg * {
+  pointer-events: auto;
 }
 .bili-ai-mm-node[data-time] {
   cursor: pointer;

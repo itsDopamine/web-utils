@@ -6,14 +6,10 @@
    * 字幕分段
    ***********************/
   async function showOutline() {
-    if (isGenerating) {
-      setActiveModule("subtitle");
-      setContentLoading("正在生成总结与思维导图...");
-      return;
-    }
     const epoch = beginRender();
     try {
       setActiveModule("subtitle");
+      setReuseHint(false);
 
       if (!latestSubtitleText) {
         setContentLoading("正在识别当前播放器视频并读取字幕...", epoch);
@@ -32,16 +28,25 @@
    * 复制
    ***********************/
   async function copyCurrentResult() {
-    const text = latestDisplayText || latestSummaryText || latestSubtitleText;
+    if (isGenerating && currentModule !== "subtitle") return;
+    const target = COPY_TARGETS[currentModule] || COPY_TARGETS.summary;
+    let text = "";
+    if (currentModule === "mindmap") {
+      text = latestMindmap ? JSON.stringify(latestMindmap, null, 2) : "";
+    } else if (currentModule === "subtitle") {
+      text = latestSubtitleText ? buildSubtitleSegments(latestSubtitleText) : "";
+    } else {
+      text = latestSummaryText || "";
+    }
 
     if (!text) {
-      toast("暂无可复制内容");
+      toast(`暂无可复制的${target.label}`);
       return;
     }
 
     try {
       await navigator.clipboard.writeText(text);
-      toast("已复制当前显示内容");
+      toast(`已复制${target.label}`);
     } catch (_) {
       const textarea = document.createElement("textarea");
       textarea.value = text;
@@ -55,7 +60,7 @@
 
       try {
         document.execCommand("copy");
-        toast("已复制当前显示内容");
+        toast(`已复制${target.label}`);
       } catch (_) {
         toast("复制失败，请手动复制");
       }
@@ -74,7 +79,9 @@
     latestMindmap = null;
     latestDisplayText = "";
     currentModule = "subtitle";
-    isGenerating = false;
+    latestError = "";
+    cancelGeneration();
+    setReuseHint(false);
 
     if (panel && isPanelOpen) {
       setSubtitleInfo("等待读取字幕", "", epoch);
@@ -164,7 +171,7 @@
       },
       onActivate: () => {
         isPanelOpen = true;
-        showDefaultSubtitleSegments();
+        restorePanelView();
       },
       onDeactivate: () => {
         isPanelOpen = false;

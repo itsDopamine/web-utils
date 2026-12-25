@@ -145,11 +145,14 @@
   /***********************
    * 思维导图：AI 返回结构 + 自绘 SVG + 保存
    ***********************/
+  const MM_MIN_SCALE = 0.2;
+  const MM_MAX_SCALE = 4;
+
   function showMindmap() {
     setActiveModule("mindmap");
     mmScale = 1;
     if (isGenerating) {
-      setContentLoading("正在生成总结与思维导图...");
+      setContentLoading(GENERATING_TEXT);
       return;
     }
     if (!latestMindmap) {
@@ -157,6 +160,14 @@
       return;
     }
     setContentHTML(buildMindmapHTML(latestMindmap));
+    bindMindmapInteractions();
+    // 默认按面板宽度适配，但保留可读下限，避免过宽导图被缩成小字或一进来就大幅裁切
+    const canvas = $("#bili-ai-content .bili-ai-mm-canvas", panel);
+    const svg = $("#bili-ai-content .bili-ai-mm-svg", panel);
+    if (canvas && svg) {
+      const width = Number(svg.getAttribute("width")) || 1;
+      mmScale = clamp(canvas.clientWidth / width, 0.55, 1);
+    }
     applyMindmapScale();
   }
 
@@ -301,32 +312,136 @@
 
     return (
       `<div class="bili-ai-mm-toolbar">` +
+      `<div class="bili-ai-mm-toolbar-row">` +
       `<button data-mm="zoom-out" title="缩小">－</button>` +
-      `<button data-mm="zoom-fit" title="适应宽度">适应</button>` +
+      `<button data-mm="zoom-fit" title="适应宽度并复位">适应</button>` +
       `<button data-mm="zoom-in" title="放大">＋</button>` +
+      `<span class="bili-ai-mm-zoom" id="bili-ai-mm-zoom">100%</span>` +
       `<button class="primary" data-mm="save-svg">保存 SVG</button>` +
       `<button data-mm="save-png">保存 PNG</button>` +
       `</div>` +
-      `<div class="bili-ai-mm-canvas">${svg}</div>`
+      `<div class="bili-ai-mm-hint">拖动平移 · Ctrl+滚轮缩放 · 双击放大</div>` +
+      `</div>` +
+      `<div class="bili-ai-mm-canvas"><div class="bili-ai-mm-stage">${svg}</div></div>`
     );
   }
 
   function applyMindmapScale() {
+    const stage = $("#bili-ai-content .bili-ai-mm-stage", panel);
     const svg = $("#bili-ai-content .bili-ai-mm-svg", panel);
-    if (svg) svg.style.transform = `scale(${mmScale})`;
+    if (!svg) return;
+    mmScale = clamp(mmScale, MM_MIN_SCALE, MM_MAX_SCALE);
+    svg.style.transform = `scale(${mmScale})`;
+    if (stage) {
+      stage.style.width = `${Math.ceil(Number(svg.getAttribute("width")) * mmScale)}px`;
+      stage.style.height = `${Math.ceil(Number(svg.getAttribute("height")) * mmScale)}px`;
+    }
+    const zoomLabel = $("#bili-ai-mm-zoom", panel);
+    if (zoomLabel) zoomLabel.textContent = `${Math.round(mmScale * 100)}%`;
+  }
+
+  function mindmapCenterOffset(canvas, stage) {
+    return {
+      x: Math.max(0, (canvas.clientWidth - stage.offsetWidth) / 2),
+      y: Math.max(0, (canvas.clientHeight - stage.offsetHeight) / 2),
+    };
+  }
+
+  // 以画布内指定点（默认中心）为锚点缩放，保持该点位置不变
+  function zoomMindmapAt(canvas, targetScale, clientX, clientY) {
+    const stage = $("#bili-ai-content .bili-ai-mm-stage", panel);
+    const rect = canvas.getBoundingClientRect();
+    const px = clientX == null ? rect.width / 2 : clientX - rect.left;
+    const py = clientY == null ? rect.height / 2 : clientY - rect.top;
+    const oldScale = mmScale || 1;
+    const oldOffset = stage ? mindmapCenterOffset(canvas, stage) : { x: 0, y: 0 };
+    const contentX = (canvas.scrollLeft + px - oldOffset.x) / oldScale;
+    const contentY = (canvas.scrollTop + py - oldOffset.y) / oldScale;
+    mmScale = clamp(targetScale, MM_MIN_SCALE, MM_MAX_SCALE);
+    applyMindmapScale();
+    const newOffset = stage ? mindmapCenterOffset(canvas, stage) : { x: 0, y: 0 };
+    canvas.scrollLeft = Math.max(0, contentX * mmScale + newOffset.x - px);
+    canvas.scrollTop = Math.max(0, contentY * mmScale + newOffset.y - py);
+  }
+
+  function bindMindmapInteractions() {
+    const canvas = $("#bili-ai-content .bili-ai-mm-canvas", panel);
+    if (!canvas) return;
+
+    // Ctrl/Meta + 滚轮（含触控板捏合）连续缩放；普通滚轮仍用于原生滚动平移
+    canvas.addEventListener("wheel", (e) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      zoomMindmapAt(canvas, mmScale * Math.exp(-e.deltaY * 0.002), e.clientX, e.clientY);
+    }, { passive: false });
+
+    let drag = null;
+    let suppressClick = false;
+
+    canvas.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 || e.pointerType === "touch") return;
+      drag = {
+        id: e.pointerId,
+        x: e.clientX,
+        y: e.clientY,
+        left: canvas.scrollLeft,
+        top: canvas.scrollTop,
+        moved: false,
+      };
+      canvas.classList.add("dragging");
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!drag || drag.id !== e.pointerId) return;
+      const dx = e.clientX - drag.x;
+      const dy = e.clientY - drag.y;
+      if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+      drag.moved = true;
+      canvas.scrollLeft = drag.left - dx;
+      canvas.scrollTop = drag.top - dy;
+    });
+
+    const endDrag = (e) => {
+      if (!drag || drag.id !== e.pointerId) return;
+      suppressClick = drag.moved;
+      drag = null;
+      canvas.classList.remove("dragging");
+      try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+      setTimeout(() => { suppressClick = false; }, 0);
+    };
+    canvas.addEventListener("pointerup", endDrag);
+    canvas.addEventListener("pointercancel", endDrag);
+
+    // 拖动结束后抑制误触发的时间跳转点击
+    canvas.addEventListener("click", (e) => {
+      if (suppressClick) {
+        e.stopPropagation();
+        e.preventDefault();
+      }
+    }, true);
+
+    canvas.addEventListener("dblclick", (e) => {
+      if (e.target.closest?.(".bili-ai-mm-node[data-time]")) return;
+      zoomMindmapAt(canvas, mmScale * 1.25, e.clientX, e.clientY);
+    });
   }
 
   function handleMindmapAction(action) {
     const canvas = $("#bili-ai-content .bili-ai-mm-canvas", panel);
     const svg = $("#bili-ai-content .bili-ai-mm-svg", panel);
     if (!canvas || !svg) return;
-    if (action === "zoom-in") mmScale = Math.min(2, +(mmScale + 0.2).toFixed(2));
-    else if (action === "zoom-out") mmScale = Math.max(0.4, +(mmScale - 0.2).toFixed(2));
-    else if (action === "zoom-fit") mmScale = Math.min(1, canvas.clientWidth / Number(svg.getAttribute("width")));
+    if (action === "zoom-in") zoomMindmapAt(canvas, mmScale * 1.25);
+    else if (action === "zoom-out") zoomMindmapAt(canvas, mmScale / 1.25);
+    else if (action === "zoom-fit") {
+      mmScale = clamp(Math.min(1, canvas.clientWidth / Number(svg.getAttribute("width"))), MM_MIN_SCALE, MM_MAX_SCALE);
+      applyMindmapScale();
+      canvas.scrollLeft = 0;
+      canvas.scrollTop = 0;
+    }
     else if (action === "save-svg") return downloadMindmap("svg");
     else if (action === "save-png") return downloadMindmap("png");
     else return;
-    applyMindmapScale();
   }
 
   function mindmapBaseName() {

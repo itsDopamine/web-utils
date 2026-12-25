@@ -31,7 +31,7 @@
     </filter>
   </defs>
 
-  <circle cx="384" cy="384" r="316" fill="#18396e"/>
+  <circle cx="384" cy="384" r="384" fill="#18396e"/>
 
   <!-- Browser window -->
   <g clip-path="url(#win)">

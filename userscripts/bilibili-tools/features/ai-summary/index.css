@@ -178,23 +178,88 @@
   font-size: 13px;
 }
 
+#bili-ai-summary-panel .bili-app-head-title b {
+  display: flex;
+  align-items: center;
+  height: 20px;
+  line-height: 20px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.bili-ai-reuse-tag {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-left: 8px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--bili-surface);
+  color: var(--bili-primary);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* 思维导图 */
 .bili-ai-mm-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
   margin-bottom: 10px;
 }
-.bili-ai-mm-toolbar button {
+.bili-ai-mm-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.bili-ai-mm-toolbar-row button {
   padding: 5px 9px;
   font-size: 11px;
 }
+.bili-ai-mm-toolbar-row button.primary {
+  margin-left: auto;
+}
+.bili-ai-mm-toolbar-row button.primary + button {
+  margin-left: 0;
+}
+.bili-ai-mm-zoom {
+  min-width: 42px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--bili-muted);
+  font-variant-numeric: tabular-nums;
+}
+.bili-ai-mm-hint {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--bili-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bili-ai-content:has(.bili-ai-mm-canvas) {
+  display: flex;
+  flex-direction: column;
+}
 .bili-ai-mm-canvas {
+  flex: 1 1 auto;
+  display: flex;
   overflow: auto;
+  position: relative;
   border: 1px solid var(--bili-border);
   border-radius: 8px;
   background: var(--bili-card);
   min-height: 200px;
+  cursor: grab;
+}
+.bili-ai-mm-canvas.dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+.bili-ai-mm-stage {
+  position: relative;
+  flex: 0 0 auto;
+  margin: auto;
 }
 .bili-ai-mm-svg {
   display: block;

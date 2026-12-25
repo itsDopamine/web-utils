@@ -187,18 +187,40 @@
     return chunks;
   }
 
+  function saveSummaryResult(text, mindmap) {
+    latestSummaryText = sanitizeSummaryText(text);
+    latestMindmap = mindmap || null;
+    setCachedSummary(latestSubtitleText, latestSummaryText, latestMindmap);
+  }
+
   async function generateSummary(force = false) {
     if (isGenerating) {
-      toast("正在生成中，请稍候");
+      setActiveModule("summary");
+      setContentLoading(latestLoadingText || GENERATING_TEXT);
       return;
     }
 
+    if (currentModule === "subtitle") setActiveModule("summary");
+    const genId = ++generationId;
     const epoch = beginRender();
-    const setGenLoading = (text) => setContentLoading(currentModule === "mindmap" ? "正在生成总结与思维导图..." : text, epoch);
+    latestError = "";
+    latestLoadingText = "";
+    setReuseHint(false);
+    const releaseGeneration = () => {
+      if (genId === generationId) {
+        setGenerating(false);
+        latestLoadingText = "";
+      }
+    };
+    const setGenLoading = (text) => {
+      latestLoadingText = text;
+      setContentLoading(text, epoch);
+    };
 
     if (latestSummaryText && !force) {
+      setActiveModule("summary");
       setContentMarkdown(latestSummaryText, { epoch });
-      toast("已显示上次 AI 总结。如需重新生成，请点「重新生成」");
+      setReuseHint(true);
       return;
     }
 
@@ -209,26 +231,29 @@
     }
 
     try {
-      isGenerating = true;
+      setGenerating(true);
 
       if (!latestSubtitleText) {
         setGenLoading("正在识别当前播放器视频并读取字幕...");
         latestSubtitleText = await loadSubtitle();
-        if (epoch !== renderEpoch) return;
+        if (genId !== generationId) return;
       }
 
-      setSubtitleInfo(`已读取当前播放器字幕：${latestSubtitleText.length} 字`, "", epoch);
+      setSubtitleInfo(`已读取当前播放器字幕：${latestSubtitleText.length} 字`, "");
 
       if (!force) {
         const cached = getCachedSummary(latestSubtitleText);
         if (cached) {
+          releaseGeneration();
+          saveSummaryResult(cached.summary, cached.mindmap);
           setContentMarkdown(cached.summary, { saveAsSummary: true, mindmap: cached.mindmap, epoch });
+          setReuseHint(true);
           if (currentModule === "mindmap") showMindmap();
           return;
         }
       }
 
-      setGenLoading(force ? "正在重新生成 AI 总结..." : "正在首次生成 AI 总结...");
+      setGenLoading(GENERATING_TEXT);
 
       const chunks = splitSubtitle(latestSubtitleText);
       let partials = [];
@@ -244,7 +269,7 @@
           2,
         );
       }
-      if (epoch !== renderEpoch) return;
+      if (genId !== generationId) return;
 
       let finalRaw;
 
@@ -254,17 +279,25 @@
         setGenLoading("正在整合分段总结...");
         finalRaw = await mergeSummaries(partials);
       }
-      if (epoch !== renderEpoch) return;
+      if (genId !== generationId) return;
 
       const { summary: finalText, mindmap } = parseAIResult(finalRaw);
+      // 先释放生成锁，确保停留在思维导图面板时 showMindmap() 能立即渲染结果
+      releaseGeneration();
+      saveSummaryResult(finalText, mindmap);
       setContentMarkdown(finalText, { saveAsSummary: true, mindmap, epoch });
       if (currentModule === "mindmap") showMindmap();
-      setCachedSummary(latestSubtitleText, finalText, mindmap);
       toast(force ? "已重新生成总结" : "首次总结完成");
     } catch (err) {
-      setContentError(`生成失败：\n${err.message || err}`, epoch);
+      if (genId !== generationId) return;
+      releaseGeneration();
+      latestError = `生成失败：\n${err.message || err}`;
+      setSubtitleInfo("AI 总结失败", "err");
+      setActiveModule("summary");
+      setContentError(latestError, epoch);
+      toast(`AI 总结失败：${err.message || err}`, 4000);
     } finally {
-      isGenerating = false;
+      releaseGeneration();
     }
   }
 

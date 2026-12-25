@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 
 const root = path.resolve(__dirname, "..");
-const VERSION = "1.2.0";
+const VERSION = "1.2.1";
 const NAMESPACE = "https://github.com/itsDopamine";
 const HOMEPAGE = "https://github.com/itsDopamine/web-utils";
 const SUPPORT_URL = "https://github.com/itsDopamine/web-utils/issues";

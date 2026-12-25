@@ -35,11 +35,26 @@
   let currentModule = "subtitle"; // subtitle / summary
 
   let isGenerating = false;
-  let renderEpoch = 0; // 异步内容写入的版本号，过期的流程不得覆盖面板
+  let renderEpoch = 0; // 视图内容写入的版本号，过期的流程不得覆盖面板
+  let generationId = 0; // 生成任务编号，仅由新任务或主动取消推进，与视图切换解耦
+  let latestLoadingText = ""; // 生成中的进度文案，切回面板时恢复
+  let latestError = ""; // 最近一次生成失败信息，切回面板时恢复
+  let reuseSummaryActive = false; // 当前显示的是复用/缓存总结（仅在 AI总结面板展示标签）
 
   function beginRender() {
     renderEpoch += 1;
     return renderEpoch;
+  }
+
+  function setGenerating(flag) {
+    isGenerating = !!flag;
+    if (typeof setGeneratingControls === "function") setGeneratingControls();
+  }
+
+  function cancelGeneration() {
+    generationId += 1;
+    setGenerating(false);
+    latestLoadingText = "";
   }
 
   function $(selector, root = document) {
@@ -64,4 +79,10 @@
     );
   }
 
+  const GENERATING_TEXT = "正在生成 AI 总结与思维导图...";
+  const COPY_TARGETS = {
+    summary: { label: "AI 总结", button: "复制总结" },
+    mindmap: { label: "思维导图 JSON", button: "复制导图" },
+    subtitle: { label: "字幕分段", button: "复制字幕" },
+  };
   const toast = (message, duration) => app.toast(message, duration);

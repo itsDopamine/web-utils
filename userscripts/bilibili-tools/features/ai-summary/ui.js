@@ -16,7 +16,7 @@
     header.className = "bili-app-head";
     header.innerHTML = `
       <div class="bili-app-head-title">
-        <b>AI 字幕总结</b>
+        <b>AI 字幕总结<span class="bili-ai-reuse-tag" id="bili-ai-reuse-tag" hidden title="如需重新生成，请点「重新生成」">已显示上次 AI 总结</span></b>
         <div class="bili-app-head-sub" id="bili-ai-subtitle" title="等待读取字幕">等待读取字幕</div>
       </div>
       <div class="bili-app-head-actions">
@@ -35,7 +35,7 @@
       <button class="bili-ai-tab-btn" id="bili-ai-generate-btn" data-module="summary">AI总结</button>
       <button class="bili-ai-tab-btn" id="bili-ai-mindmap-btn" data-module="mindmap">思维导图</button>
       <button class="bili-ai-tab-btn" id="bili-ai-outline-btn" data-module="subtitle">字幕分段</button>
-      <button id="bili-ai-copy-btn">复制</button>
+      <button id="bili-ai-copy-btn" title="复制当前面板内容">复制</button>
       <button id="bili-ai-refresh-btn">重新生成</button>
       <button id="bili-ai-close-btn">关闭</button>
     `;
@@ -86,11 +86,51 @@
     setActiveModule(currentModule);
   }
 
+  function setReuseHint(visible) {
+    reuseSummaryActive = !!visible;
+    if (!panel) return;
+    const el = $("#bili-ai-reuse-tag", panel);
+    if (el) el.hidden = !(reuseSummaryActive && currentModule === "summary");
+  }
+
+  function setGeneratingControls() {
+    const copyBtn = $("#bili-ai-copy-btn", panel);
+    const refreshBtn = $("#bili-ai-refresh-btn", panel);
+    // 生成期间字幕分段可独立查看与复制，其余面板禁用复制避免复制旧结果
+    if (copyBtn) copyBtn.disabled = isGenerating && currentModule !== "subtitle";
+    if (refreshBtn) refreshBtn.disabled = isGenerating;
+    updateCopyButtonLabel();
+  }
+
+  function updateCopyButtonLabel() {
+    const btn = $("#bili-ai-copy-btn", panel);
+    if (!btn) return;
+    const target = COPY_TARGETS[currentModule] || COPY_TARGETS.summary;
+    btn.textContent = target.button;
+    btn.title = `复制当前「${target.label}」内容`;
+  }
+
+  // 切回 AI 总结面板时按当前任务状态恢复视图，避免生成中被锁死或失败信息被覆盖
+  function restorePanelView() {
+    if (isGenerating) {
+      if (currentModule === "subtitle") showOutline();
+      else setContentLoading(latestLoadingText || GENERATING_TEXT);
+      return;
+    }
+    if (latestError) {
+      setActiveModule("summary");
+      setContentError(latestError);
+      return;
+    }
+    showDefaultSubtitleSegments();
+  }
+
   async function showDefaultSubtitleSegments() {
     if (isGenerating) return;
     const epoch = beginRender();
     try {
       setActiveModule("subtitle");
+      setReuseHint(false);
 
       if (latestSubtitleText) {
         const md = buildSubtitleSegments(latestSubtitleText);
@@ -109,6 +149,7 @@
       if (cached) {
         setActiveModule("summary");
         setContentMarkdown(cached.summary, { saveAsSummary: true, mindmap: cached.mindmap, epoch });
+        setReuseHint(true);
         return;
       }
 
@@ -122,6 +163,9 @@
 
   async function refreshSubtitleSegments() {
     const epoch = beginRender();
+    cancelGeneration();
+    latestError = "";
+    setReuseHint(false);
     try {
       setActiveModule("subtitle");
 
@@ -216,6 +260,9 @@
     if (refreshSubtitleBtn) {
       refreshSubtitleBtn.style.display = module === "subtitle" ? "" : "none";
     }
+
+    setGeneratingControls();
+    setReuseHint(reuseSummaryActive);
   }
 
   function seekVideoTo(seconds) {

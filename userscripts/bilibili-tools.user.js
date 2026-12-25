@@ -3,10 +3,10 @@
 // @namespace    https://github.com/itsDopamine
 // @homepage     https://github.com/itsDopamine/web-utils
 // @supportURL   https://github.com/itsDopamine/web-utils/issues
-// @version      1.2.0
+// @version      1.2.1
 // @description  B站工具：支持「字幕批量下载」与「AI 字幕总结」
 // @author       itsDopamine
-// @icon         data:image/png;base64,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
+// @icon         data:image/png;base64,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
 // @match        https://www.bilibili.com/video/*
 // @match        https://www.bilibili.com/list/*
 // @match        https://www.bilibili.com/bangumi/play/*
@@ -21,10 +21,10 @@
 // ==/UserScript==
 
 globalThis.__BILI_SHELL_CONFIG__ = {"layout":"tabs","order":["ai","batch"],"launcherText":"字幕工具","launcherTitle":"B站字幕工具","defaultWidth":480,"minWidth":420,"maxWidth":960,"storage":{"fabPos":"bili_app_suite_fab_pos","panelWidth":"bili_app_suite_panel_width"}};
-globalThis.__BILI_STYLES__ = {"ai":"#bili-ai-summary-panel {\r\n  width: 100%;\r\n  min-height: 0;\r\n  background: var(--bili-bg);\r\n  color: var(--bili-text);\r\n  overflow: hidden;\r\n  display: flex;\r\n  flex-direction: column;\r\n}\r\n\r\n/* 标题栏 .bili-app-head 及其按钮、副标题由 styles/common.css 统一维护 */\r\n.bili-ai-content {\r\n  flex: 1 1 auto;\r\n  min-height: 0;\r\n  overflow-y: auto;\r\n  overflow-x: hidden;\r\n  overscroll-behavior: contain;\r\n  padding: 14px;\r\n  font-size: 14px;\r\n  line-height: 1.75;\r\n}\r\n\r\n.bili-ai-content h1,\r\n.bili-ai-content h2,\r\n.bili-ai-content h3 {\r\n  margin: 14px 0 8px;\r\n  line-height: 1.4;\r\n  font-weight: 700;\r\n  color: var(--bili-text);\r\n}\r\n\r\n.bili-ai-content h1 {\r\n  font-size: 19px;\r\n}\r\n.bili-ai-content h2 {\r\n  font-size: 16px;\r\n  padding-left: 8px;\r\n  border-left: 3px solid var(--bili-primary);\r\n}\r\n.bili-ai-content h3 {\r\n  font-size: 15px;\r\n}\r\n.bili-ai-content p {\r\n  margin: 8px 0;\r\n}\r\n.bili-ai-content ul {\r\n  padding-left: 20px;\r\n  margin: 8px 0;\r\n}\r\n.bili-ai-content li {\r\n  margin: 4px 0;\r\n}\r\n\r\n.bili-ai-content code {\r\n  background: var(--bili-surface);\r\n  padding: 1px 4px;\r\n  border-radius: 4px;\r\n}\r\n\r\n.bili-ai-time {\r\n  display: inline-block;\r\n  padding: 1px 7px;\r\n  margin-right: 4px;\r\n  border-radius: 999px;\r\n  background: rgba(0, 161, 214, 0.12);\r\n  color: var(--bili-primary);\r\n  font-size: 12px;\r\n  font-weight: 700;\r\n  cursor: pointer;\r\n  user-select: none;\r\n  white-space: nowrap;\r\n}\r\n\r\n.bili-ai-time:hover {\r\n  background: rgba(0, 161, 214, 0.22);\r\n  color: #008ac0;\r\n}\r\n\r\n.bili-ai-loading {\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  gap: 10px;\r\n  color: var(--bili-muted);\r\n  padding: 26px 8px;\r\n  text-align: center;\r\n}\r\n\r\n.bili-ai-spinner {\r\n  width: 26px;\r\n  height: 26px;\r\n  border: 3px solid rgba(0, 161, 214, 0.18);\r\n  border-top-color: var(--bili-primary);\r\n  border-radius: 50%;\r\n  animation: biliAiSpin 0.8s linear infinite;\r\n}\r\n\r\n@keyframes biliAiSpin {\r\n  to {\r\n    transform: rotate(360deg);\r\n  }\r\n}\r\n\r\n.bili-ai-footer {\r\n  flex: 0 0 auto;\r\n  position: sticky;\r\n  bottom: 0;\r\n  padding: 10px;\r\n  background: var(--bili-bg);\r\n  border-top: 1px solid var(--bili-border);\r\n  display: flex;\r\n  gap: 8px;\r\n}\r\n\r\n.bili-ai-footer button {\r\n  flex: 1 1 0;\r\n  min-width: 0;\r\n  padding: 8px 4px;\r\n}\r\n\r\n.bili-ai-config {\r\n  display: grid;\r\n  gap: 10px;\r\n}\r\n\r\n/* 配置面板前两项（当前 API 配置 + 配置名称）并排一行 */\r\n.bili-ai-field-row {\r\n  display: grid;\r\n  grid-template-columns: 1fr 1fr;\r\n  gap: 10px;\r\n}\r\n\r\n.bili-ai-field label {\r\n  display: block;\r\n  font-size: 12px;\r\n  color: var(--bili-muted);\r\n  margin-bottom: 4px;\r\n}\r\n\r\n.bili-ai-field input,\r\n.bili-ai-field select,\r\n.bili-ai-field textarea {\r\n  width: 100%;\r\n  box-sizing: border-box;\r\n  border: 1px solid var(--bili-border);\r\n  border-radius: 8px;\r\n  padding: 8px 9px;\r\n  outline: none;\r\n  font-size: 13px;\r\n  background: var(--bili-bg);\r\n  color: var(--bili-text);\r\n}\r\n\r\n.bili-ai-field textarea {\r\n  min-height: 150px;\r\n  resize: vertical;\r\n  line-height: 1.5;\r\n  font-family: inherit;\r\n}\r\n\r\n.bili-ai-config-actions {\r\n  display: flex;\r\n  gap: 8px;\r\n  flex-wrap: wrap;\r\n}\r\n\r\n.bili-ai-config-actions button {\r\n  padding: 8px 10px;\r\n}\r\n\r\n.bili-ai-error {\r\n  color: var(--bili-err);\r\n  white-space: pre-wrap;\r\n}\r\n\r\n.bili-ai-muted {\r\n  color: var(--bili-muted);\r\n  font-size: 13px;\r\n}\r\n\r\n/* 思维导图 */\r\n.bili-ai-mm-toolbar {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  gap: 6px;\r\n  margin-bottom: 10px;\r\n}\r\n.bili-ai-mm-toolbar button {\r\n  padding: 5px 9px;\r\n  font-size: 11px;\r\n}\r\n.bili-ai-mm-canvas {\r\n  overflow: auto;\r\n  border: 1px solid var(--bili-border);\r\n  border-radius: 8px;\r\n  background: var(--bili-card);\r\n  min-height: 200px;\r\n}\r\n.bili-ai-mm-svg {\r\n  display: block;\r\n  transform-origin: 0 0;\r\n}\r\n.bili-ai-mm-node[data-time] {\r\n  cursor: pointer;\r\n}\r\n.bili-ai-mm-empty {\r\n  padding: 28px 12px;\r\n  text-align: center;\r\n  color: var(--bili-muted);\r\n  font-size: 13px;\r\n}\r\n","batch":"#blbd-panel {\r\n  width: 100%;\r\n  min-height: 0;\r\n  display: flex;\r\n  flex-direction: column;\r\n  background: var(--bili-bg);\r\n  font-family: inherit;\r\n  color: var(--bili-text);\r\n}\r\n/* 标题栏 .bili-app-head 及其按钮、副标题由 styles/common.css 统一维护 */\r\n#blbd-body {\r\n  flex: 1 1 auto;\r\n  min-height: 0;\r\n  padding: 12px 14px;\r\n  overflow-y: auto;\r\n  font-size: 13px;\r\n  line-height: 1.6;\r\n}\r\n#blbd-list-head {\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: 8px;\r\n  margin-bottom: 6px;\r\n}\r\n.blbd-check-all {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n  font-size: 12px;\r\n  color: var(--bili-muted);\r\n  cursor: pointer;\r\n  user-select: none;\r\n}\r\n.blbd-check-all input {\r\n  width: 15px;\r\n  height: 15px;\r\n  margin: 0;\r\n  cursor: pointer;\r\n}\r\n#blbd-opts {\r\n  display: grid;\r\n  grid-template-columns: 1fr 1fr;\r\n  gap: 8px;\r\n  margin-bottom: 10px;\r\n}\r\n#blbd-opts label {\r\n  display: block;\r\n  font-size: 11px;\r\n  color: var(--bili-muted);\r\n  margin-bottom: 2px;\r\n}\r\n#blbd-opts input,\r\n#blbd-opts select {\r\n  width: 100%;\r\n  box-sizing: border-box;\r\n  padding: 5px 6px;\r\n  border: 1px solid var(--bili-border);\r\n  border-radius: 6px;\r\n  font-size: 12px;\r\n  font-family: inherit;\r\n  background: var(--bili-bg);\r\n}\r\n#blbd-opts input:focus,\r\n#blbd-opts select:focus {\r\n  outline: none;\r\n  border-color: var(--bili-primary);\r\n}\r\n#blbd-list {\r\n  background: var(--bili-card);\r\n  border-radius: 6px;\r\n  padding: 8px;\r\n  margin-bottom: 10px;\r\n  max-height: 180px;\r\n  overflow-y: auto;\r\n  border: 1px solid var(--bili-border);\r\n}\r\n#blbd-list .blbd-item {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 8px;\r\n  padding: 3px 0;\r\n  font-size: 12px;\r\n}\r\n#blbd-list .blbd-item input {\r\n  margin: 0;\r\n}\r\n#blbd-list .blbd-item .t {\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n  white-space: nowrap;\r\n  flex: 1;\r\n}\r\n#blbd-list .blbd-empty {\r\n  color: var(--bili-muted);\r\n  font-size: 12px;\r\n  text-align: center;\r\n  padding: 10px 0;\r\n}\r\n#blbd-actions {\r\n  display: flex;\r\n  gap: 8px;\r\n  flex: 0 0 auto;\r\n  margin-left: auto;\r\n}\r\n#blbd-actions button {\r\n  padding: 5px 8px;\r\n  white-space: nowrap;\r\n}\r\n#blbd-stop:not(:disabled) {\r\n  background: var(--bili-err);\r\n  color: #fff;\r\n}\r\n#blbd-stop:not(:disabled):hover {\r\n  background: #e04375;\r\n}\r\n#blbd-log:empty {\r\n  display: none;\r\n}\r\n#blbd-log {\r\n  background: var(--bili-card);\r\n  border-radius: 6px;\r\n  padding: 8px;\r\n  max-height: 160px;\r\n  overflow-y: auto;\r\n  font-size: 12px;\r\n  color: var(--bili-muted);\r\n  white-space: pre-wrap;\r\n  word-break: break-word;\r\n}\r\n#blbd-log .ok {\r\n  color: var(--bili-ok);\r\n}\r\n#blbd-log .err {\r\n  color: var(--bili-err);\r\n}\r\n#blbd-log .warn {\r\n  color: var(--bili-warn);\r\n}\r\n"};
+globalThis.__BILI_STYLES__ = {"ai":"#bili-ai-summary-panel {\r\n  width: 100%;\r\n  min-height: 0;\r\n  background: var(--bili-bg);\r\n  color: var(--bili-text);\r\n  overflow: hidden;\r\n  display: flex;\r\n  flex-direction: column;\r\n}\r\n\r\n/* 标题栏 .bili-app-head 及其按钮、副标题由 styles/common.css 统一维护 */\r\n.bili-ai-content {\r\n  flex: 1 1 auto;\r\n  min-height: 0;\r\n  overflow-y: auto;\r\n  overflow-x: hidden;\r\n  overscroll-behavior: contain;\r\n  padding: 14px;\r\n  font-size: 14px;\r\n  line-height: 1.75;\r\n}\r\n\r\n.bili-ai-content h1,\r\n.bili-ai-content h2,\r\n.bili-ai-content h3 {\r\n  margin: 14px 0 8px;\r\n  line-height: 1.4;\r\n  font-weight: 700;\r\n  color: var(--bili-text);\r\n}\r\n\r\n.bili-ai-content h1 {\r\n  font-size: 19px;\r\n}\r\n.bili-ai-content h2 {\r\n  font-size: 16px;\r\n  padding-left: 8px;\r\n  border-left: 3px solid var(--bili-primary);\r\n}\r\n.bili-ai-content h3 {\r\n  font-size: 15px;\r\n}\r\n.bili-ai-content p {\r\n  margin: 8px 0;\r\n}\r\n.bili-ai-content ul {\r\n  padding-left: 20px;\r\n  margin: 8px 0;\r\n}\r\n.bili-ai-content li {\r\n  margin: 4px 0;\r\n}\r\n\r\n.bili-ai-content code {\r\n  background: var(--bili-surface);\r\n  padding: 1px 4px;\r\n  border-radius: 4px;\r\n}\r\n\r\n.bili-ai-time {\r\n  display: inline-block;\r\n  padding: 1px 7px;\r\n  margin-right: 4px;\r\n  border-radius: 999px;\r\n  background: rgba(0, 161, 214, 0.12);\r\n  color: var(--bili-primary);\r\n  font-size: 12px;\r\n  font-weight: 700;\r\n  cursor: pointer;\r\n  user-select: none;\r\n  white-space: nowrap;\r\n}\r\n\r\n.bili-ai-time:hover {\r\n  background: rgba(0, 161, 214, 0.22);\r\n  color: #008ac0;\r\n}\r\n\r\n.bili-ai-loading {\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  gap: 10px;\r\n  color: var(--bili-muted);\r\n  padding: 26px 8px;\r\n  text-align: center;\r\n}\r\n\r\n.bili-ai-spinner {\r\n  width: 26px;\r\n  height: 26px;\r\n  border: 3px solid rgba(0, 161, 214, 0.18);\r\n  border-top-color: var(--bili-primary);\r\n  border-radius: 50%;\r\n  animation: biliAiSpin 0.8s linear infinite;\r\n}\r\n\r\n@keyframes biliAiSpin {\r\n  to {\r\n    transform: rotate(360deg);\r\n  }\r\n}\r\n\r\n.bili-ai-footer {\r\n  flex: 0 0 auto;\r\n  position: sticky;\r\n  bottom: 0;\r\n  padding: 10px;\r\n  background: var(--bili-bg);\r\n  border-top: 1px solid var(--bili-border);\r\n  display: flex;\r\n  gap: 8px;\r\n}\r\n\r\n.bili-ai-footer button {\r\n  flex: 1 1 0;\r\n  min-width: 0;\r\n  padding: 8px 4px;\r\n}\r\n\r\n.bili-ai-config {\r\n  display: grid;\r\n  gap: 10px;\r\n}\r\n\r\n/* 配置面板前两项（当前 API 配置 + 配置名称）并排一行 */\r\n.bili-ai-field-row {\r\n  display: grid;\r\n  grid-template-columns: 1fr 1fr;\r\n  gap: 10px;\r\n}\r\n\r\n.bili-ai-field label {\r\n  display: block;\r\n  font-size: 12px;\r\n  color: var(--bili-muted);\r\n  margin-bottom: 4px;\r\n}\r\n\r\n.bili-ai-field input,\r\n.bili-ai-field select,\r\n.bili-ai-field textarea {\r\n  width: 100%;\r\n  box-sizing: border-box;\r\n  border: 1px solid var(--bili-border);\r\n  border-radius: 8px;\r\n  padding: 8px 9px;\r\n  outline: none;\r\n  font-size: 13px;\r\n  background: var(--bili-bg);\r\n  color: var(--bili-text);\r\n}\r\n\r\n.bili-ai-field textarea {\r\n  min-height: 150px;\r\n  resize: vertical;\r\n  line-height: 1.5;\r\n  font-family: inherit;\r\n}\r\n\r\n.bili-ai-config-actions {\r\n  display: flex;\r\n  gap: 8px;\r\n  flex-wrap: wrap;\r\n}\r\n\r\n.bili-ai-config-actions button {\r\n  padding: 8px 10px;\r\n}\r\n\r\n.bili-ai-error {\r\n  color: var(--bili-err);\r\n  white-space: pre-wrap;\r\n}\r\n\r\n.bili-ai-muted {\r\n  color: var(--bili-muted);\r\n  font-size: 13px;\r\n}\r\n\r\n#bili-ai-summary-panel .bili-app-head-title b {\r\n  display: flex;\r\n  align-items: center;\r\n  height: 20px;\r\n  line-height: 20px;\r\n  overflow: hidden;\r\n  white-space: nowrap;\r\n}\r\n.bili-ai-reuse-tag {\r\n  flex: 0 1 auto;\r\n  min-width: 0;\r\n  margin-left: 8px;\r\n  padding: 0 6px;\r\n  border-radius: 6px;\r\n  background: var(--bili-surface);\r\n  color: var(--bili-primary);\r\n  font-size: 11px;\r\n  font-weight: 500;\r\n  line-height: 16px;\r\n  white-space: nowrap;\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n}\r\n\r\n/* 思维导图 */\r\n.bili-ai-mm-toolbar {\r\n  margin-bottom: 10px;\r\n}\r\n.bili-ai-mm-toolbar-row {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  align-items: center;\r\n  gap: 6px;\r\n}\r\n.bili-ai-mm-toolbar-row button {\r\n  padding: 5px 9px;\r\n  font-size: 11px;\r\n}\r\n.bili-ai-mm-toolbar-row button.primary {\r\n  margin-left: auto;\r\n}\r\n.bili-ai-mm-toolbar-row button.primary + button {\r\n  margin-left: 0;\r\n}\r\n.bili-ai-mm-zoom {\r\n  min-width: 42px;\r\n  text-align: center;\r\n  font-size: 11px;\r\n  color: var(--bili-muted);\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n.bili-ai-mm-hint {\r\n  margin-top: 6px;\r\n  font-size: 11px;\r\n  color: var(--bili-muted);\r\n  white-space: nowrap;\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n}\r\n.bili-ai-content:has(.bili-ai-mm-canvas) {\r\n  display: flex;\r\n  flex-direction: column;\r\n}\r\n.bili-ai-mm-canvas {\r\n  flex: 1 1 auto;\r\n  display: flex;\r\n  overflow: auto;\r\n  position: relative;\r\n  border: 1px solid var(--bili-border);\r\n  border-radius: 8px;\r\n  background: var(--bili-card);\r\n  min-height: 200px;\r\n  cursor: grab;\r\n}\r\n.bili-ai-mm-canvas.dragging {\r\n  cursor: grabbing;\r\n  user-select: none;\r\n}\r\n.bili-ai-mm-stage {\r\n  position: relative;\r\n  flex: 0 0 auto;\r\n  margin: auto;\r\n}\r\n.bili-ai-mm-svg {\r\n  display: block;\r\n  transform-origin: 0 0;\r\n}\r\n.bili-ai-mm-node[data-time] {\r\n  cursor: pointer;\r\n}\r\n.bili-ai-mm-empty {\r\n  padding: 28px 12px;\r\n  text-align: center;\r\n  color: var(--bili-muted);\r\n  font-size: 13px;\r\n}\r\n","batch":"#blbd-panel {\r\n  width: 100%;\r\n  min-height: 0;\r\n  display: flex;\r\n  flex-direction: column;\r\n  background: var(--bili-bg);\r\n  font-family: inherit;\r\n  color: var(--bili-text);\r\n}\r\n/* 标题栏 .bili-app-head 及其按钮、副标题由 styles/common.css 统一维护 */\r\n#blbd-body {\r\n  flex: 1 1 auto;\r\n  min-height: 0;\r\n  padding: 12px 14px;\r\n  overflow-y: auto;\r\n  font-size: 13px;\r\n  line-height: 1.6;\r\n}\r\n#blbd-list-head {\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: 8px;\r\n  margin-bottom: 6px;\r\n}\r\n.blbd-check-all {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n  font-size: 12px;\r\n  color: var(--bili-muted);\r\n  cursor: pointer;\r\n  user-select: none;\r\n}\r\n.blbd-check-all input {\r\n  width: 15px;\r\n  height: 15px;\r\n  margin: 0;\r\n  cursor: pointer;\r\n}\r\n#blbd-opts {\r\n  display: grid;\r\n  grid-template-columns: 1fr 1fr;\r\n  gap: 8px;\r\n  margin-bottom: 10px;\r\n}\r\n#blbd-opts label {\r\n  display: block;\r\n  font-size: 11px;\r\n  color: var(--bili-muted);\r\n  margin-bottom: 2px;\r\n}\r\n#blbd-opts input,\r\n#blbd-opts select {\r\n  width: 100%;\r\n  box-sizing: border-box;\r\n  padding: 5px 6px;\r\n  border: 1px solid var(--bili-border);\r\n  border-radius: 6px;\r\n  font-size: 12px;\r\n  font-family: inherit;\r\n  background: var(--bili-bg);\r\n}\r\n#blbd-opts input:focus,\r\n#blbd-opts select:focus {\r\n  outline: none;\r\n  border-color: var(--bili-primary);\r\n}\r\n#blbd-list {\r\n  background: var(--bili-card);\r\n  border-radius: 6px;\r\n  padding: 8px;\r\n  margin-bottom: 10px;\r\n  max-height: 180px;\r\n  overflow-y: auto;\r\n  border: 1px solid var(--bili-border);\r\n}\r\n#blbd-list .blbd-item {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 8px;\r\n  padding: 3px 0;\r\n  font-size: 12px;\r\n}\r\n#blbd-list .blbd-item input {\r\n  margin: 0;\r\n}\r\n#blbd-list .blbd-item .t {\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n  white-space: nowrap;\r\n  flex: 1;\r\n}\r\n#blbd-list .blbd-empty {\r\n  color: var(--bili-muted);\r\n  font-size: 12px;\r\n  text-align: center;\r\n  padding: 10px 0;\r\n}\r\n#blbd-actions {\r\n  display: flex;\r\n  gap: 8px;\r\n  flex: 0 0 auto;\r\n  margin-left: auto;\r\n}\r\n#blbd-actions button {\r\n  padding: 5px 8px;\r\n  white-space: nowrap;\r\n}\r\n#blbd-stop:not(:disabled) {\r\n  background: var(--bili-err);\r\n  color: #fff;\r\n}\r\n#blbd-stop:not(:disabled):hover {\r\n  background: #e04375;\r\n}\r\n#blbd-log:empty {\r\n  display: none;\r\n}\r\n#blbd-log {\r\n  background: var(--bili-card);\r\n  border-radius: 6px;\r\n  padding: 8px;\r\n  max-height: 160px;\r\n  overflow-y: auto;\r\n  font-size: 12px;\r\n  color: var(--bili-muted);\r\n  white-space: pre-wrap;\r\n  word-break: break-word;\r\n}\r\n#blbd-log .ok {\r\n  color: var(--bili-ok);\r\n}\r\n#blbd-log .err {\r\n  color: var(--bili-err);\r\n}\r\n#blbd-log .warn {\r\n  color: var(--bili-warn);\r\n}\r\n"};
 globalThis.__BILI_COMMON_CSS__ = "/* 公共样式（唯一维护处）：配色变量、按钮、表单、滚动条、深色模式 */\n.bili-app-panel {\n  --bili-bg: #fff;\n  --bili-card: #f6f7f8;\n  --bili-surface: #f1f2f3;\n  --bili-surface-hover: #e3e5e7;\n  --bili-text: #18191c;\n  --bili-muted: #61666d;\n  --bili-border: #e3e5e7;\n  --bili-primary: #00a1d6;\n  --bili-primary-hover: #0092c2;\n  --bili-disabled: #c9d3dc;\n  --bili-scrollbar: rgba(0, 0, 0, 0.2);\n  --bili-scrollbar-hover: rgba(0, 0, 0, 0.38);\n  --bili-ok: #2ac864;\n  --bili-warn: #f6a609;\n  --bili-err: #f25d8e;\n  --bili-panel-min-height: 440px;\n  --bili-panel-max-height: 540px;\n}\n\nhtml[data-theme=\"dark\"] .bili-app-panel,\nbody.dark .bili-app-panel {\n  --bili-bg: #202124;\n  --bili-card: #292a2d;\n  --bili-surface: #3a3b3f;\n  --bili-surface-hover: #4a4b50;\n  --bili-text: #e3e5e7;\n  --bili-muted: #a2a7ad;\n  --bili-border: rgba(255, 255, 255, 0.12);\n  --bili-scrollbar: rgba(255, 255, 255, 0.24);\n  --bili-scrollbar-hover: rgba(255, 255, 255, 0.42);\n}\n\n/* 面板高度只由可用空间与统一 min/max 决定，与当前 Tab 内容无关，切换 Tab 时高度恒定 */\n.bili-app-panel {\n  height: min(var(--bili-panel-max-height), var(--bili-panel-available, 100vh));\n  min-height: min(var(--bili-panel-min-height), var(--bili-panel-available, 100vh));\n  max-height: var(--bili-panel-max-height);\n}\n\n/* 各模块标题栏统一高度与副标题单行省略 */\n.bili-app-head {\n  flex: 0 0 auto;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  min-height: 58px;\n  box-sizing: border-box;\n  padding: 10px 14px;\n  border-bottom: 1px solid var(--bili-border);\n}\n.bili-app-head-title {\n  flex: 1 1 auto;\n  min-width: 0;\n}\n.bili-app-head-title b {\n  display: block;\n  font-size: 14px;\n  font-weight: 700;\n  line-height: 20px;\n}\n.bili-app-head-sub {\n  height: 16px;\n  line-height: 16px;\n  font-size: 11px;\n  color: var(--bili-muted);\n  margin-top: 2px;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n.bili-app-head-sub.loading {\n  color: var(--bili-ok);\n}\n.bili-app-head-sub.ok {\n  color: var(--bili-primary);\n}\n.bili-app-head-sub.err {\n  color: var(--bili-err);\n}\n.bili-app-head-actions {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex: 0 0 auto;\n}\n.bili-app-head-actions button {\n  padding: 5px 8px;\n  white-space: nowrap;\n}\n\n.bili-app-panel button {\n  font-family: inherit;\n  font-size: 12px;\n  font-weight: 600;\n  color: var(--bili-text);\n  background: var(--bili-surface);\n  border: none;\n  border-radius: 8px;\n  cursor: pointer;\n  transition: background 0.15s, color 0.15s;\n}\n\n.bili-app-panel button:hover {\n  background: var(--bili-surface-hover);\n}\n\n.bili-app-panel button.primary,\n.bili-app-panel button.active,\n.bili-app-panel #blbd-run {\n  background: var(--bili-primary);\n  color: #fff;\n}\n\n.bili-app-panel button.primary:hover,\n.bili-app-panel button.active:hover,\n.bili-app-panel #blbd-run:hover {\n  background: var(--bili-primary-hover);\n}\n\n.bili-app-panel button:disabled {\n  background: var(--bili-disabled);\n  color: #fff;\n  cursor: not-allowed;\n}\n\n.bili-app-panel input,\n.bili-app-panel select,\n.bili-app-panel textarea {\n  border-color: var(--bili-border);\n  color: var(--bili-text);\n}\n\n.bili-app-panel input:focus,\n.bili-app-panel select:focus,\n.bili-app-panel textarea:focus {\n  border-color: var(--bili-primary);\n}\n\n.bili-app-panel,\n.bili-app-panel * {\n  scrollbar-width: thin;\n  scrollbar-color: var(--bili-scrollbar) transparent;\n}\n\n.bili-app-panel ::-webkit-scrollbar {\n  width: 8px;\n  height: 8px;\n}\n\n.bili-app-panel ::-webkit-scrollbar-track {\n  background: transparent;\n}\n\n.bili-app-panel ::-webkit-scrollbar-thumb {\n  background: var(--bili-scrollbar);\n  border: 2px solid transparent;\n  border-radius: 99px;\n  background-clip: content-box;\n}\n\n.bili-app-panel ::-webkit-scrollbar-thumb:hover {\n  background: var(--bili-scrollbar-hover);\n  background-clip: content-box;\n}";
 globalThis.__BILI_PROMPTS__ = {"summary":"请你根据视频字幕生成中文 Markdown 总结。\n\n输出结构（严格按以下顺序）：\n\n一、核心结论（放在最前面）\n\n- 用 2-4 段概括整个视频的主题、核心结论、背景与主要脉络，不按时间线罗列。\n- 标题使用：## 核心结论\n\n二、分时段总结\n\n- 必须按字幕中的时间顺序分段总结。\n- 每个主要小节标题必须以时间开头，例如：## [03:20] 主题内容。\n- 每个时间段下面写 2-4 条要点。\n- 所有时间必须保留为 [mm:ss] 或 [hh:mm:ss] 格式。\n\n通用要求：\n\n1. 保留关键观点、重要细节、结论和转折。\n2. 不要编造字幕中没有的信息。\n3. 不要输出无关寒暄。","mindmap":"在总结之后，额外输出一份与总结内容一致的思维导图 JSON，总结和思维导图用定界符分隔。严格遵循下面格式：第一行必须是 <<<SUMMARY>>>，最后一行必须是 <<<END>>>，定界符之外不要附加任何解释文字，JSON 不要放在 Markdown 代码块中：\n\n<<<SUMMARY>>>\n\n（完整中文 Markdown 总结，固定包含 ## 核心结论，再按时间顺序写分时段总结）\n\n<<<MINDMAP>>>\n\n{\"name\":\"视频主题\",\"children\":[{\"name\":\"核心议题一\",\"children\":[{\"name\":\"关键论点\",\"time\":200,\"children\":[{\"name\":\"支撑该论点的数据或案例\"}]}]},{\"name\":\"核心议题二\",\"children\":[{\"name\":\"关键论点二\"}]}]}\n\n<<<END>>>\n\n思维导图目标：读者不读全文，单看导图就能快速客观掌握视频主旨、主要观点、支撑依据。按内容观点逻辑归类组织，不要直接把时间线目录平移过来；时间戳仅作为论据定位锚点，不作为分类维度。\n\n组织规则：\n\n1. 根节点：视频主题，8–14 个中文字符，不带书名号、标点符号。\n2. 一级节点：3–6 个核心议题 / 核心主张，按内容重要程度排序；跨时段合并同类信息，禁止按视频叙事顺序罗列零散事件，禁止设置“核心结论”“时间线”这类模板节点，一级节点不加 time。\n3. 二级节点：对应议题下的关键论点、证据、对比、案例、影响；每个一级分支下控制 2–5 条；存在对立观点时并列分开写，保留原文限定词，不将推测表述为确定事实。\n4. 三级节点（可选）：仅当一条论点包含多条并列数据、案例、来源时使用，收拢分项信息；二级节点本身一句话就能说明白则不新增三级；单条二级下三级不超过 3 条。\n5. 层级上限：根节点 → 一级 → 二级 → 三级，最多四层；全部节点总数严格控制在 30 个以内（建议 18–26 个），所有 name 文字合计不超过 500 字，禁止逐句搬运总结；事件多时合并次要事件，优先保留最能代表视频主旨的议题。\n\n文案规范：\n\n- 根节点：8–14 字；一级节点：6–24 字；二级节点：10–38 字；三级节点：14–60 字。\n- 统一使用短语或短句，一眼可读；一个节点只承载单一信息，不使用“并且、以及”拼接多个事实；不带句号、逗号、省略号。\n- 保留关键数字、对比关系、主体、限定修饰词（如“据视频称、部分、并非”），剔除客套铺垫、修饰性形容词。\n\n时间戳规范：\n\n- 只在可定位回看的论据、案例、数据节点上加时间标记；根节点、一级节点一律不加 time。\n- 时间戳只填在独立的 `time` 字段（秒数整数，如 3 分 20 秒填 200），`name` 中不要写 `[mm:ss]` 或任何时间文字，时间戳由样式单独渲染成可点击跳转的时间标签。\n\n客观性与 JSON 格式强制约束：\n\n- 导图信息只能取自前面生成的 SUMMARY，严禁编造原文不存在的信息，不添加个人主观评价，同一条信息不要多处重复。\n- 必须完整输出 <<<SUMMARY>>>、<<<MINDMAP>>>、<<<END>>> 三个定界符，且 JSON 完整闭合，不得在半句中截断。\n- JSON 语法必须合法：全部双引号，无尾逗号，无注释，无代码标记。"};
-globalThis.__BILI_AVATAR__ = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 768 768' width='1536' height='1536'%3E %3Cdefs%3E %3ClinearGradient id='screen' gradientUnits='userSpaceOnUse' x1='171.5' y1='244.5' x2='436.2' y2='476.3'%3E %3Cstop offset='0' stop-color='%234fa9ef'/%3E %3Cstop offset='.25' stop-color='%234e99e9'/%3E %3Cstop offset='.5' stop-color='%23567ceb'/%3E %3Cstop offset='.75' stop-color='%238462f2'/%3E %3Cstop offset='1' stop-color='%23bc68f9'/%3E %3C/linearGradient%3E %3ClinearGradient id='card' gradientUnits='userSpaceOnUse' x1='404' y1='296' x2='625' y2='571'%3E %3Cstop offset='0' stop-color='%23a3cffe'/%3E %3Cstop offset='.55' stop-color='%23c9d9ff'/%3E %3Cstop offset='1' stop-color='%23eee4fd'/%3E %3C/linearGradient%3E %3CradialGradient id='play' cx='50%25' cy='50%25' r='70%25'%3E %3Cstop offset='0' stop-color='%237ffcff'/%3E %3Cstop offset='.55' stop-color='%2353fff7'/%3E %3Cstop offset='1' stop-color='%233ffef3'/%3E %3C/radialGradient%3E %3CclipPath id='win'%3E %3Crect x='156.5' y='216' width='440.5' height='335.5' rx='21'/%3E %3C/clipPath%3E %3Cfilter id='cardShadow' x='-15%25' y='-10%25' width='135%25' height='125%25'%3E %3CfeDropShadow dx='2' dy='6' stdDeviation='7' flood-color='%230b2050' flood-opacity='.26'/%3E %3C/filter%3E %3Cfilter id='bubbleShadow' x='-15%25' y='-15%25' width='135%25' height='140%25'%3E %3CfeDropShadow dx='2' dy='8' stdDeviation='9' flood-color='%23102c60' flood-opacity='.22'/%3E %3C/filter%3E %3Cfilter id='playShadow' x='-20%25' y='-20%25' width='150%25' height='150%25'%3E %3CfeDropShadow dx='3' dy='4' stdDeviation='2' flood-color='%236b63f0' flood-opacity='.55'/%3E %3C/filter%3E %3C/defs%3E %3Ccircle cx='384' cy='384' r='316' fill='%2318396e'/%3E %3Cg clip-path='url(%23win)'%3E %3Crect x='156.5' y='216' width='440.5' height='42' fill='%23f0f2fe'/%3E %3Crect x='156.5' y='258' width='440.5' height='231' fill='url(%23screen)'/%3E %3Crect x='156.5' y='489' width='440.5' height='4' fill='%23a994fb'/%3E %3Crect x='156.5' y='489' width='135.5' height='4' fill='%233cfff4'/%3E %3Crect x='156.5' y='493' width='440.5' height='58.5' fill='%23f2f5fe'/%3E %3C/g%3E %3Ccircle cx='183.5' cy='238.5' r='6.5' fill='%23e058de'/%3E %3Ccircle cx='208.5' cy='238.5' r='6.5' fill='%232df7e7'/%3E %3Ccircle cx='233' cy='238.5' r='6.5' fill='%23c3dafa'/%3E %3Crect x='529' y='236' width='44' height='6' rx='3' fill='%23d7e3f9'/%3E %3Cpath d='M263 340.5a6 6 0 0 1 9-5.2l61 40.5a6 6 0 0 1 0 10.4l-61 40.5a6 6 0 0 1-9-5.2Z' fill='url(%23play)' filter='url(%23playShadow)'/%3E %3Ccircle cx='200.5' cy='522' r='14' fill='%23365aae'/%3E %3Cpath d='M197.5 516.2a1.2 1.2 0 0 1 1.8-1l8 5.8a1.2 1.2 0 0 1 0 2l-8 5.8a1.2 1.2 0 0 1-1.8-1Z' fill='%23f2f5fe'/%3E %3Cpath d='M239 516.2a1.2 1.2 0 0 1 1.8-1l8 5.8a1.2 1.2 0 0 1 0 2l-8 5.8a1.2 1.2 0 0 1-1.8-1Z' fill='%233258ad'/%3E %3Crect x='253.5' y='514.5' width='3' height='16.5' rx='1.5' fill='%233258ad'/%3E %3Cg filter='url(%23cardShadow)'%3E %3Crect x='404.5' y='296.5' width='220' height='274' rx='15' fill='url(%23card)'/%3E %3C/g%3E %3Cpath d='M404.5 336.5h220' stroke='%238fb8f5' stroke-opacity='.35' stroke-width='1.5'/%3E %3Ccircle cx='427.75' cy='318' r='4.5' fill='%23fbed1b'/%3E %3Ccircle cx='446.75' cy='318' r='4.75' fill='%23ffaffd'/%3E %3Ccircle cx='465.5' cy='318' r='5' fill='%2317efe0'/%3E %3Crect x='424' y='359' width='51' height='7' rx='3.5' fill='%23194e9a'/%3E %3Crect x='424' y='383' width='66' height='5' rx='2.5' fill='%23fff'/%3E %3Crect x='424' y='394' width='66' height='7' rx='3.5' fill='%23194e9a'/%3E %3Crect x='423' y='421.5' width='57' height='19' rx='9.5' fill='%2342fff0'/%3E %3Crect x='437.5' y='430' width='27.5' height='3' rx='1.5' fill='%2316c1d3'/%3E %3Crect x='424' y='472' width='137' height='5' rx='2.5' fill='%23fff'/%3E %3Crect x='424' y='487' width='125.5' height='5.5' rx='2.75' fill='%2338fdf3'/%3E %3Crect x='423.5' y='503' width='61' height='5.5' rx='2.75' fill='%2338fdf3'/%3E %3Crect x='431' y='529.5' width='70.5' height='5.5' rx='2.75' fill='%23fff'/%3E %3Crect x='524' y='527' width='52' height='20' rx='10' fill='%2342fff0'/%3E %3Crect x='536.5' y='535' width='27.5' height='3' rx='1.5' fill='%2319cfda'/%3E %3Cg filter='url(%23bubbleShadow)'%3E %3Cpath d='M517 443.5 525.5 426h16.5Z' fill='%23fdfdff'/%3E %3Crect x='502' y='332' width='199' height='94' rx='16' fill='%23fdfdff'/%3E %3C/g%3E %3Cpath d='M535.75 345.25 539.16 352.56 547.16 353.54 541.26 359.04 542.8 366.96 535.75 363.05 528.7 366.96 530.24 359.04 524.34 353.54 532.34 352.56Z' fill='%23ffda2b' stroke='%23ffda2b' stroke-width='2' stroke-linejoin='round'/%3E %3Crect x='558' y='357' width='95' height='6' rx='3' fill='%236cfef5'/%3E %3Crect x='523.5' y='377.5' width='160' height='5' rx='2.5' fill='%2338fdf3'/%3E %3Crect x='523.5' y='391.5' width='129.5' height='4' rx='2' fill='%23e3f3ff'/%3E %3Crect x='524' y='402.5' width='27.5' height='4.5' rx='2.25' fill='%2338fdf3'/%3E %3Crect x='560' y='402.5' width='44' height='4.5' rx='2.25' fill='%23e3f3ff'/%3E %3C/svg%3E";
+globalThis.__BILI_AVATAR__ = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 768 768' width='1536' height='1536'%3E %3Cdefs%3E %3ClinearGradient id='screen' gradientUnits='userSpaceOnUse' x1='171.5' y1='244.5' x2='436.2' y2='476.3'%3E %3Cstop offset='0' stop-color='%234fa9ef'/%3E %3Cstop offset='.25' stop-color='%234e99e9'/%3E %3Cstop offset='.5' stop-color='%23567ceb'/%3E %3Cstop offset='.75' stop-color='%238462f2'/%3E %3Cstop offset='1' stop-color='%23bc68f9'/%3E %3C/linearGradient%3E %3ClinearGradient id='card' gradientUnits='userSpaceOnUse' x1='404' y1='296' x2='625' y2='571'%3E %3Cstop offset='0' stop-color='%23a3cffe'/%3E %3Cstop offset='.55' stop-color='%23c9d9ff'/%3E %3Cstop offset='1' stop-color='%23eee4fd'/%3E %3C/linearGradient%3E %3CradialGradient id='play' cx='50%25' cy='50%25' r='70%25'%3E %3Cstop offset='0' stop-color='%237ffcff'/%3E %3Cstop offset='.55' stop-color='%2353fff7'/%3E %3Cstop offset='1' stop-color='%233ffef3'/%3E %3C/radialGradient%3E %3CclipPath id='win'%3E %3Crect x='156.5' y='216' width='440.5' height='335.5' rx='21'/%3E %3C/clipPath%3E %3Cfilter id='cardShadow' x='-15%25' y='-10%25' width='135%25' height='125%25'%3E %3CfeDropShadow dx='2' dy='6' stdDeviation='7' flood-color='%230b2050' flood-opacity='.26'/%3E %3C/filter%3E %3Cfilter id='bubbleShadow' x='-15%25' y='-15%25' width='135%25' height='140%25'%3E %3CfeDropShadow dx='2' dy='8' stdDeviation='9' flood-color='%23102c60' flood-opacity='.22'/%3E %3C/filter%3E %3Cfilter id='playShadow' x='-20%25' y='-20%25' width='150%25' height='150%25'%3E %3CfeDropShadow dx='3' dy='4' stdDeviation='2' flood-color='%236b63f0' flood-opacity='.55'/%3E %3C/filter%3E %3C/defs%3E %3Ccircle cx='384' cy='384' r='384' fill='%2318396e'/%3E %3Cg clip-path='url(%23win)'%3E %3Crect x='156.5' y='216' width='440.5' height='42' fill='%23f0f2fe'/%3E %3Crect x='156.5' y='258' width='440.5' height='231' fill='url(%23screen)'/%3E %3Crect x='156.5' y='489' width='440.5' height='4' fill='%23a994fb'/%3E %3Crect x='156.5' y='489' width='135.5' height='4' fill='%233cfff4'/%3E %3Crect x='156.5' y='493' width='440.5' height='58.5' fill='%23f2f5fe'/%3E %3C/g%3E %3Ccircle cx='183.5' cy='238.5' r='6.5' fill='%23e058de'/%3E %3Ccircle cx='208.5' cy='238.5' r='6.5' fill='%232df7e7'/%3E %3Ccircle cx='233' cy='238.5' r='6.5' fill='%23c3dafa'/%3E %3Crect x='529' y='236' width='44' height='6' rx='3' fill='%23d7e3f9'/%3E %3Cpath d='M263 340.5a6 6 0 0 1 9-5.2l61 40.5a6 6 0 0 1 0 10.4l-61 40.5a6 6 0 0 1-9-5.2Z' fill='url(%23play)' filter='url(%23playShadow)'/%3E %3Ccircle cx='200.5' cy='522' r='14' fill='%23365aae'/%3E %3Cpath d='M197.5 516.2a1.2 1.2 0 0 1 1.8-1l8 5.8a1.2 1.2 0 0 1 0 2l-8 5.8a1.2 1.2 0 0 1-1.8-1Z' fill='%23f2f5fe'/%3E %3Cpath d='M239 516.2a1.2 1.2 0 0 1 1.8-1l8 5.8a1.2 1.2 0 0 1 0 2l-8 5.8a1.2 1.2 0 0 1-1.8-1Z' fill='%233258ad'/%3E %3Crect x='253.5' y='514.5' width='3' height='16.5' rx='1.5' fill='%233258ad'/%3E %3Cg filter='url(%23cardShadow)'%3E %3Crect x='404.5' y='296.5' width='220' height='274' rx='15' fill='url(%23card)'/%3E %3C/g%3E %3Cpath d='M404.5 336.5h220' stroke='%238fb8f5' stroke-opacity='.35' stroke-width='1.5'/%3E %3Ccircle cx='427.75' cy='318' r='4.5' fill='%23fbed1b'/%3E %3Ccircle cx='446.75' cy='318' r='4.75' fill='%23ffaffd'/%3E %3Ccircle cx='465.5' cy='318' r='5' fill='%2317efe0'/%3E %3Crect x='424' y='359' width='51' height='7' rx='3.5' fill='%23194e9a'/%3E %3Crect x='424' y='383' width='66' height='5' rx='2.5' fill='%23fff'/%3E %3Crect x='424' y='394' width='66' height='7' rx='3.5' fill='%23194e9a'/%3E %3Crect x='423' y='421.5' width='57' height='19' rx='9.5' fill='%2342fff0'/%3E %3Crect x='437.5' y='430' width='27.5' height='3' rx='1.5' fill='%2316c1d3'/%3E %3Crect x='424' y='472' width='137' height='5' rx='2.5' fill='%23fff'/%3E %3Crect x='424' y='487' width='125.5' height='5.5' rx='2.75' fill='%2338fdf3'/%3E %3Crect x='423.5' y='503' width='61' height='5.5' rx='2.75' fill='%2338fdf3'/%3E %3Crect x='431' y='529.5' width='70.5' height='5.5' rx='2.75' fill='%23fff'/%3E %3Crect x='524' y='527' width='52' height='20' rx='10' fill='%2342fff0'/%3E %3Crect x='536.5' y='535' width='27.5' height='3' rx='1.5' fill='%2319cfda'/%3E %3Cg filter='url(%23bubbleShadow)'%3E %3Cpath d='M517 443.5 525.5 426h16.5Z' fill='%23fdfdff'/%3E %3Crect x='502' y='332' width='199' height='94' rx='16' fill='%23fdfdff'/%3E %3C/g%3E %3Cpath d='M535.75 345.25 539.16 352.56 547.16 353.54 541.26 359.04 542.8 366.96 535.75 363.05 528.7 366.96 530.24 359.04 524.34 353.54 532.34 352.56Z' fill='%23ffda2b' stroke='%23ffda2b' stroke-width='2' stroke-linejoin='round'/%3E %3Crect x='558' y='357' width='95' height='6' rx='3' fill='%236cfef5'/%3E %3Crect x='523.5' y='377.5' width='160' height='5' rx='2.5' fill='%2338fdf3'/%3E %3Crect x='523.5' y='391.5' width='129.5' height='4' rx='2' fill='%23e3f3ff'/%3E %3Crect x='524' y='402.5' width='27.5' height='4.5' rx='2.25' fill='%2338fdf3'/%3E %3Crect x='560' y='402.5' width='44' height='4.5' rx='2.25' fill='%23e3f3ff'/%3E %3C/svg%3E";
 
 /* B站字幕公共核心：视频识别、cid 与字幕轨道读取、时间戳文本转换
  * 由 userscripts/bilibili-tools/scripts/build.js 注入到各油猴脚本产物中，不单独安装。
@@ -786,11 +786,26 @@ globalThis.__BILI_AVATAR__ = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
   let currentModule = "subtitle"; // subtitle / summary
 
   let isGenerating = false;
-  let renderEpoch = 0; // 异步内容写入的版本号，过期的流程不得覆盖面板
+  let renderEpoch = 0; // 视图内容写入的版本号，过期的流程不得覆盖面板
+  let generationId = 0; // 生成任务编号，仅由新任务或主动取消推进，与视图切换解耦
+  let latestLoadingText = ""; // 生成中的进度文案，切回面板时恢复
+  let latestError = ""; // 最近一次生成失败信息，切回面板时恢复
+  let reuseSummaryActive = false; // 当前显示的是复用/缓存总结（仅在 AI总结面板展示标签）
 
   function beginRender() {
     renderEpoch += 1;
     return renderEpoch;
+  }
+
+  function setGenerating(flag) {
+    isGenerating = !!flag;
+    if (typeof setGeneratingControls === "function") setGeneratingControls();
+  }
+
+  function cancelGeneration() {
+    generationId += 1;
+    setGenerating(false);
+    latestLoadingText = "";
   }
 
   function $(selector, root = document) {
@@ -815,6 +830,12 @@ globalThis.__BILI_AVATAR__ = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
     );
   }
 
+  const GENERATING_TEXT = "正在生成 AI 总结与思维导图...";
+  const COPY_TARGETS = {
+    summary: { label: "AI 总结", button: "复制总结" },
+    mindmap: { label: "思维导图 JSON", button: "复制导图" },
+    subtitle: { label: "字幕分段", button: "复制字幕" },
+  };
   const toast = (message, duration) => app.toast(message, duration);
 
 /* ai-summary 子模块：API 配置 / 偏好读写
@@ -1046,7 +1067,7 @@ globalThis.__BILI_AVATAR__ = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
     header.className = "bili-app-head";
     header.innerHTML = `
       <div class="bili-app-head-title">
-        <b>AI 字幕总结</b>
+        <b>AI 字幕总结<span class="bili-ai-reuse-tag" id="bili-ai-reuse-tag" hidden title="如需重新生成，请点「重新生成」">已显示上次 AI 总结</span></b>
         <div class="bili-app-head-sub" id="bili-ai-subtitle" title="等待读取字幕">等待读取字幕</div>
       </div>
       <div class="bili-app-head-actions">
@@ -1065,7 +1086,7 @@ globalThis.__BILI_AVATAR__ = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
       <button class="bili-ai-tab-btn" id="bili-ai-generate-btn" data-module="summary">AI总结</button>
       <button class="bili-ai-tab-btn" id="bili-ai-mindmap-btn" data-module="mindmap">思维导图</button>
       <button class="bili-ai-tab-btn" id="bili-ai-outline-btn" data-module="subtitle">字幕分段</button>
-      <button id="bili-ai-copy-btn">复制</button>
+      <button id="bili-ai-copy-btn" title="复制当前面板内容">复制</button>
       <button id="bili-ai-refresh-btn">重新生成</button>
       <button id="bili-ai-close-btn">关闭</button>
     `;
@@ -1116,11 +1137,51 @@ globalThis.__BILI_AVATAR__ = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
     setActiveModule(currentModule);
   }
 
+  function setReuseHint(visible) {
+    reuseSummaryActive = !!visible;
+    if (!panel) return;
+    const el = $("#bili-ai-reuse-tag", panel);
+    if (el) el.hidden = !(reuseSummaryActive && currentModule === "summary");
+  }
+
+  function setGeneratingControls() {
+    const copyBtn = $("#bili-ai-copy-btn", panel);
+    const refreshBtn = $("#bili-ai-refresh-btn", panel);
+    // 生成期间字幕分段可独立查看与复制，其余面板禁用复制避免复制旧结果
+    if (copyBtn) copyBtn.disabled = isGenerating && currentModule !== "subtitle";
+    if (refreshBtn) refreshBtn.disabled = isGenerating;
+    updateCopyButtonLabel();
+  }
+
+  function updateCopyButtonLabel() {
+    const btn = $("#bili-ai-copy-btn", panel);
+    if (!btn) return;
+    const target = COPY_TARGETS[currentModule] || COPY_TARGETS.summary;
+    btn.textContent = target.button;
+    btn.title = `复制当前「${target.label}」内容`;
+  }
+
+  // 切回 AI 总结面板时按当前任务状态恢复视图，避免生成中被锁死或失败信息被覆盖
+  function restorePanelView() {
+    if (isGenerating) {
+      if (currentModule === "subtitle") showOutline();
+      else setContentLoading(latestLoadingText || GENERATING_TEXT);
+      return;
+    }
+    if (latestError) {
+      setActiveModule("summary");
+      setContentError(latestError);
+      return;
+    }
+    showDefaultSubtitleSegments();
+  }
+
   async function showDefaultSubtitleSegments() {
     if (isGenerating) return;
     const epoch = beginRender();
     try {
       setActiveModule("subtitle");
+      setReuseHint(false);
 
       if (latestSubtitleText) {
         const md = buildSubtitleSegments(latestSubtitleText);
@@ -1139,6 +1200,7 @@ globalThis.__BILI_AVATAR__ = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
       if (cached) {
         setActiveModule("summary");
         setContentMarkdown(cached.summary, { saveAsSummary: true, mindmap: cached.mindmap, epoch });
+        setReuseHint(true);
         return;
       }
 
@@ -1152,6 +1214,9 @@ globalThis.__BILI_AVATAR__ = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 
   async function refreshSubtitleSegments() {
     const epoch = beginRender();
+    cancelGeneration();
+    latestError = "";
+    setReuseHint(false);
     try {
       setActiveModule("subtitle");
 
@@ -1246,6 +1311,9 @@ globalThis.__BILI_AVATAR__ = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
     if (refreshSubtitleBtn) {
       refreshSubtitleBtn.style.display = module === "subtitle" ? "" : "none";
     }
+
+    setGeneratingControls();
+    setReuseHint(reuseSummaryActive);
   }
 
   function seekVideoTo(seconds) {
@@ -1728,11 +1796,14 @@ globalThis.__BILI_AVATAR__ = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
   /***********************
    * 思维导图：AI 返回结构 + 自绘 SVG + 保存
    ***********************/
+  const MM_MIN_SCALE = 0.2;
+  const MM_MAX_SCALE = 4;
+
   function showMindmap() {
     setActiveModule("mindmap");
     mmScale = 1;
     if (isGenerating) {
-      setContentLoading("正在生成总结与思维导图...");
+      setContentLoading(GENERATING_TEXT);
       return;
     }
     if (!latestMindmap) {
@@ -1740,6 +1811,14 @@ globalThis.__BILI_AVATAR__ = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
       return;
     }
     setContentHTML(buildMindmapHTML(latestMindmap));
+    bindMindmapInteractions();
+    // 默认按面板宽度适配，但保留可读下限，避免过宽导图被缩成小字或一进来就大幅裁切
+    const canvas = $("#bili-ai-content .bili-ai-mm-canvas", panel);
+    const svg = $("#bili-ai-content .bili-ai-mm-svg", panel);
+    if (canvas && svg) {
+      const width = Number(svg.getAttribute("width")) || 1;
+      mmScale = clamp(canvas.clientWidth / width, 0.55, 1);
+    }
     applyMindmapScale();
   }
 
@@ -1884,32 +1963,136 @@ globalThis.__BILI_AVATAR__ = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 
     return (
       `<div class="bili-ai-mm-toolbar">` +
+      `<div class="bili-ai-mm-toolbar-row">` +
       `<button data-mm="zoom-out" title="缩小">－</button>` +
-      `<button data-mm="zoom-fit" title="适应宽度">适应</button>` +
+      `<button data-mm="zoom-fit" title="适应宽度并复位">适应</button>` +
       `<button data-mm="zoom-in" title="放大">＋</button>` +
+      `<span class="bili-ai-mm-zoom" id="bili-ai-mm-zoom">100%</span>` +
       `<button class="primary" data-mm="save-svg">保存 SVG</button>` +
       `<button data-mm="save-png">保存 PNG</button>` +
       `</div>` +
-      `<div class="bili-ai-mm-canvas">${svg}</div>`
+      `<div class="bili-ai-mm-hint">拖动平移 · Ctrl+滚轮缩放 · 双击放大</div>` +
+      `</div>` +
+      `<div class="bili-ai-mm-canvas"><div class="bili-ai-mm-stage">${svg}</div></div>`
     );
   }
 
   function applyMindmapScale() {
+    const stage = $("#bili-ai-content .bili-ai-mm-stage", panel);
     const svg = $("#bili-ai-content .bili-ai-mm-svg", panel);
-    if (svg) svg.style.transform = `scale(${mmScale})`;
+    if (!svg) return;
+    mmScale = clamp(mmScale, MM_MIN_SCALE, MM_MAX_SCALE);
+    svg.style.transform = `scale(${mmScale})`;
+    if (stage) {
+      stage.style.width = `${Math.ceil(Number(svg.getAttribute("width")) * mmScale)}px`;
+      stage.style.height = `${Math.ceil(Number(svg.getAttribute("height")) * mmScale)}px`;
+    }
+    const zoomLabel = $("#bili-ai-mm-zoom", panel);
+    if (zoomLabel) zoomLabel.textContent = `${Math.round(mmScale * 100)}%`;
+  }
+
+  function mindmapCenterOffset(canvas, stage) {
+    return {
+      x: Math.max(0, (canvas.clientWidth - stage.offsetWidth) / 2),
+      y: Math.max(0, (canvas.clientHeight - stage.offsetHeight) / 2),
+    };
+  }
+
+  // 以画布内指定点（默认中心）为锚点缩放，保持该点位置不变
+  function zoomMindmapAt(canvas, targetScale, clientX, clientY) {
+    const stage = $("#bili-ai-content .bili-ai-mm-stage", panel);
+    const rect = canvas.getBoundingClientRect();
+    const px = clientX == null ? rect.width / 2 : clientX - rect.left;
+    const py = clientY == null ? rect.height / 2 : clientY - rect.top;
+    const oldScale = mmScale || 1;
+    const oldOffset = stage ? mindmapCenterOffset(canvas, stage) : { x: 0, y: 0 };
+    const contentX = (canvas.scrollLeft + px - oldOffset.x) / oldScale;
+    const contentY = (canvas.scrollTop + py - oldOffset.y) / oldScale;
+    mmScale = clamp(targetScale, MM_MIN_SCALE, MM_MAX_SCALE);
+    applyMindmapScale();
+    const newOffset = stage ? mindmapCenterOffset(canvas, stage) : { x: 0, y: 0 };
+    canvas.scrollLeft = Math.max(0, contentX * mmScale + newOffset.x - px);
+    canvas.scrollTop = Math.max(0, contentY * mmScale + newOffset.y - py);
+  }
+
+  function bindMindmapInteractions() {
+    const canvas = $("#bili-ai-content .bili-ai-mm-canvas", panel);
+    if (!canvas) return;
+
+    // Ctrl/Meta + 滚轮（含触控板捏合）连续缩放；普通滚轮仍用于原生滚动平移
+    canvas.addEventListener("wheel", (e) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      zoomMindmapAt(canvas, mmScale * Math.exp(-e.deltaY * 0.002), e.clientX, e.clientY);
+    }, { passive: false });
+
+    let drag = null;
+    let suppressClick = false;
+
+    canvas.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 || e.pointerType === "touch") return;
+      drag = {
+        id: e.pointerId,
+        x: e.clientX,
+        y: e.clientY,
+        left: canvas.scrollLeft,
+        top: canvas.scrollTop,
+        moved: false,
+      };
+      canvas.classList.add("dragging");
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!drag || drag.id !== e.pointerId) return;
+      const dx = e.clientX - drag.x;
+      const dy = e.clientY - drag.y;
+      if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+      drag.moved = true;
+      canvas.scrollLeft = drag.left - dx;
+      canvas.scrollTop = drag.top - dy;
+    });
+
+    const endDrag = (e) => {
+      if (!drag || drag.id !== e.pointerId) return;
+      suppressClick = drag.moved;
+      drag = null;
+      canvas.classList.remove("dragging");
+      try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+      setTimeout(() => { suppressClick = false; }, 0);
+    };
+    canvas.addEventListener("pointerup", endDrag);
+    canvas.addEventListener("pointercancel", endDrag);
+
+    // 拖动结束后抑制误触发的时间跳转点击
+    canvas.addEventListener("click", (e) => {
+      if (suppressClick) {
+        e.stopPropagation();
+        e.preventDefault();
+      }
+    }, true);
+
+    canvas.addEventListener("dblclick", (e) => {
+      if (e.target.closest?.(".bili-ai-mm-node[data-time]")) return;
+      zoomMindmapAt(canvas, mmScale * 1.25, e.clientX, e.clientY);
+    });
   }
 
   function handleMindmapAction(action) {
     const canvas = $("#bili-ai-content .bili-ai-mm-canvas", panel);
     const svg = $("#bili-ai-content .bili-ai-mm-svg", panel);
     if (!canvas || !svg) return;
-    if (action === "zoom-in") mmScale = Math.min(2, +(mmScale + 0.2).toFixed(2));
-    else if (action === "zoom-out") mmScale = Math.max(0.4, +(mmScale - 0.2).toFixed(2));
-    else if (action === "zoom-fit") mmScale = Math.min(1, canvas.clientWidth / Number(svg.getAttribute("width")));
+    if (action === "zoom-in") zoomMindmapAt(canvas, mmScale * 1.25);
+    else if (action === "zoom-out") zoomMindmapAt(canvas, mmScale / 1.25);
+    else if (action === "zoom-fit") {
+      mmScale = clamp(Math.min(1, canvas.clientWidth / Number(svg.getAttribute("width"))), MM_MIN_SCALE, MM_MAX_SCALE);
+      applyMindmapScale();
+      canvas.scrollLeft = 0;
+      canvas.scrollTop = 0;
+    }
     else if (action === "save-svg") return downloadMindmap("svg");
     else if (action === "save-png") return downloadMindmap("png");
     else return;
-    applyMindmapScale();
   }
 
   function mindmapBaseName() {
@@ -2165,18 +2348,40 @@ globalThis.__BILI_AVATAR__ = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
     return chunks;
   }
 
+  function saveSummaryResult(text, mindmap) {
+    latestSummaryText = sanitizeSummaryText(text);
+    latestMindmap = mindmap || null;
+    setCachedSummary(latestSubtitleText, latestSummaryText, latestMindmap);
+  }
+
   async function generateSummary(force = false) {
     if (isGenerating) {
-      toast("正在生成中，请稍候");
+      setActiveModule("summary");
+      setContentLoading(latestLoadingText || GENERATING_TEXT);
       return;
     }
 
+    if (currentModule === "subtitle") setActiveModule("summary");
+    const genId = ++generationId;
     const epoch = beginRender();
-    const setGenLoading = (text) => setContentLoading(currentModule === "mindmap" ? "正在生成总结与思维导图..." : text, epoch);
+    latestError = "";
+    latestLoadingText = "";
+    setReuseHint(false);
+    const releaseGeneration = () => {
+      if (genId === generationId) {
+        setGenerating(false);
+        latestLoadingText = "";
+      }
+    };
+    const setGenLoading = (text) => {
+      latestLoadingText = text;
+      setContentLoading(text, epoch);
+    };
 
     if (latestSummaryText && !force) {
+      setActiveModule("summary");
       setContentMarkdown(latestSummaryText, { epoch });
-      toast("已显示上次 AI 总结。如需重新生成，请点「重新生成」");
+      setReuseHint(true);
       return;
     }
 
@@ -2187,26 +2392,29 @@ globalThis.__BILI_AVATAR__ = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
     }
 
     try {
-      isGenerating = true;
+      setGenerating(true);
 
       if (!latestSubtitleText) {
         setGenLoading("正在识别当前播放器视频并读取字幕...");
         latestSubtitleText = await loadSubtitle();
-        if (epoch !== renderEpoch) return;
+        if (genId !== generationId) return;
       }
 
-      setSubtitleInfo(`已读取当前播放器字幕：${latestSubtitleText.length} 字`, "", epoch);
+      setSubtitleInfo(`已读取当前播放器字幕：${latestSubtitleText.length} 字`, "");
 
       if (!force) {
         const cached = getCachedSummary(latestSubtitleText);
         if (cached) {
+          releaseGeneration();
+          saveSummaryResult(cached.summary, cached.mindmap);
           setContentMarkdown(cached.summary, { saveAsSummary: true, mindmap: cached.mindmap, epoch });
+          setReuseHint(true);
           if (currentModule === "mindmap") showMindmap();
           return;
         }
       }
 
-      setGenLoading(force ? "正在重新生成 AI 总结..." : "正在首次生成 AI 总结...");
+      setGenLoading(GENERATING_TEXT);
 
       const chunks = splitSubtitle(latestSubtitleText);
       let partials = [];
@@ -2222,7 +2430,7 @@ globalThis.__BILI_AVATAR__ = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
           2,
         );
       }
-      if (epoch !== renderEpoch) return;
+      if (genId !== generationId) return;
 
       let finalRaw;
 
@@ -2232,17 +2440,25 @@ globalThis.__BILI_AVATAR__ = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
         setGenLoading("正在整合分段总结...");
         finalRaw = await mergeSummaries(partials);
       }
-      if (epoch !== renderEpoch) return;
+      if (genId !== generationId) return;
 
       const { summary: finalText, mindmap } = parseAIResult(finalRaw);
+      // 先释放生成锁，确保停留在思维导图面板时 showMindmap() 能立即渲染结果
+      releaseGeneration();
+      saveSummaryResult(finalText, mindmap);
       setContentMarkdown(finalText, { saveAsSummary: true, mindmap, epoch });
       if (currentModule === "mindmap") showMindmap();
-      setCachedSummary(latestSubtitleText, finalText, mindmap);
       toast(force ? "已重新生成总结" : "首次总结完成");
     } catch (err) {
-      setContentError(`生成失败：\n${err.message || err}`, epoch);
+      if (genId !== generationId) return;
+      releaseGeneration();
+      latestError = `生成失败：\n${err.message || err}`;
+      setSubtitleInfo("AI 总结失败", "err");
+      setActiveModule("summary");
+      setContentError(latestError, epoch);
+      toast(`AI 总结失败：${err.message || err}`, 4000);
     } finally {
-      isGenerating = false;
+      releaseGeneration();
     }
   }
 
@@ -2324,14 +2540,10 @@ globalThis.__BILI_AVATAR__ = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
    * 字幕分段
    ***********************/
   async function showOutline() {
-    if (isGenerating) {
-      setActiveModule("subtitle");
-      setContentLoading("正在生成总结与思维导图...");
-      return;
-    }
     const epoch = beginRender();
     try {
       setActiveModule("subtitle");
+      setReuseHint(false);
 
       if (!latestSubtitleText) {
         setContentLoading("正在识别当前播放器视频并读取字幕...", epoch);
@@ -2350,16 +2562,25 @@ globalThis.__BILI_AVATAR__ = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
    * 复制
    ***********************/
   async function copyCurrentResult() {
-    const text = latestDisplayText || latestSummaryText || latestSubtitleText;
+    if (isGenerating && currentModule !== "subtitle") return;
+    const target = COPY_TARGETS[currentModule] || COPY_TARGETS.summary;
+    let text = "";
+    if (currentModule === "mindmap") {
+      text = latestMindmap ? JSON.stringify(latestMindmap, null, 2) : "";
+    } else if (currentModule === "subtitle") {
+      text = latestSubtitleText ? buildSubtitleSegments(latestSubtitleText) : "";
+    } else {
+      text = latestSummaryText || "";
+    }
 
     if (!text) {
-      toast("暂无可复制内容");
+      toast(`暂无可复制的${target.label}`);
       return;
     }
 
     try {
       await navigator.clipboard.writeText(text);
-      toast("已复制当前显示内容");
+      toast(`已复制${target.label}`);
     } catch (_) {
       const textarea = document.createElement("textarea");
       textarea.value = text;
@@ -2373,7 +2594,7 @@ globalThis.__BILI_AVATAR__ = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 
       try {
         document.execCommand("copy");
-        toast("已复制当前显示内容");
+        toast(`已复制${target.label}`);
       } catch (_) {
         toast("复制失败，请手动复制");
       }
@@ -2392,7 +2613,9 @@ globalThis.__BILI_AVATAR__ = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
     latestMindmap = null;
     latestDisplayText = "";
     currentModule = "subtitle";
-    isGenerating = false;
+    latestError = "";
+    cancelGeneration();
+    setReuseHint(false);
 
     if (panel && isPanelOpen) {
       setSubtitleInfo("等待读取字幕", "", epoch);
@@ -2482,7 +2705,7 @@ globalThis.__BILI_AVATAR__ = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
       },
       onActivate: () => {
         isPanelOpen = true;
-        showDefaultSubtitleSegments();
+        restorePanelView();
       },
       onDeactivate: () => {
         isPanelOpen = false;

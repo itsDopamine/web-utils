@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 
 const root = path.resolve(__dirname, "..");
-const VERSION = "1.2.2";
+const VERSION = "1.2.3";
 const NAMESPACE = "https://github.com/itsDopamine";
 const HOMEPAGE = "https://github.com/itsDopamine/web-utils";
 const SUPPORT_URL = "https://github.com/itsDopamine/web-utils/issues";
@@ -96,7 +96,7 @@ const PRODUCTS = [
   {
     file: "bilibili-tools.user.js",
     name: "B站字幕工具（bilibili-tools）",
-    description: "B站工具：支持「字幕批量下载」与「AI 字幕总结」",
+    description: "B站/Bilibili 字幕工具｜一键把视频变成字幕与 AI 笔记：批量下载 SRT/TXT/JSON、AI 总结、思维导图、时间戳跳转，网课学习必备",
     author: "itsDopamine",
     license: "GPL-3.0",
     runAt: "document-idle",

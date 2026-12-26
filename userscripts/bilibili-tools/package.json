@@ -1,6 +1,6 @@
 {
   "name": "bilibili-tools",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "private": true,
   "description": "B站字幕批量下载与 AI 总结脚本套件",
   "author": "itsDopamine",

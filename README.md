@@ -1,6 +1,32 @@
 # web-utils
 
-浏览器工具仓库：集中管理脚本（Userscript）与浏览器扩展（Extension）。
+浏览器工具仓库：集中管理脚本与浏览器扩展，覆盖 **B站字幕下载与 AI 总结**、**网页 API 抓包与导出** 等场景。
+
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/itsDopamine/web-utils?style=social)](https://github.com/itsDopamine/web-utils/stargazers)
+
+## 亮点项目
+
+### B站视频 → 字幕 + AI 笔记，一键搞定
+
+开源 **B站 / 哔哩哔哩（Bilibili）字幕工具**：支持合集、多P视频与番剧的**字幕批量下载**（AI 字幕优先，导出 SRT / TXT / JSON、合并输出、限流防封）、**AI 字幕总结**（中文 Markdown、自定义 Prompt、DeepSeek / OpenAI 兼容接口）、**思维导图**（SVG / PNG 导出）、**时间戳点击跳转**与会话缓存，适合网课学习、播客访谈、长视频笔记与资料整理。
+
+- **下载字幕**：一键扒下整个合集，SRT / TXT / JSON 随选，网课与访谈再也不用手敲。
+- **AI 总结**：长视频自动提炼重点，秒出中文总结 + 思维导图，点时间戳直接回听原句。
+- **按需选用**：融合版 `bilibili-tools.user.js` 一个浮球全都有，也可单独安装「字幕批量下载」或「AI 总结」。
+
+[立即安装 B站字幕工具（GitHub Raw，支持自动更新）](https://raw.githubusercontent.com/itsDopamine/web-utils/main/userscripts/bilibili-tools.user.js)
+
+<details>
+<summary>搜索关键词</summary>
+
+B站字幕下载 · 哔哩哔哩字幕导出 · Bilibili subtitle download / batch export · B站 AI 总结 · 视频总结 · AI 思维导图 · 时间戳跳转 · SRT/TXT/JSON · 网课笔记 · 学习资料备份 · DeepSeek · ChatGPT · OpenAI 兼容接口 · 硅基流动 · 通义千问
+
+</details>
+
+### API Capture Toolkit → 网页请求一键抓包导出
+
+抓取任意网页的 `fetch` / XHR / `sendBeacon`，支持筛选去重、脱敏，并导出 Postman v2.1 / HAR 1.2 / 原始 JSON / cURL。[查看说明](extensions/api-capture/README.md) · [安装脚本](userscripts/api-capture.user.js)
 
 ## 目录结构
 
@@ -42,7 +68,7 @@ web-utils/
 | ----------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | B站合集/多P字幕批量下载       | 油猴脚本 · `www.bilibili.com/video/*`                             | 批量下载 B站合集/多P视频各分P字幕（AI 字幕优先），支持 SRT / TXT / JSON 导出、合并输出与限流控制                               | [`userscripts/bilibili-subtitle-batch.user.js`](userscripts/bilibili-subtitle-batch.user.js)                                                  | GPL-3.0 |
 | B站视频字幕 AI 总结助手       | 油猴脚本 · `www.bilibili.com/video/*`、`list/*`、`bangumi/play/*` | 读取 B站当前视频字幕并调用 OpenAI 兼容接口生成中文 Markdown 总结，支持多 API 配置、自定义 Prompt、字幕分段、时间跳转与总结缓存 | [`userscripts/bilibili-ai-summary.user.js`](userscripts/bilibili-ai-summary.user.js)                                                          | GPL-3.0 |
-| B站字幕工具（bilibili-tools） | 油猴脚本 · `www.bilibili.com/video/*`、`list/*`、`bangumi/play/*` | 「字幕批量下载」+「AI 字幕总结」                                                                                               | [`userscripts/bilibili-tools.user.js`](userscripts/bilibili-tools.user.js)                                                                    | GPL-3.0 |
+| B站字幕工具（bilibili-tools） | 油猴脚本 · `www.bilibili.com/video/*`、`list/*`、`bangumi/play/*` | 合集/多P字幕批量下载（SRT/TXT/JSON）+ AI 总结与思维导图、时间跳转、多 API 配置与会话缓存                                      | [`userscripts/bilibili-tools.user.js`](userscripts/bilibili-tools.user.js)                                                                    | GPL-3.0 |
 | API Capture Toolkit           | 油猴脚本 + DevTools 扩展 · 任意网页                               | 抓取 `fetch` / XHR / `sendBeacon`，筛选去重、脱敏，导出 Postman v2.1 / HAR 1.2 / 原始 JSON / cURL                              | [`userscripts/api-capture.user.js`](userscripts/api-capture.user.js) · [`extensions/api-capture/README.md`](extensions/api-capture/README.md) | GPL-3.0 |
 
 ## 安装与更新

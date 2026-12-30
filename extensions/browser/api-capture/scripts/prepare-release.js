@@ -13,9 +13,8 @@ const pkgPath = path.join(root, "package.json");
 const configPath = path.resolve(root, "..", "..", "..", ".release.json");
 const configRelative = path.relative(root, configPath);
 const VERSION_RE = /^\d+\.\d+\.\d+$/;
-const REPO_TAG_RE = /^v\d+\.\d+\.\d+$/;
 // X.Y.Z 是仓库发版 tag，不代表单个工具版本
-const TAG_PREFIX = "v";
+const REPO_TAG_RE = /^\d+\.\d+\.\d+$/;
 const PUBLISH_FILES = [
   "manifest.json",
   "package.json",
@@ -97,7 +96,7 @@ function parseArgs(argv) {
     else if (arg === "--offline") result.offline = true;
     else if (arg === "--tag") {
       result.repoTag = argv[++i] || "";
-      if (!REPO_TAG_RE.test(result.repoTag)) fail("--tag 需为仓库版本 tag，如 v1.2.0");
+      if (!REPO_TAG_RE.test(result.repoTag)) fail("--tag 需为仓库版本 tag，如 1.2.0");
     } else if (arg.startsWith("--")) fail("未知参数: " + arg);
     else if (result.target !== null) fail("只能指定一个版本号或 bump 类型");
     else result.target = arg;
@@ -115,9 +114,9 @@ function jsonVersion(file) {
 }
 
 function latestTagVersion() {
-  const tags = gitSafe(["tag", "--list", TAG_PREFIX + "*.*.*"])
+  const tags = gitSafe(["tag", "--list", "*.*.*"])
     .split(/\r?\n/)
-    .map((line) => line.trim().replace(new RegExp("^" + TAG_PREFIX), ""))
+    .map((line) => line.trim())
     .filter((version) => VERSION_RE.test(version));
   return tags.length ? maxVersion(tags) : null;
 }
@@ -125,7 +124,7 @@ function latestTagVersion() {
 function remoteTagVersion() {
   let output;
   try {
-    output = git(["ls-remote", "--tags", "origin", "refs/tags/" + TAG_PREFIX + "*.*.*"], {
+    output = git(["ls-remote", "--tags", "origin", "refs/tags/*.*.*"], {
       env: Object.assign({}, process.env, { GIT_TERMINAL_PROMPT: "0" }),
       timeout: 15000,
     });
@@ -136,7 +135,7 @@ function remoteTagVersion() {
   const versions = output
     .split(/\r?\n/)
     .map((line) => {
-      const match = line.match(new RegExp("refs/tags/" + TAG_PREFIX + "(\\d+\\.\\d+\\.\\d+)(?:\\^\\{\\})?$"));
+      const match = line.match(/refs\/tags\/(\d+\.\d+\.\d+)(?:\^\{\})?$/);
       return match ? match[1] : null;
     })
     .filter(Boolean);
@@ -370,14 +369,8 @@ async function main() {
   // 仓库 tag 只用于发版说明的上一版本引用，不作为本工具版本基线
   const baseline = maxVersion(fileVersions);
   const repoTagBaseline = maxVersion([tagVersion, remoteVersion].filter(Boolean));
-  const previousTag = repoTagBaseline && repoTagBaseline !== "0.0.0" ? "v" + repoTagBaseline : null;
-  console.log(
-    "[release] 仓库 tag: 本地 " +
-      (tagVersion ? TAG_PREFIX + tagVersion : "无") +
-      " / 远端 " +
-      (remoteVersion ? TAG_PREFIX + remoteVersion : "无") +
-      (options.offline ? " (offline)" : ""),
-  );
+  const previousTag = repoTagBaseline && repoTagBaseline !== "0.0.0" ? repoTagBaseline : null;
+  console.log("[release] 仓库 tag: 本地 " + (tagVersion || "无") + " / 远端 " + (remoteVersion || "无") + (options.offline ? " (offline)" : ""));
 
   let next;
   if (!options.target || ["patch", "minor", "major"].indexOf(options.target) !== -1) {

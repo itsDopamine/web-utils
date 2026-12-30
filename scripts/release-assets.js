@@ -2,7 +2,7 @@
 
 // 通用：为指定仓库 tag 的 GitHub Release 补齐各工具的可下载产物。
 // 产物文件名带工具版本号，默认只上传相对上一个 tag 有版本更新的工具产物。
-// 用法：node scripts/release-assets.js --tag v1.2.0 [--all] [--dry-run]
+// 用法：node scripts/release-assets.js --tag 1.2.0 [--all] [--dry-run]
 
 const { execFileSync } = require("child_process");
 const fs = require("fs");
@@ -25,7 +25,7 @@ function parseArgs(argv) {
     else if (argv[i] === "--all") out.all = true;
     else if (argv[i] === "--dry-run") out.dryRun = true;
   }
-  if (!/^v\d+\.\d+\.\d+$/.test(out.tag)) throw new Error("需要 --tag X.Y.Z");
+  if (!/^\d+\.\d+\.\d+$/.test(out.tag)) throw new Error("需要 --tag X.Y.Z");
   return out;
 }
 
@@ -51,20 +51,18 @@ function toolVersions(tag) {
     bili: versionAt(tag, "userscripts/bilibili-tools/package.json"),
     apicap: versionAt(tag, "extensions/browser/api-capture/package.json", "extensions/api-capture/package.json"),
     // markmap-inline 为新增子项目，历史 tag 中可能不存在
-    markmap: tagHasFile(tag, "extensions/ide/markmap-inline/package.json")
-      ? versionAt(tag, "extensions/ide/markmap-inline/package.json")
-      : null,
+    markmap: tagHasFile(tag, "extensions/ide/markmap-inline/package.json") ? versionAt(tag, "extensions/ide/markmap-inline/package.json") : null,
   };
 }
 
 function previousTag(tag) {
-  const tags = git(["tag", "--list", "v*.*.*"])
+  const tags = git(["tag", "--list", "*.*.*"])
     .trim()
     .split("\n")
     .filter(Boolean)
     .sort((a, b) => {
-      const pa = a.slice(1).split(".").map(Number);
-      const pb = b.slice(1).split(".").map(Number);
+      const pa = a.split(".").map(Number);
+      const pb = b.split(".").map(Number);
       for (let i = 0; i < 3; i++) if (pa[i] !== pb[i]) return pa[i] - pb[i];
       return 0;
     });

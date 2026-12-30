@@ -126,7 +126,7 @@ npm run release:prepare -- --offline # 不读远端 tag，仅用本地状态
 ```bash
 npm run release:publish              # 等价于 release:prepare --publish
 npm run release:publish -- minor
-npm run release:publish -- 1.0.2 --tag v1.2.0 # 指定本工具版本并创建仓库 tag / Release
+npm run release:publish -- 1.0.2 --tag 1.2.0 # 指定本工具版本并创建仓库 tag / Release
 npm run release:publish -- --dry-run # 预览全流程，不实际执行
 ```
 

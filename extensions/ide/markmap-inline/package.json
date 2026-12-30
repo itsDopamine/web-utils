@@ -1,11 +1,29 @@
 {
   "name": "markmap-inline",
   "displayName": "Markmap Inline",
-  "description": "Render ```markmap code blocks inline in Markdown preview using @markmap/element themes and layouts.",
-  "version": "0.5.9",
+  "description": "在 VS Code 的 Markdown 预览中内联渲染 markmap 代码块，支持 @markmap/element 主题、明暗配色、frontmatter 选项与 PNG/SVG/原文复制。",
+  "version": "0.2.0",
   "publisher": "local",
-  "private": true,
   "license": "GPL-3.0",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/itsDopamine/web-utils.git",
+    "directory": "extensions/ide/markmap-inline"
+  },
+  "homepage": "https://github.com/itsDopamine/web-utils/tree/main/extensions/ide/markmap-inline#readme",
+  "bugs": {
+    "url": "https://github.com/itsDopamine/web-utils/issues"
+  },
+  "categories": [
+    "Visualization"
+  ],
+  "keywords": [
+    "markmap",
+    "markdown",
+    "mindmap",
+    "思维导图"
+  ],
   "engines": {
     "vscode": "^1.89.0"
   },

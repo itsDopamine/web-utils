@@ -1,6 +1,6 @@
 # Markmap Inline
 
-[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](../../LICENSE)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](https://github.com/itsDopamine/web-utils/blob/main/LICENSE)
 [![@markmap/element](https://img.shields.io/badge/%40markmap%2Felement-1.2.2-orange)](https://github.com/markmap/markmap)
 [![VS Code](https://img.shields.io/badge/VS%20Code-%5E1.89.0-007ACC)](https://code.visualstudio.com/)
 [![README 简体中文](https://img.shields.io/badge/README-简体中文-purple)](README.md)
@@ -148,7 +148,7 @@ npm test
 npm run package
 ```
 
-生成的 VSIX 位于 `dist/markmap-inline-<版本>.vsix`，用 `buddycn --install-extension dist/markmap-inline-<版本>.vsix`（或 `code --install-extension`）安装，重载窗口后生效。开发调试可执行 `npm run build` 生成 `dist/extension/`。
+生成的 VSIX 位于 `dist/markmap-inline-<版本>.vsix`，用 `code --install-extension` 安装，重载窗口后生效；也可直接从 [GitHub Releases](https://github.com/itsDopamine/web-utils/releases) 下载同名 VSIX 安装。开发调试可执行 `npm run build` 生成 `dist/extension/`。
 
 ## 升级 `@markmap/element`
 
@@ -158,11 +158,11 @@ npm run package
 
 配置结构与 [VS Code Markmap Universe](https://github.com/markmap-universe/vscode-extension) 保持一致，但本扩展聚焦 **内置 Markdown 预览的代码块内联渲染**：仅支持 ` ```markmap ` 代码块，不包含 `hexo-markmap` 标签、标签高度参数或语法高亮；额外提供 `minimal-colored` 主题、`customCss` token 覆盖、工具栏按钮自定义与 PNG/SVG/原文复制。
 
-## 参考项目
+## 感谢
 
-- [markmap-universe/vscode-extension](https://github.com/markmap-universe/vscode-extension)
 - [markmap/markmap](https://github.com/markmap/markmap)
 - [markmap/markmap-vscode](https://github.com/markmap/markmap-vscode)
+- [markmap-universe/vscode-extension](https://github.com/markmap-universe/vscode-extension)
 - [phoihos/vscode-markdown-markmap](https://github.com/phoihos/vscode-markdown-markmap)
 
 ## 初心

@@ -20,9 +20,15 @@ function buildExtension() {
     publisher: manifest.publisher,
     private: manifest.private,
     license: manifest.license,
+    repository: manifest.repository,
+    homepage: manifest.homepage,
+    bugs: manifest.bugs,
+    categories: manifest.categories,
+    keywords: manifest.keywords,
     engines: manifest.engines,
     main: "./extension.js",
-    files: ["extension.js", "preview.js", "preview.css", "LICENSE"],
+    icon: manifest.icon,
+    files: ["extension.js", "preview.js", "preview.css", "README.md", "LICENSE", "icon.png"],
     activationEvents: manifest.activationEvents,
     contributes: {
       ...manifest.contributes,
@@ -31,6 +37,8 @@ function buildExtension() {
     },
   };
   fs.writeFileSync(path.join(OUT, "package.json"), JSON.stringify(extManifest, null, 2) + "\n");
+  fs.copyFileSync(path.join(ROOT, "README.md"), path.join(OUT, "README.md"));
+  fs.copyFileSync(path.join(ROOT, "icon.png"), path.join(OUT, "icon.png"));
   fs.copyFileSync(path.join(ROOT, "src", "preview.css"), path.join(OUT, "preview.css"));
   fs.copyFileSync(path.resolve(ROOT, "..", "..", "..", "LICENSE"), path.join(OUT, "LICENSE"));
 

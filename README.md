@@ -75,13 +75,13 @@ web-utils/
 
 ## 已收录脚本与插件
 
-| 名称                          | 形态 / 适用站点                                                   | 功能                                                                                                                           | 入口                                                                                                                                          | 许可    |
-| ----------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| B站合集/多P字幕批量下载       | 油猴脚本 · `www.bilibili.com/video/*`                             | 批量下载 B站合集/多P视频各分P字幕（AI 字幕优先），支持 SRT / TXT / JSON 导出、合并输出与限流控制                               | [`userscripts/bilibili-subtitle-batch.user.js`](userscripts/bilibili-subtitle-batch.user.js)                                                  | GPL-3.0 |
-| B站视频字幕 AI 总结助手       | 油猴脚本 · `www.bilibili.com/video/*`、`list/*`、`bangumi/play/*` | 读取 B站当前视频字幕并调用 OpenAI 兼容接口生成中文 Markdown 总结，支持多 API 配置、自定义 Prompt、字幕分段、时间跳转与总结缓存 | [`userscripts/bilibili-ai-summary.user.js`](userscripts/bilibili-ai-summary.user.js)                                                          | GPL-3.0 |
-| B站字幕工具（bilibili-tools） | 油猴脚本 · `www.bilibili.com/video/*`、`list/*`、`bangumi/play/*` | 合集/多P字幕批量下载（SRT/TXT/JSON）+ AI 总结与思维导图、时间跳转、多 API 配置与会话缓存                                      | [`userscripts/bilibili-tools.user.js`](userscripts/bilibili-tools.user.js)                                                                    | GPL-3.0 |
-| API Capture Toolkit           | 油猴脚本 + DevTools 扩展 · 任意网页                               | 抓取 `fetch` / XHR / `sendBeacon`，筛选去重、脱敏，导出 Postman v2.1 / HAR 1.2 / 原始 JSON / cURL                              | [`userscripts/api-capture.user.js`](userscripts/api-capture.user.js) · [`extensions/browser/api-capture/README.md`](extensions/browser/api-capture/README.md) | GPL-3.0 |
-| Markmap Inline                | VS Code / CodeBuddy CN 扩展 · Markdown 预览                       | 在 Markdown 预览中内联渲染 ` ```markmap ` 代码块，离线打包 `@markmap/element`，自适应明暗主题，支持主题/配色 frontmatter 与全局设置、PNG/SVG/原文复制 | [`extensions/ide/markmap-inline/README.md`](extensions/ide/markmap-inline/README.md)                                                              | GPL-3.0 |
+| 名称                          | 形态 / 适用站点                                                   | 功能                                                                                                                                                  | 入口                                                                                                                                                          | 许可    |
+| ----------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| B站合集/多P字幕批量下载       | 油猴脚本 · `www.bilibili.com/video/*`                             | 批量下载 B站合集/多P视频各分P字幕（AI 字幕优先），支持 SRT / TXT / JSON 导出、合并输出与限流控制                                                      | [`userscripts/bilibili-subtitle-batch.user.js`](userscripts/bilibili-subtitle-batch.user.js)                                                                  | GPL-3.0 |
+| B站视频字幕 AI 总结助手       | 油猴脚本 · `www.bilibili.com/video/*`、`list/*`、`bangumi/play/*` | 读取 B站当前视频字幕并调用 OpenAI 兼容接口生成中文 Markdown 总结，支持多 API 配置、自定义 Prompt、字幕分段、时间跳转与总结缓存                        | [`userscripts/bilibili-ai-summary.user.js`](userscripts/bilibili-ai-summary.user.js)                                                                          | GPL-3.0 |
+| B站字幕工具（bilibili-tools） | 油猴脚本 · `www.bilibili.com/video/*`、`list/*`、`bangumi/play/*` | 合集/多P字幕批量下载（SRT/TXT/JSON）+ AI 总结与思维导图、时间跳转、多 API 配置与会话缓存                                                              | [`userscripts/bilibili-tools.user.js`](userscripts/bilibili-tools.user.js)                                                                                    | GPL-3.0 |
+| API Capture Toolkit           | 油猴脚本 + DevTools 扩展 · 任意网页                               | 抓取 `fetch` / XHR / `sendBeacon`，筛选去重、脱敏，导出 Postman v2.1 / HAR 1.2 / 原始 JSON / cURL                                                     | [`userscripts/api-capture.user.js`](userscripts/api-capture.user.js) · [`extensions/browser/api-capture/README.md`](extensions/browser/api-capture/README.md) | GPL-3.0 |
+| Markmap Inline                | VS Code / CodeBuddy CN 扩展 · Markdown 预览                       | 在 Markdown 预览中内联渲染 ` ```markmap ` 代码块，离线打包 `@markmap/element`，自适应明暗主题，支持主题/配色 frontmatter 与全局设置、PNG/SVG/原文复制 | [`extensions/ide/markmap-inline/README.md`](extensions/ide/markmap-inline/README.md)                                                                          | GPL-3.0 |
 
 ## 安装与更新
 
@@ -97,7 +97,7 @@ https://raw.githubusercontent.com/itsDopamine/web-utils/main/userscripts/api-cap
 
 3. 新版本发布后，在脚本管理器中执行「检查更新」即可同步。
 4. DevTools 扩展形态：在 `chrome://extensions` 或 `edge://extensions` 开启开发者模式，加载 `extensions/browser/api-capture/` 目录即可。
-5. Markdown 内联导图：在 `extensions/ide/markmap-inline/` 执行 `npm install && npm run package`，再用 `buddycn --install-extension dist/markmap-inline-<版本>.vsix`（或 `code --install-extension`）安装，重载窗口后生效。
+5. Markdown 内联导图：从 [GitHub Releases](https://github.com/itsDopamine/web-utils/releases) 下载 `markmap-inline-<版本>.vsix`，用`code --install-extension`安装，重载窗口后生效；也可在 `extensions/ide/markmap-inline/` 执行 `npm install && npm run package` 自行打包。
 
 ## 开发与维护
 

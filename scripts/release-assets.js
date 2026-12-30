@@ -50,6 +50,10 @@ function toolVersions(tag) {
   return {
     bili: versionAt(tag, "userscripts/bilibili-tools/package.json"),
     apicap: versionAt(tag, "extensions/browser/api-capture/package.json", "extensions/api-capture/package.json"),
+    // markmap-inline 为新增子项目，历史 tag 中可能不存在
+    markmap: tagHasFile(tag, "extensions/ide/markmap-inline/package.json")
+      ? versionAt(tag, "extensions/ide/markmap-inline/package.json")
+      : null,
   };
 }
 
@@ -124,13 +128,14 @@ async function main() {
   const opt = parseArgs(process.argv.slice(2));
   const prev = previousTag(opt.tag);
   const current = toolVersions(opt.tag);
-  const before = prev ? toolVersions(prev) : { bili: null, apicap: null };
+  const before = prev ? toolVersions(prev) : { bili: null, apicap: null, markmap: null };
   console.log("Tag:", opt.tag, "| 上一版本 tag:", prev || "无");
-  console.log("工具版本:", current.bili, current.apicap, "| 上一版本:", before.bili, before.apicap);
+  console.log("工具版本:", current.bili, current.apicap, current.markmap, "| 上一版本:", before.bili, before.apicap, before.markmap);
 
   const assets = [];
   const biliChanged = opt.all || current.bili !== before.bili;
   const apicapChanged = opt.all || current.apicap !== before.apicap;
+  const markmapChanged = Boolean(current.markmap) && (opt.all || current.markmap !== before.markmap);
 
   if (biliChanged) {
     for (const file of BILI_FILES) {
@@ -156,6 +161,15 @@ async function main() {
     }
     const userscript = Buffer.from(git(["show", opt.tag + ":userscripts/api-capture.user.js"], "buffer"));
     assets.push({ name: "api-capture-" + current.apicap + ".user.js", data: userscript, type: "application/javascript" });
+  }
+  if (markmapChanged) {
+    // dist/ 不提交，VSIX 取自本地刚执行 npm run package 的产物
+    const vsixPath = path.join(root, "extensions", "ide", "markmap-inline", "dist", "markmap-inline-" + current.markmap + ".vsix");
+    if (fs.existsSync(vsixPath)) {
+      assets.push({ name: path.basename(vsixPath), data: fs.readFileSync(vsixPath), type: "application/octet-stream" });
+    } else {
+      console.warn("  跳过 markmap-inline VSIX：未找到 " + path.relative(root, vsixPath) + "，请先执行 npm run package");
+    }
   }
 
   console.log("本次产物:", assets.map((a) => a.name).join(", ") || "无");

@@ -2,9 +2,11 @@
 
 按版本记录本仓库脚本与插件的变更；B站字幕工具三个产物共用版本，API Capture Toolkit 与 Markmap Inline 独立维护版本。
 
-## 未发布
+## 1.2.4（2026-12-30）
 
-- 新增 Markmap Inline：在 Markdown 预览中内联渲染 ` ```markmap ` 代码块，自适应编辑器明暗主题，支持 `minimal` / `minimal-colored` / `classic` / `cards` 主题、frontmatter 与全局选项、`customCss` token 覆盖、工具栏按钮自定义及 PNG/SVG/原文复制；补齐扩展图标、README 与元数据。
+- 新增 Markmap Inline 0.2.0：在 Markdown 预览中内联渲染 ` ```markmap ` 代码块，自适应编辑器明暗主题，支持 `minimal` / `minimal-colored` / `classic` / `cards` 主题、frontmatter 与全局选项、`customCss` token 覆盖、工具栏按钮自定义及 PNG/SVG/原文复制；补齐扩展图标、README 与元数据，通过 GitHub Release 发布 VSIX
+- 调整扩展目录重组为 `extensions/browser/` 与 `extensions/ide/` 二级目录，同步更新构建与发版脚本路径
+- 统一发版规则到 `AGNETS.md`，`scripts/release-assets.js` 支持上传 Markmap Inline VSIX 产物
 
 ## 1.2.3（2026-12-26）
 

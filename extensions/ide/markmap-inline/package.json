@@ -1,0 +1,179 @@
+{
+  "name": "markmap-inline",
+  "displayName": "Markmap Inline",
+  "description": "Render ```markmap code blocks inline in Markdown preview using @markmap/element themes and layouts.",
+  "version": "0.5.9",
+  "publisher": "local",
+  "private": true,
+  "license": "GPL-3.0",
+  "engines": {
+    "vscode": "^1.89.0"
+  },
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "contributes": {
+    "markdown.markdownItPlugins": true,
+    "markdown.previewScripts": [
+      "./dist/extension/preview.js"
+    ],
+    "markdown.previewStyles": [
+      "./dist/extension/preview.css"
+    ],
+    "configuration": {
+      "title": "Markmap Inline",
+      "properties": {
+        "markmapInline.defaultTheme": {
+          "type": "string",
+          "enum": [
+            "minimal",
+            "minimal-colored",
+            "classic",
+            "cards"
+          ],
+          "default": "minimal",
+          "description": "Fallback theme when the code block frontmatter does not set theme. minimal-colored keeps minimal's thin lines with branch colors from defaultOptions.color."
+        },
+        "markmapInline.height": {
+          "type": "number",
+          "default": 420,
+          "description": "Height of each embedded map in px."
+        },
+        "markmapInline.colorScheme": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "light",
+            "dark"
+          ],
+          "default": "auto",
+          "description": "Light/dark tokens; auto follows the editor theme."
+        },
+        "markmapInline.customCss": {
+          "type": "string",
+          "default": "",
+          "description": "CSS applied to each embedded map to override --mm-* theme tokens, e.g. \"--mm-edge: #0056ff;\" for colored minimal lines, or full CSS rules with .markmap-inline markmap-view as the selector."
+        },
+        "markmapInline.toolbar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show zoom/fold and copy controls on embedded maps."
+        },
+        "markmapInline.toolbarItems": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "zoom-in",
+              "zoom-out",
+              "fit",
+              "expand-all",
+              "fold-level",
+              "copy-png",
+              "copy-svg",
+              "copy-markdown"
+            ]
+          },
+          "default": [
+            "zoom-in",
+            "zoom-out",
+            "fit",
+            "expand-all",
+            "fold-level",
+            "copy-png",
+            "copy-svg",
+            "copy-markdown"
+          ],
+          "description": "Toolbar controls, including copy image, copy SVG and copy raw markdown buttons."
+        },
+        "markmapInline.defaultOptions": {
+          "type": "object",
+          "default": {},
+          "description": "Markmap options applied as defaults (frontmatter overrides them), e.g. color, colorDepth, layout, levelGap, siblingGap, wrapWidth, foldLevel, zoom, pan.",
+          "properties": {
+            "theme": {
+              "type": "string",
+              "enum": [
+                "minimal",
+                "minimal-colored",
+                "classic",
+                "cards"
+              ],
+              "description": "Theme override; minimal-colored uses thin lines and branch colors in order."
+            },
+            "color": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Branch color palette (used by minimal-colored, classic and cards themes)."
+            },
+            "colorDepth": {
+              "type": "number",
+              "description": "Depth at which branch colors freeze; 0 disables freezing (minimal-colored defaults to 2, coloring by top-level branch)."
+            },
+            "layout": {
+              "type": "string",
+              "enum": [
+                "tree",
+                "two-sided",
+                "org-chart"
+              ]
+            },
+            "levelGap": {
+              "type": "number"
+            },
+            "siblingGap": {
+              "type": "number"
+            },
+            "wrapWidth": {
+              "type": "number"
+            },
+            "foldLevel": {
+              "type": "number"
+            },
+            "fitPadding": {
+              "type": "number"
+            },
+            "fitMaxScale": {
+              "type": "number"
+            },
+            "minScale": {
+              "type": "number"
+            },
+            "maxScale": {
+              "type": "number"
+            },
+            "duration": {
+              "type": "number"
+            },
+            "zoom": {
+              "type": "boolean"
+            },
+            "pan": {
+              "type": "boolean"
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "ltr",
+                "rtl"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test \"test/*.test.js\"",
+    "package": "node scripts/build.js --pack"
+  },
+  "devDependencies": {
+    "@markmap/element": "1.2.2",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2"
+  }
+}

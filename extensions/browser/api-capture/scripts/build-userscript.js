@@ -62,9 +62,9 @@ fs.writeFileSync(output, bundle, 'utf8');
 console.log('已生成 ' + path.relative(root, output) + ' (' + bundle.length + ' 字节)');
 
 // 同步一份可安装产物到仓库顶层 userscripts/，便于统一安装与检查更新
-const sharedDir = path.resolve(root, '..', '..', 'userscripts');
+const sharedDir = path.resolve(root, '..', '..', '..', 'userscripts');
 if (fs.existsSync(sharedDir)) {
   const shared = path.join(sharedDir, 'api-capture.user.js');
   fs.writeFileSync(shared, bundle, 'utf8');
-  console.log('已同步 ' + path.relative(path.resolve(root, '..', '..'), shared));
+  console.log('已同步 ' + path.relative(path.resolve(root, '..', '..', '..'), shared));
 }

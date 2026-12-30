@@ -4,9 +4,10 @@
 
 ## 目录与分包
 
-- 每个工具以独立子项目组织：脚本子项目放在 `userscripts/<工具名>/`、浏览器扩展放在 `extensions/<扩展名>/`，源码、构建脚本与说明都收敛在子项目目录内，不在仓库根目录散放源码。
+- 每个工具以独立子项目组织：脚本项目放在 `userscripts/<工具名>/`、扩展项目放在 `extensions/`，源码、构建脚本与说明都收敛在子项目目录内，不在仓库根目录散放源码。
 - 构建后把可安装的 `<功能描述>.user.js` 同步到顶层 `userscripts/`；油猴脚本必须带完整的 `// ==UserScript==` 元数据头：`@name`、`@namespace`、`@homepage`、`@supportURL`、`@version`、`@description`、`@author`、`@match`、`@license`、`@run-at`。
-- 浏览器扩展放在 `extensions/<扩展名>/`，包含 `manifest.json`、源码、测试与说明，不提交打包密钥、Token 配置文件和构建产物；油猴产物同步到 `userscripts/`。
+- 浏览器扩展放在 `extensions/browser/<扩展名>/`，包含 `manifest.json`、源码、测试与说明，不提交打包密钥、Token 配置文件和构建产物；油猴产物同步到 `userscripts/`。
+- IDE 扩展放在 `extensions/ide/<扩展名>/`，以 `package.json` 的 `contributes` 作为扩展清单，源码置于 `src/`、构建脚本置于 `scripts/`、测试置于 `test/`。
 
 ## B站字幕工具（userscripts/bilibili-tools）
 
@@ -24,7 +25,7 @@
 
 ## B站脚本组装
 
-B站字幕工具是独立子项目，全部源码与构建脚本位于 [`userscripts/bilibili-tools/`](userscripts/bilibili-tools/README.md)，与 `extensions/api-capture/` 平级。修改源码后在本子项目内构建，产物会自动同步到顶层 `userscripts/`：
+B站字幕工具是独立子项目，全部源码与构建脚本位于 [`userscripts/bilibili-tools/`](userscripts/bilibili-tools/README.md)。修改源码后在本子项目内构建，产物会自动同步到顶层 `userscripts/`：
 
 ```bash
 cd userscripts/bilibili-tools && npm run build
@@ -44,18 +45,29 @@ AI 总结因支持用户填写任意 OpenAI 兼容 Base URL，无法预先枚举
 
 ## 版本发布
 
-仓库使用 `vX.Y.Z` 版本 tag 记录一次发布；tag 版本不等于单个工具的版本号，每次发版按需在 tag 说明与 [`CHANGELOG.md`](CHANGELOG.md) 中列出本次有更新的工具及其版本。B站字幕工具三个产物（融合版 / 批量下载 / AI 总结）共用同一版本一并更新；API Capture Toolkit 独立维护版本。
+### 通用约定
 
-| 子项目                  | 版本来源                                                                    | 发版命令                                                                                                       |
-| ----------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| API Capture Toolkit     | `extensions/api-capture/package.json` / `manifest.json`                     | 在 `extensions/api-capture/` 下执行 `npm run release:prepare -- --dry-run`、`npm run release:publish -- patch`（加 `--tag vX.Y.Z` 才创建仓库 tag 与 Release） |
-| B站合集/多P字幕批量下载 | `userscripts/bilibili-tools/package.json` / `scripts/build.js` 的 `VERSION` | 递增版本后运行 `npm run build`（在 `userscripts/bilibili-tools/` 下）并同步更新 `CHANGELOG.md`                 |
-| B站视频字幕 AI 总结助手 | 同上                                                                        | 同上                                                                                                           |
-| B站字幕工具（融合版）   | 同上                                                                        | 同上                                                                                                           |
-| 其他独立油猴脚本        | 脚本头部 `@version`                                                         | 递增 `@version` 并同步更新 `CHANGELOG.md`                                                                      |
+1. 仓库使用 `X.Y.Z` 版本 tag 记录一次发布；tag 版本不等于单个工具的版本号，每次发版按需在 tag 说明与 [`CHANGELOG.md`](CHANGELOG.md) 中列出本次有更新的工具及其版本。
+2. 发版前先在 [`CHANGELOG.md`](CHANGELOG.md) 按「版本（日期）+ 简要功能要点」补充对应版本条目，并在根目录 [`README.md`](README.md) 的「已收录脚本与插件」表格补充或更新条目。
+3. 仓库 tag 用 `git tag -a X.Y.Z -m "release X.Y.Z ..."` 创建，说明中列出本次更新的工具。
+4. 发版凭证在仓库根目录：复制 `.release.example.json` 为 `.release.json` 并填入 `{"githubToken": "..."}`；也可设置 `GITHUB_TOKEN` / `GH_TOKEN` 环境变量覆盖。脚本会拒绝已被 Git 跟踪的 `.release.json`，防止 Token 泄露。
 
-构建会同步可安装产物：`npm run build`（B站工具）同步到 `userscripts/bilibili-*.user.js`，`npm run release:prepare`（API Capture）同步到 `userscripts/api-capture.user.js`，无需手工复制。发版脚本的 Token 配置与使用说明见 [`extensions/api-capture/README.md`](extensions/api-capture/README.md#发版)。
+### 发版脚本职责划分
 
-发版后使用 `node scripts/release-assets.js --tag vX.Y.Z` 为对应 Release 上传产物：文件名带工具版本号（如 `bilibili-tools-1.2.0.user.js`、`apicap-extension-1.0.1.zip`），默认只上传相对上一个 tag 有版本更新的工具产物；补录历史 Release 全部产物时加 `--all`，预览加 `--dry-run`。
+- 专用脚本放在各自子项目 `scripts/`
+- 通用脚本放在根目录 `scripts/`
 
-每次发版前先在 [`CHANGELOG.md`](CHANGELOG.md) 按「版本（日期）+ 简要功能要点」补充对应版本条目，并按需列出本次有更新的工具；`release:publish` 生成的 GitHub Release 说明会优先取对应版本的变更段落，再附上安装指引，避免直接堆砌原始提交列表。仓库 tag 用 `git tag -a vX.Y.Z -m "release vX.Y.Z ..."` 创建，说明中列出本次更新的工具。
+两类脚本配合使用时：先由子项目发版脚本完成版本升级与（可选）tag / Release 创建，再执行 `node scripts/release-assets.js --tag X.Y.Z` 补齐其余产物。
+
+### 发版规则
+
+| 子项目                  | 版本来源                                                                    | 发版命令                                                                                                                                                              |
+| ----------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| API Capture Toolkit     | `extensions/browser/api-capture/package.json` / `manifest.json`             | 详见 [`extensions/browser/api-capture/README.md`](extensions/browser/api-capture/README.md#发版)；常用 `npm run release:prepare -- --dry-run`、`npm run release:publish -- patch`（加 `--tag X.Y.Z` 才创建仓库 tag 与 Release） |
+| Markmap Inline          | `extensions/ide/markmap-inline/package.json`                                | 在 `extensions/ide/markmap-inline/` 下递增版本后执行 `npm test && npm run package`，再用 `buddycn --install-extension dist/markmap-inline-<版本>.vsix` 安装           |
+| B站合集/多P字幕批量下载 | `userscripts/bilibili-tools/package.json` / `scripts/build.js` 的 `VERSION` | 三个产物共用同一版本一并更新；递增版本后运行 `npm run build`（在 `userscripts/bilibili-tools/` 下）并同步更新 `CHANGELOG.md`                                          |
+| B站视频字幕 AI 总结助手 | 同上                                                                        | 同上                                                                                                                                                                  |
+| B站字幕工具（融合版）   | 同上                                                                        | 同上                                                                                                                                                                  |
+| 其他独立油猴脚本        | 脚本头部 `@version`                                                         | 递增 `@version` 并同步更新 `CHANGELOG.md`                                                                                                                             |
+
+构建会同步可安装产物：`npm run build`（B站工具）同步到 `userscripts/bilibili-*.user.js`，`npm run release:prepare`（API Capture）同步到 `userscripts/api-capture.user.js`，无需手工复制。

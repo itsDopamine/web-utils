@@ -23,7 +23,7 @@
 ### DevTools 扩展
 
 1. 下载或克隆本仓库。
-2. 在 Chrome/Edge 打开 `chrome://extensions`，开启“开发者模式”，选择“加载已解压的扩展程序”，指向本目录（`extensions/api-capture/`）。
+2. 在 Chrome/Edge 打开 `chrome://extensions`，开启“开发者模式”，选择“加载已解压的扩展程序”，指向本目录（`extensions/browser/api-capture/`）。
 3. 打开目标网页，按 F12 打开 DevTools，切换到 **API Capture** 面板。
 4. 抓取记录按标签页存储在 `chrome.storage.local`；只有面板打开后发出的请求会被监听。
 
@@ -98,9 +98,9 @@ npm run build     # 重新生成 dist/api-capture.user.js
 
 ## 发版
 
-本子项目位于 `web-utils` 仓库的 `extensions/api-capture/`，自身版本号与仓库 tag `vX.Y.Z` 相互独立：tag 记录一次仓库发布，按需在 tag 说明与 [`CHANGELOG.md`](../../CHANGELOG.md) 中列出本次有更新的工具及其版本。发版前请先在仓库根目录 `CHANGELOG.md` 补充对应版本的变更条目，Release 说明会优先取该段落。
+本子项目专用的版本维护与发布流程如下；仓库通用约定（tag、CHANGELOG、Token 配置、跨工具产物补齐）见根目录 [`AGNETS.md`](../../../AGNETS.md#版本发布)。发版前请先在根目录 [`CHANGELOG.md`](../../../CHANGELOG.md) 补充对应版本的变更条目。
 
-版本号基线只取 `package.json` 与 `manifest.json` 中的最大值，不从仓库 tag 推断；`--publish` 时可用 `--tag vX.Y.Z` 指定要创建的仓库 tag 与 Release。仓库原有 tag 默认通过 `git ls-remote --tags origin` 实时读取用于发版说明；网络不可用时可显式加 `--offline` 跳过远端读取。
+在 `extensions/browser/api-capture/` 下执行。版本号基线只取 `package.json` 与 `manifest.json` 中的最大值，不从仓库 tag 推断；`--publish` 时可用 `--tag X.Y.Z` 指定要创建的仓库 tag 与 Release。仓库原有 tag 默认通过 `git ls-remote --tags origin` 实时读取用于发版说明；网络不可用时可显式加 `--offline` 跳过远端读取。
 
 默认只同步版本号并重建产物，**不会**提交、打 tag、推送或发布：
 
@@ -114,7 +114,7 @@ npm run release:prepare -- --force 0.1.0 # 强制写回旧版本
 npm run release:prepare -- --offline # 不读远端 tag，仅用本地状态
 ```
 
-脚本会更新以下位置，并重新生成 `dist/api-capture.user.js`：
+脚本会更新以下位置，并重新生成 `dist/api-capture.user.js` 与顶层 `userscripts/api-capture.user.js`：
 
 - `manifest.json` 的 `version`
 - `package.json` 的 `version`
@@ -134,25 +134,9 @@ npm run release:publish -- --dry-run # 预览全流程，不实际执行
 
 - 本子项目目录下不能有与发版无关的未提交改动（仓库其他目录的改动不影响发布）
 - `origin` 指向 GitHub 仓库
-- 配置 GitHub Token（需要仓库写入权限）。发版凭证属于整个仓库，统一放在**仓库根目录**：复制根目录的模板 `.release.example.json` 为 `.release.json` 并填入真实 Token（所有子项目共用这一份）：
+- 已配置发版 Token（见 [`AGNETS.md`](../../../AGNETS.md#版本发布)「通用约定」）
 
-```powershell
-Copy-Item ..\..\.release.example.json ..\..\.release.json
-```
-
-```json
-{
-  "githubToken": "github_pat_xxx"
-}
-```
-
-该文件已加入根目录 `.gitignore`，不会被提交；键名也支持 `token`。脚本会拒绝已被 Git 跟踪的 `.release.json`，防止 Token 泄露。若需临时覆盖（例如 CI），仍可设置 `GITHUB_TOKEN` 或 `GH_TOKEN` 环境变量，它们优先于配置文件：
-
-```powershell
-$env:GITHUB_TOKEN = "你的 Token"
-```
-
-`--publish` 会依次执行：运行 `npm test` → 提交版本文件与 `userscripts/api-capture.user.js` → 推送提交 → 用 `git archive` 生成 `apicap-extension-X.Y.Z.zip`；仅当传入 `--tag vX.Y.Z` 时才额外打该仓库 tag、推送 tag 并创建 GitHub Release 上传 ZIP。
+`--publish` 会依次执行：运行 `npm test` → 提交版本文件与 `userscripts/api-capture.user.js` → 推送提交 → 用 `git archive` 生成 `apicap-extension-X.Y.Z.zip`；仅当传入 `--tag X.Y.Z` 时才额外打该仓库 tag、推送 tag 并创建 GitHub Release 上传 ZIP。Release 说明会优先取 [`CHANGELOG.md`](../../../CHANGELOG.md) 中对应版本的变更段落，再附上安装指引，避免直接堆砌原始提交列表。
 
 ## 注意事项
 

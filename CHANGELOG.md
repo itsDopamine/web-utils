@@ -1,6 +1,14 @@
 # 更新日志
 
-按版本记录本仓库脚本与插件的变更；B站字幕工具三个产物共用版本，API Capture Toolkit 独立维护版本。
+按版本记录本仓库脚本与插件的变更；B站字幕工具三个产物共用版本，API Capture Toolkit 与 Markmap Inline 独立维护版本。
+
+## 未发布
+
+- 调整 Markmap Inline 0.5.9：扩展 ID 改为 `local.markmap-inline`，容器类名与 `customCss` 选择器统一改为 `.markmap-inline`（升级安装前需先卸载旧 ID `local.markmap-inline-v1`）
+- 调整 Markmap Inline 0.5.8：扩展显示名去掉 `(v1 themes)`，文档统一改为 `@markmap/*` 表述，不再称「官方」
+- 新增 Markmap Inline 0.5.7：新增 `minimal-colored` 主题，保留 `minimal` 细线无下划线与亮底彩边圆点，按一级分支顺序分配 `color` 数组颜色，还原按分支配色的思维导图效果
+- 新增 Markmap Inline 0.5.6：新增 `markmapInline.customCss` 配置项，可覆盖 `--mm-*` 主题 token（如 `--mm-edge`）以保留 `minimal` 极简细线并自定义连线颜色
+- 新增 Markmap Inline 0.5.5：在 Markdown 预览中内联渲染 ` ```markmap ` 代码块，离线打包 `@markmap/element@1.2.2`，自适应编辑器明暗主题，支持 `minimal` / `classic` / `cards` 主题、frontmatter 与全局选项（覆盖 `@markmap/*` 全部选项，修改设置自动刷新预览）；工具栏置顶显示，提供缩放/折叠与「Copy PNG / Copy SVG / Copy markdown」三个英文按钮及英文状态提示（`Copied PNG` / `Copied SVG` / `Copied markdown`），Copy PNG 使用通用复制图标，附构建、打包与单元测试
 
 ## 1.2.3（2026-12-26）
 

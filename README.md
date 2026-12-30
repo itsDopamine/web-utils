@@ -1,6 +1,6 @@
 # web-utils
 
-浏览器工具仓库：集中管理脚本与浏览器扩展，覆盖 **B站字幕下载与 AI 总结**、**网页 API 抓包与导出** 等场景。
+浏览器与编辑器工具仓库：集中管理脚本、浏览器扩展与编辑器扩展，覆盖 **B站字幕下载与 AI 总结**、**网页 API 抓包与导出**、**Markdown 内联思维导图预览** 等场景。
 
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/itsDopamine/web-utils?style=social)](https://github.com/itsDopamine/web-utils/stargazers)
@@ -26,7 +26,11 @@ B站字幕下载 · 哔哩哔哩字幕导出 · Bilibili subtitle download / bat
 
 ### API Capture Toolkit → 网页请求一键抓包导出
 
-抓取任意网页的 `fetch` / XHR / `sendBeacon`，支持筛选去重、脱敏，并导出 Postman v2.1 / HAR 1.2 / 原始 JSON / cURL。[查看说明](extensions/api-capture/README.md) · [安装脚本](userscripts/api-capture.user.js)
+抓取任意网页的 `fetch` / XHR / `sendBeacon`，支持筛选去重、脱敏，并导出 Postman v2.1 / HAR 1.2 / 原始 JSON / cURL。[查看说明](extensions/browser/api-capture/README.md) · [安装脚本](userscripts/api-capture.user.js)
+
+### Markmap Inline → Markdown 预览内联思维导图
+
+在 VS Code / CodeBuddy CN 的 Markdown 预览中直接渲染 ` ```markmap ` 代码块，离线打包 `@markmap/element`，跟随编辑器明暗主题，支持 `minimal` / `minimal-colored` / `classic` / `cards` 主题、frontmatter 选项与 PNG/SVG/原文复制。[查看说明](extensions/ide/markmap-inline/README.md)
 
 ## 目录结构
 
@@ -52,9 +56,16 @@ web-utils/
 │   ├── bilibili-subtitle-batch.user.js  # 可安装产物
 │   ├── bilibili-ai-summary.user.js
 │   ├── bilibili-tools.user.js
-│   └── api-capture.user.js      # 由 extensions/api-capture 构建同步
-├── extensions/                  # 浏览器扩展（Manifest V3）目录
-│   └── api-capture/             # API Capture Toolkit
+│   └── api-capture.user.js      # 由 extensions/browser/api-capture 构建同步
+├── extensions/                  # 扩展目录
+│   ├── browser/                 # 浏览器扩展
+│   │   └── api-capture/         # API Capture Toolkit（DevTools 扩展 + 用户脚本）
+│   └── ide/                     # IDE 扩展
+│       └── markmap-inline/      # Markmap Inline（VS Code / CodeBuddy CN 扩展）
+│           ├── src/             # 宿主钩子、预览挂载与样式
+│           ├── scripts/build.js # esbuild 离线打包并生成 dist/extension/
+│           ├── test/            # 单元测试
+│           └── dist/            # 构建产物（不提交）
 ├── docs/                        # 使用说明、设计记录等补充文档
 ├── CHANGELOG.md
 ├── AGNETS.md                    # Agent 开发规则
@@ -69,7 +80,8 @@ web-utils/
 | B站合集/多P字幕批量下载       | 油猴脚本 · `www.bilibili.com/video/*`                             | 批量下载 B站合集/多P视频各分P字幕（AI 字幕优先），支持 SRT / TXT / JSON 导出、合并输出与限流控制                               | [`userscripts/bilibili-subtitle-batch.user.js`](userscripts/bilibili-subtitle-batch.user.js)                                                  | GPL-3.0 |
 | B站视频字幕 AI 总结助手       | 油猴脚本 · `www.bilibili.com/video/*`、`list/*`、`bangumi/play/*` | 读取 B站当前视频字幕并调用 OpenAI 兼容接口生成中文 Markdown 总结，支持多 API 配置、自定义 Prompt、字幕分段、时间跳转与总结缓存 | [`userscripts/bilibili-ai-summary.user.js`](userscripts/bilibili-ai-summary.user.js)                                                          | GPL-3.0 |
 | B站字幕工具（bilibili-tools） | 油猴脚本 · `www.bilibili.com/video/*`、`list/*`、`bangumi/play/*` | 合集/多P字幕批量下载（SRT/TXT/JSON）+ AI 总结与思维导图、时间跳转、多 API 配置与会话缓存                                      | [`userscripts/bilibili-tools.user.js`](userscripts/bilibili-tools.user.js)                                                                    | GPL-3.0 |
-| API Capture Toolkit           | 油猴脚本 + DevTools 扩展 · 任意网页                               | 抓取 `fetch` / XHR / `sendBeacon`，筛选去重、脱敏，导出 Postman v2.1 / HAR 1.2 / 原始 JSON / cURL                              | [`userscripts/api-capture.user.js`](userscripts/api-capture.user.js) · [`extensions/api-capture/README.md`](extensions/api-capture/README.md) | GPL-3.0 |
+| API Capture Toolkit           | 油猴脚本 + DevTools 扩展 · 任意网页                               | 抓取 `fetch` / XHR / `sendBeacon`，筛选去重、脱敏，导出 Postman v2.1 / HAR 1.2 / 原始 JSON / cURL                              | [`userscripts/api-capture.user.js`](userscripts/api-capture.user.js) · [`extensions/browser/api-capture/README.md`](extensions/browser/api-capture/README.md) | GPL-3.0 |
+| Markmap Inline                | VS Code / CodeBuddy CN 扩展 · Markdown 预览                       | 在 Markdown 预览中内联渲染 ` ```markmap ` 代码块，离线打包 `@markmap/element`，自适应明暗主题，支持主题/配色 frontmatter 与全局设置、PNG/SVG/原文复制 | [`extensions/ide/markmap-inline/README.md`](extensions/ide/markmap-inline/README.md)                                                              | GPL-3.0 |
 
 ## 安装与更新
 
@@ -84,7 +96,8 @@ https://raw.githubusercontent.com/itsDopamine/web-utils/main/userscripts/api-cap
 ```
 
 3. 新版本发布后，在脚本管理器中执行「检查更新」即可同步。
-4. DevTools 扩展形态：在 `chrome://extensions` 或 `edge://extensions` 开启开发者模式，加载 `extensions/api-capture/` 目录即可。
+4. DevTools 扩展形态：在 `chrome://extensions` 或 `edge://extensions` 开启开发者模式，加载 `extensions/browser/api-capture/` 目录即可。
+5. Markdown 内联导图：在 `extensions/ide/markmap-inline/` 执行 `npm install && npm run package`，再用 `buddycn --install-extension dist/markmap-inline-<版本>.vsix`（或 `code --install-extension`）安装，重载窗口后生效。
 
 ## 开发与维护
 

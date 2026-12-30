@@ -1,0 +1,12 @@
+# 依赖目录
+node_modules/
+
+# 构建产物（由 npm run build / npm run package 生成）
+dist/
+*.vsix
+
+# 依赖锁文件不入库
+package-lock.json
+
+# 日志
+*.log

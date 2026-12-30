@@ -1,25 +1,18 @@
 "use strict";
 
-// 为指定仓库 tag 的 GitHub Release 补齐可下载产物：
+// 通用：为指定仓库 tag 的 GitHub Release 补齐各工具的可下载产物。
 // 产物文件名带工具版本号，默认只上传相对上一个 tag 有版本更新的工具产物。
 // 用法：node scripts/release-assets.js --tag v1.2.0 [--all] [--dry-run]
 
 const { execFileSync } = require("child_process");
 const fs = require("fs");
 const https = require("https");
-const os = require("os");
 const path = require("path");
 
 const root = path.resolve(__dirname, "..");
 const REPO = "itsDopamine/web-utils";
-const BILI_FILES = [
-  "bilibili-tools.user.js",
-  "bilibili-subtitle-batch.user.js",
-  "bilibili-ai-summary.user.js",
-];
-const APICAP_ARCHIVE = [
-  "manifest.json", "devtools.html", "devtools.js", "panel.html", "core", "hosts/extension",
-];
+const BILI_FILES = ["bilibili-tools.user.js", "bilibili-subtitle-batch.user.js", "bilibili-ai-summary.user.js"];
+const APICAP_ARCHIVE = ["manifest.json", "devtools.html", "devtools.js", "panel.html", "core", "hosts/extension"];
 
 function git(args, encoding = "utf8", cwd = root) {
   return execFileSync("git", args, { cwd, encoding, stdio: ["ignore", "pipe", "pipe"] });
@@ -32,25 +25,39 @@ function parseArgs(argv) {
     else if (argv[i] === "--all") out.all = true;
     else if (argv[i] === "--dry-run") out.dryRun = true;
   }
-  if (!/^v\d+\.\d+\.\d+$/.test(out.tag)) throw new Error("需要 --tag vX.Y.Z");
+  if (!/^v\d+\.\d+\.\d+$/.test(out.tag)) throw new Error("需要 --tag X.Y.Z");
   return out;
 }
 
-function versionAt(tag, rel) {
-  const pkg = JSON.parse(git(["show", tag + ":" + rel]));
-  return pkg.version;
+function tagHasFile(tag, rel) {
+  try {
+    git(["cat-file", "-e", tag + ":" + rel]);
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+// 兼容目录调整前的历史 tag（extensions/api-capture）
+function versionAt(tag, ...rels) {
+  for (const rel of rels) {
+    if (tagHasFile(tag, rel)) return JSON.parse(git(["show", tag + ":" + rel])).version;
+  }
+  throw new Error("tag " + tag + " 中未找到版本文件: " + rels.join(" / "));
 }
 
 function toolVersions(tag) {
   return {
     bili: versionAt(tag, "userscripts/bilibili-tools/package.json"),
-    apicap: versionAt(tag, "extensions/api-capture/package.json"),
+    apicap: versionAt(tag, "extensions/browser/api-capture/package.json", "extensions/api-capture/package.json"),
   };
 }
 
 function previousTag(tag) {
   const tags = git(["tag", "--list", "v*.*.*"])
-    .trim().split("\n").filter(Boolean)
+    .trim()
+    .split("\n")
+    .filter(Boolean)
     .sort((a, b) => {
       const pa = a.slice(1).split(".").map(Number);
       const pb = b.slice(1).split(".").map(Number);
@@ -85,12 +92,16 @@ function apiRequest(method, url, token, body, contentType) {
     }
     const req = https.request({ hostname: u.hostname, path: u.pathname + u.search, method, headers }, (res) => {
       let raw = "";
-      res.on("data", (c) => raw += c);
+      res.on("data", (c) => (raw += c));
       res.on("end", () => {
         if (res.statusCode < 200 || res.statusCode >= 300) {
           reject(new Error(method + " " + u.pathname + " -> HTTP " + res.statusCode + ": " + raw.slice(0, 300)));
         } else {
-          try { resolve(raw ? JSON.parse(raw) : {}); } catch (_) { resolve({}); }
+          try {
+            resolve(raw ? JSON.parse(raw) : {});
+          } catch (_) {
+            resolve({});
+          }
         }
       });
     });
@@ -129,15 +140,19 @@ async function main() {
     }
   }
   if (apicapChanged) {
-    const tmpBase = path.join(root, "idoc", "tmp");
-    fs.mkdirSync(tmpBase, { recursive: true });
-    const tmp = fs.mkdtempSync(path.join(tmpBase, "release-"));
-    try {
-      const zipPath = path.join(tmp, "apicap-extension-" + current.apicap + ".zip");
-      git(["archive", "-o", zipPath, opt.tag, ...APICAP_ARCHIVE], "utf8", path.join(root, "extensions", "api-capture"));
-      assets.push({ name: path.basename(zipPath), data: fs.readFileSync(zipPath), type: "application/zip" });
-    } finally {
-      fs.rmSync(tmp, { recursive: true, force: true });
+    if (tagHasFile(opt.tag, "extensions/browser/api-capture/manifest.json")) {
+      const tmpBase = path.join(root, "idoc", "tmp");
+      fs.mkdirSync(tmpBase, { recursive: true });
+      const tmp = fs.mkdtempSync(path.join(tmpBase, "release-"));
+      try {
+        const zipPath = path.join(tmp, "apicap-extension-" + current.apicap + ".zip");
+        git(["archive", "-o", zipPath, opt.tag, ...APICAP_ARCHIVE], "utf8", path.join(root, "extensions", "browser", "api-capture"));
+        assets.push({ name: path.basename(zipPath), data: fs.readFileSync(zipPath), type: "application/zip" });
+      } finally {
+        fs.rmSync(tmp, { recursive: true, force: true });
+      }
+    } else {
+      console.warn("  跳过 apicap-extension ZIP：tag " + opt.tag + " 仍使用旧目录 extensions/api-capture/");
     }
     const userscript = Buffer.from(git(["show", opt.tag + ":userscripts/api-capture.user.js"], "buffer"));
     assets.push({ name: "api-capture-" + current.apicap + ".user.js", data: userscript, type: "application/javascript" });
@@ -154,4 +169,7 @@ async function main() {
   }
 }
 
-main().catch((err) => { console.error("失败:", err.message); process.exit(1); });
+main().catch((err) => {
+  console.error("失败:", err.message);
+  process.exit(1);
+});

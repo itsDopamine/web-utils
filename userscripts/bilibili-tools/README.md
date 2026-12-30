@@ -6,7 +6,7 @@
 
 开源 **B站 / 哔哩哔哩（Bilibili）字幕工具**：支持合集、多P视频、**字幕批量下载**（SRT / TXT / JSON、合并输出、限流防封）、**AI 字幕总结**（中文 Markdown、自定义 Prompt、DeepSeek / OpenAI 兼容接口）、**思维导图**（SVG / PNG 导出）与**时间戳跳转**，适合网课学习、播客访谈、长视频笔记与资料整理。
 
-仓库内独立维护的 B站油猴脚本子项目，包含「字幕批量下载」与「AI 字幕总结」两个独立功能模块，以及由两者组合而成的融合版 `bilibili-tools.user.js`（与子项目目录同名）。与 `extensions/api-capture/` 一样，源码、构建脚本与说明全部收敛在本目录内。
+仓库内独立维护的 B站油猴脚本子项目，包含「字幕批量下载」与「AI 字幕总结」两个独立功能模块，以及由两者组合而成的融合版 `bilibili-tools.user.js`（与子项目目录同名）。与 `extensions/browser/api-capture/` 一样，源码、构建脚本与说明全部收敛在本目录内。
 
 ## 目录结构
 
@@ -66,7 +66,7 @@ npm run build
 # 或：node scripts/build.js
 ```
 
-构建会生成 `dist/*.user.js`，并同步一份可安装产物到仓库顶层 `userscripts/`，便于脚本管理器统一检查更新（与 `extensions/api-capture` 一致）。
+构建会生成 `dist/*.user.js`，并同步一份可安装产物到仓库顶层 `userscripts/`，便于脚本管理器统一检查更新（与 `extensions/browser/api-capture` 一致）。
 
 | 产物                              | `@name`                       | 布局     | 功能说明                                                                                                                       |
 | --------------------------------- | ----------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------ |
@@ -79,6 +79,6 @@ npm run build
 - 功能改动只动 `features/`，公共字幕能力与逻辑判断动 `core/`，UI 布局、交互与公共 toast/未登录提示动 `shell/`，标题栏/高度约束/按钮/表单/滚动条/深色模式等公共样式动 `styles/common.css`，默认总结提示词动 `prompts/default-summary.md`、导图输出协议动 `prompts/mindmap-format.md`，不直接编辑 `dist/` 或顶层 `userscripts/*.user.js`。
 - 新增功能模块：在 `features/` 下新增一对 `<功能>.js`（调用 `registerFeature`）与 `<功能>.css`，再在 `scripts/build.js` 的 `FEATURES`、`PRODUCTS` 的 `features` 与 `shell.order` 中加入即可；外壳自动给它分配容器、导航项、样式与浮球/面板能力。
 - 模块组织：简单模块用一对 `<功能>.js` + `<功能>.css` 扁平放置；复杂度上升后升级为同名目录 `features/<功能>/`，按职责拆成多个 `.js`（样式为 `index.css`），在 `scripts/build.js` 的 `FEATURES[id].js` 数组中按依赖顺序列出即可。构建器会把数组内文件合并到同一个 IIFE，共享词法作用域，产物仍是单文件油猴脚本。
-- 版本由 `package.json` 与 `scripts/build.js` 的 `VERSION` 保持一致，变更记入仓库根 `CHANGELOG.md`。
+- 版本由 `package.json` 与 `scripts/build.js` 的 `VERSION` 保持一致，变更记入仓库根 `CHANGELOG.md`；发版约定统一见 [`AGNETS.md`](../../AGNETS.md#版本发布)。
 
 ## 许可

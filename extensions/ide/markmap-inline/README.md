@@ -1,10 +1,10 @@
 # Markmap Inline
 
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](https://github.com/itsDopamine/web-utils/blob/main/LICENSE)
-[![Open VSX](https://img.shields.io/open-vsx/v/itsDopamine/markmap-inline)](https://open-vsx.org/extension/itsDopamine/markmap-inline)
-[![Downloads](https://img.shields.io/open-vsx/dt/itsDopamine/markmap-inline)](https://open-vsx.org/extension/itsDopamine/markmap-inline)
+[![Markmap Inline](https://img.shields.io/open-vsx/v/itsDopamine/markmap-inline?label=Markmap%20Inline)](https://open-vsx.org/extension/itsDopamine/markmap-inline)
+[![Downloads](https://img.shields.io/open-vsx/dt/itsDopamine/markmap-inline?label=Downloads)](https://open-vsx.org/extension/itsDopamine/markmap-inline)
 [![VS Code](https://img.shields.io/badge/VS%20Code-%5E1.89.0-007ACC)](https://code.visualstudio.com/)
-[![README English](https://img.shields.io/badge/README-English-blue)](README.md)
+[![README English](https://img.shields.io/badge/README-English-blue)](https://github.com/itsDopamine/web-utils/blob/main/extensions/ide/markmap-inline/README.md)
 [![README 简体中文](https://img.shields.io/badge/README-简体中文-purple)](https://github.com/itsDopamine/web-utils/blob/main/extensions/ide/markmap-inline/README.zh-CN.md)
 
 ![Markmap Inline preview](https://raw.githubusercontent.com/itsDopamine/web-utils/main/extensions/ide/markmap-inline/images/demo.png)

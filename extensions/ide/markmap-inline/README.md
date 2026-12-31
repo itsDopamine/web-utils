@@ -1,24 +1,28 @@
 # Markmap Inline
 
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](https://github.com/itsDopamine/web-utils/blob/main/LICENSE)
-[![@markmap/element](https://img.shields.io/badge/%40markmap%2Felement-1.2.2-orange)](https://github.com/markmap/markmap)
+[![Open VSX](https://img.shields.io/open-vsx/v/itsDopamine/markmap-inline)](https://open-vsx.org/extension/itsDopamine/markmap-inline)
+[![Downloads](https://img.shields.io/open-vsx/dt/itsDopamine/markmap-inline)](https://open-vsx.org/extension/itsDopamine/markmap-inline)
 [![VS Code](https://img.shields.io/badge/VS%20Code-%5E1.89.0-007ACC)](https://code.visualstudio.com/)
-[![README 简体中文](https://img.shields.io/badge/README-简体中文-purple)](README.md)
+[![README English](https://img.shields.io/badge/README-English-blue)](README.md)
+[![README 简体中文](https://img.shields.io/badge/README-简体中文-purple)](https://github.com/itsDopamine/web-utils/blob/main/extensions/ide/markmap-inline/README.zh-CN.md)
 
-在 VS Code / CodeBuddy CN 内置的 **Markdown 预览**中内联渲染 `markmap` 代码块，离线打包 [`@markmap/element`](https://github.com/markmap/markmap)，沿用 `@markmap/*` 的主题与布局引擎，支持 frontmatter 自定义样式、编辑器明暗主题自适应与图片/原文复制。
+![Markmap Inline preview](https://raw.githubusercontent.com/itsDopamine/web-utils/main/extensions/ide/markmap-inline/images/demo.png)
 
-## 功能特性
+Render `markmap` code blocks inline in the built-in **Markdown preview** of VS Code. [`@markmap/element`](https://github.com/markmap/markmap) is bundled offline, so the extension reuses the `@markmap/*` themes and layout engine and adds frontmatter styling, editor light/dark adaptation, and image / raw Markdown copy controls.
 
-- **实时内联预览**：打开 Markdown 预览即可渲染 `markmap` 代码块，无需切换到单独的导图编辑器。
-- **支持代码块语法**：识别带 `markmap` 标识符的围栏代码块，其他代码块保持原有渲染。
-- **可自定义预览**：通过代码块 frontmatter 调整主题、配色与布局，兼容 `@markmap/*` 的 `IMarkmapJSONOptions`（见 [`jsonOptions` 选项列表](https://markmap.js.org/docs/guide/options)）。
-- **主题与明暗配色**：内置 `minimal` / `minimal-colored` / `classic` / `cards` 四种主题；`colorScheme: auto` 跟随编辑器明暗主题，也可固定为 `light` / `dark`。
-- **工具栏与复制**：缩放、适应视图、展开/折叠层级，以及复制 PNG、SVG、Markdown 原文。
-- **离线可用**：渲染内核随扩展打包，安装后无需联网；修改 `markmapInline.*` 设置后自动刷新预览。
+## Features
 
-## 使用方法
+- **Live inline preview**: open the Markdown preview and `markmap` code blocks render immediately — no separate map editor required.
+- **Fenced code block syntax**: recognizes fenced code blocks tagged `markmap` and leaves every other block untouched.
+- **Per-map customization**: adjust theme, palette and layout via code block frontmatter, compatible with `@markmap/*` `IMarkmapJSONOptions` (see the [`jsonOptions` reference](https://markmap.js.org/docs/guide/options)).
+- **Themes & light/dark colors**: four built-in themes — `minimal` / `minimal-colored` / `classic` / `cards`; `colorScheme: auto` follows the editor theme and can also be pinned to `light` / `dark`.
+- **Toolbar & copy**: zoom, fit view, expand/fold levels, and copy as PNG, SVG or raw Markdown.
+- **Works offline**: the rendering engine ships with the extension, no network needed; changing `markmapInline.*` settings refreshes the preview automatically.
 
-在 Markdown 文件中插入 `markmap` 代码块，打开预览后会自动渲染：
+## Usage
+
+Insert a `markmap` code block in a Markdown file; open the preview and it renders automatically:
 
 ````markdown
 ```markmap
@@ -28,57 +32,57 @@ markmap:
   color: ["#0056ff", "#26cd6d", "#ff9501"]
   colorDepth: 2
 ---
-# Markdown 语法
+# Markdown syntax
 
-## 分支 A
-- 子节点
+## Branch A
+- child
 
-## 分支 B
-- 子节点
+## Branch B
+- child
 ```
 ````
 
-### 行内配置
+### Inline configuration
 
-#### Frontmatter 选项
+#### Frontmatter options
 
-每个思维导图都可以在 `markmap` 代码块的 frontmatter 中单独配置，`markmap:` 下的选项对应 [`IMarkmapJSONOptions`](https://markmap.js.org/docs/guide/options)，所有选项均为可选：
+Each map can be configured individually in the frontmatter of its `markmap` code block. Options under `markmap:` correspond to [`IMarkmapJSONOptions`](https://markmap.js.org/docs/guide/options); all of them are optional:
 
-- **`theme`**：主题，可选 `minimal`、`minimal-colored`、`classic`、`cards`。
-- **`color`**：分支调色板数组，按**顺序**给分支分配颜色（`minimal-colored`、`classic`、`cards` 生效）。
-- **`colorDepth`**：分支颜色冻结深度；`minimal-colored` 默认 `2`（按一级分支上色），`0` 表示不冻结。
-- **`layout`**：布局方式，可选 `tree`、`two-sided`、`org-chart`。
-- **`levelGap` / `siblingGap` / `wrapWidth`**：层级间距、同级间距与文本换行宽度。
-- **`foldLevel`**：初始折叠层级。
-- 其他 `@markmap/view` 选项（`fitPadding`、`fitMaxScale`、`minScale`、`maxScale`、`duration`、`zoom`、`pan`、`direction`）同样支持，详见 [`ViewOptions`](https://markmap.js.org/docs/packages/view#options)。
+- **`theme`**: theme, one of `minimal`, `minimal-colored`, `classic`, `cards`.
+- **`color`**: branch palette array that assigns colors to branches **in order** (applies to `minimal-colored`, `classic`, `cards`).
+- **`colorDepth`**: depth at which branch colors freeze; `minimal-colored` defaults to `2` (colors by top-level branch), `0` disables freezing.
+- **`layout`**: layout mode, one of `tree`, `two-sided`, `org-chart`.
+- **`levelGap` / `siblingGap` / `wrapWidth`**: level spacing, sibling spacing and text wrap width.
+- **`foldLevel`**: initial fold depth.
+- Other `@markmap/view` options (`fitPadding`, `fitMaxScale`, `minScale`, `maxScale`, `duration`, `zoom`, `pan`, `direction`) are supported as well — see [`ViewOptions`](https://markmap.js.org/docs/packages/view#options).
 
-#### 选项优先级
+#### Option precedence
 
-> **代码块 frontmatter > 扩展设置 `markmapInline.*` > `@markmap/*` 默认值**
+> **Code block frontmatter > extension setting `markmapInline.*` > `@markmap/*` defaults**
 
-例如 frontmatter 中写了 `theme: minimal`，会覆盖全局的 `markmapInline.defaultTheme`；明暗配色则由 `markmapInline.colorScheme` 统一控制。
+For example, `theme: minimal` in frontmatter overrides the global `markmapInline.defaultTheme`; light/dark colors are controlled globally by `markmapInline.colorScheme`.
 
-### 插件配置
+### Extension settings
 
 **`markmapInline.defaultTheme`**
 
-- **类型**：`string`，可选 `minimal` / `minimal-colored` / `classic` / `cards`
-- **默认值**：`minimal`
-- **说明**：frontmatter 未指定 `theme` 时的默认主题；`minimal-colored` 在 `minimal` 细线的基础上增加分支调色板。
+- **Type**: `string`, one of `minimal` / `minimal-colored` / `classic` / `cards`
+- **Default**: `minimal`
+- **Description**: Default theme when frontmatter does not set `theme`; `minimal-colored` adds a branch palette on top of `minimal`'s thin lines.
 
 **`markmapInline.colorScheme`**
 
-- **类型**：`string`，可选 `auto` / `light` / `dark`
-- **默认值**：`auto`
-- **说明**：明暗配色，`auto` 跟随编辑器主题（`vscode-dark` / `vscode-light` / 高对比度主题），也可固定为 `light` 或 `dark`。
+- **Type**: `string`, one of `auto` / `light` / `dark`
+- **Default**: `auto`
+- **Description**: Light/dark colors; `auto` follows the editor theme (`vscode-dark` / `vscode-light` / high-contrast themes), or pin it to `light` or `dark`.
 
 **`markmapInline.defaultOptions`**
 
-- **类型**：`object`：所有思维导图的全局默认选项，对应 [Frontmatter 选项](#frontmatter-选项) 中的 `markmap`，以及 `theme`、`color`、`colorDepth`、`layout`、`levelGap`、`siblingGap`、`wrapWidth`、`foldLevel`、`fitPadding`、`fitMaxScale`、`minScale`、`maxScale`、`duration`、`zoom`、`pan`、`direction`。
-- **默认值**：`{}`
-- **说明**：frontmatter 中的同名选项会覆盖这里的值；其中的 `theme` 优先于 `markmapInline.defaultTheme`。
+- **Type**: `object` — global defaults for every map, matching the `markmap` section in [Frontmatter options](#frontmatter-options) plus `theme`, `color`, `colorDepth`, `layout`, `levelGap`, `siblingGap`, `wrapWidth`, `foldLevel`, `fitPadding`, `fitMaxScale`, `minScale`, `maxScale`, `duration`, `zoom`, `pan`, `direction`.
+- **Default**: `{}`
+- **Description**: Options of the same name in frontmatter override these values; `theme` here takes precedence over `markmapInline.defaultTheme`.
 
-全局分支配色示例（`settings.json`）：
+Example of a global branch color palette (`settings.json`):
 
 ```json
 {
@@ -94,34 +98,34 @@ markmap:
 
 **`markmapInline.customCss`**
 
-- **类型**：`string`
-- **默认值**：`""`
-- **说明**：自定义 CSS 覆盖 `--mm-*` 主题 token；可直接写声明（如 `--mm-edge: #0056ff;`）或完整 CSS 规则。
+- **Type**: `string`
+- **Default**: `""`
+- **Description**: Custom CSS overriding `--mm-*` theme tokens; may be plain declarations (e.g. `--mm-edge: #0056ff;`) or full CSS rules.
 
 **`markmapInline.height`**
 
-- **类型**：`number`
-- **默认值**：`420`
-- **说明**：每个导图容器的高度（px）。
+- **Type**: `number`
+- **Default**: `420`
+- **Description**: Height of each map container in px.
 
 **`markmapInline.toolbar`**
 
-- **类型**：`boolean`
-- **默认值**：`true`
-- **说明**：是否显示工具栏（缩放、适应视图、展开/折叠与复制）。
+- **Type**: `boolean`
+- **Default**: `true`
+- **Description**: Whether to show the toolbar (zoom, fit, expand/fold and copy).
 
 **`markmapInline.toolbarItems`**
 
-- **类型**：`string[]`
-- **默认值**：全部按钮
-- **说明**：自定义工具栏按钮顺序，可选 `zoom-in`、`zoom-out`、`fit`、`expand-all`、`fold-level`、`copy-png`、`copy-svg`、`copy-markdown`。
+- **Type**: `string[]`
+- **Default**: all buttons
+- **Description**: Customize toolbar button order; available items are `zoom-in`, `zoom-out`, `fit`, `expand-all`, `fold-level`, `copy-png`, `copy-svg`, `copy-markdown`.
 
-## 自定义 `minimal` 连线颜色
+## Custom `minimal` edge color
 
-`minimal` 不使用分支调色板，连线、折叠点描边与文字分别由 `--mm-edge`、`--mm-text`、`--mm-bg` 控制。上色有两种方式：
+`minimal` does not use the branch palette; edges, fold-marker strokes and text are controlled by `--mm-edge`, `--mm-text` and `--mm-bg`. There are two ways to color them:
 
-- **按分支不同颜色**：使用 `minimal-colored` 主题，通过 `color` 数组配置，无需写 CSS。
-- **整张图统一连线色**：用 `customCss` 覆盖 `--mm-edge`：
+- **Different color per branch**: use the `minimal-colored` theme and configure the `color` array — no CSS needed.
+- **One uniform edge color for the whole map**: override `--mm-edge` via `customCss`:
 
 ```json
 {
@@ -129,7 +133,7 @@ markmap:
 }
 ```
 
-纯声明会自动包进 `.markmap-inline markmap-view { ... }`；需要按明暗主题分别设置时写完整 CSS 规则：
+Plain declarations are automatically wrapped in `.markmap-inline markmap-view { ... }`; for per-theme values write full CSS rules:
 
 ```json
 {
@@ -137,9 +141,9 @@ markmap:
 }
 ```
 
-## 安装与构建
+## Install & build
 
-本子项目位于 `extensions/ide/markmap-inline/`，需要 Node.js 18+ 与 npm：
+This subproject lives in `extensions/ide/markmap-inline/` and requires Node.js 18+ and npm:
 
 ```bash
 cd extensions/ide/markmap-inline
@@ -148,23 +152,23 @@ npm test
 npm run package
 ```
 
-生成的 VSIX 位于 `dist/markmap-inline-<版本>.vsix`，用 `code --install-extension` 安装，重载窗口后生效；也可直接从 [GitHub Releases](https://github.com/itsDopamine/web-utils/releases) 下载同名 VSIX 安装。开发调试可执行 `npm run build` 生成 `dist/extension/`。
+The generated VSIX is written to `dist/markmap-inline-<version>.vsix`. Install it with `code --install-extension` and reload the window. You can also download the same VSIX from [GitHub Releases](https://github.com/itsDopamine/web-utils/releases), or install the extension from [Open VSX](https://open-vsx.org/extension/itsDopamine/markmap-inline) (used by Cursor, VSCodium, Windsurf, Trae and other VS Code forks) by searching for **Markmap Inline**. For development, run `npm run build` to generate `dist/extension/`.
 
-## 升级 `@markmap/element`
+## Upgrading `@markmap/element`
 
-修改 `package.json` 的 `devDependencies` 中 `@markmap/element` 版本，`npm install && npm run build && npm test` 即可；若该包调整了 `<markmap-view>` 属性或 `ViewOptions`，只需同步 `src/preview-src.js` 与 `src/export.js` 的胶水代码。
+Change the `@markmap/element` version in `devDependencies` in `package.json`, then run `npm install && npm run build && npm test`. If the package changes `<markmap-view>` attributes or `ViewOptions`, only the glue code in `src/preview-src.js` and `src/export.js` needs to be updated.
 
-## 与 markmap-universe 的区别
+## Differences from markmap-universe
 
-配置结构与 [VS Code Markmap Universe](https://github.com/markmap-universe/vscode-extension) 保持一致，但本扩展聚焦 **内置 Markdown 预览的代码块内联渲染**：仅支持 ` ```markmap ` 代码块，不包含 `hexo-markmap` 标签、标签高度参数或语法高亮；额外提供 `minimal-colored` 主题、`customCss` token 覆盖、工具栏按钮自定义与 PNG/SVG/原文复制。
+The configuration structure matches [VS Code Markmap Universe](https://github.com/markmap-universe/vscode-extension), but this extension focuses on **inline rendering of ` ```markmap ` code blocks in the built-in Markdown preview**: only fenced ` ```markmap ` blocks are supported — no `hexo-markmap` tags, tag height parameters or syntax highlighting. It additionally provides the `minimal-colored` theme, `customCss` token overrides, toolbar button customization and PNG/SVG/raw Markdown copy.
 
-## 感谢
+## Credits
 
 - [markmap/markmap](https://github.com/markmap/markmap)
 - [markmap/markmap-vscode](https://github.com/markmap/markmap-vscode)
 - [markmap-universe/vscode-extension](https://github.com/markmap-universe/vscode-extension)
 - [phoihos/vscode-markdown-markmap](https://github.com/phoihos/vscode-markdown-markmap)
 
-## 初心
+## Motivation
 
-markmap 项目的 `gera2ld.markmap-vscode` 只提供「整篇 Markdown → 导图」的自定义编辑器，不在内置 Markdown 预览里渲染 `markmap` 代码块（见 [markmap/markmap-vscode#4](https://github.com/markmap/markmap-vscode/issues/4)）。本扩展只补上这一层内联胶水，渲染内核仍是 `@markmap/*` npm 包。
+The markmap project's `gera2ld.markmap-vscode` only provides a custom editor for "whole Markdown file → map" and does not render `markmap` code blocks in the built-in Markdown preview (see [markmap/markmap-vscode#4](https://github.com/markmap/markmap-vscode/issues/4)). This extension adds just that inline glue; the rendering engine is still the `@markmap/*` npm packages.

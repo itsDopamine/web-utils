@@ -28,6 +28,7 @@ function buildExtension() {
     engines: manifest.engines,
     main: "./extension.js",
     icon: manifest.icon,
+    galleryBanner: manifest.galleryBanner,
     files: ["extension.js", "preview.js", "preview.css", "README.md", "LICENSE", "icon.png"],
     activationEvents: manifest.activationEvents,
     contributes: {
